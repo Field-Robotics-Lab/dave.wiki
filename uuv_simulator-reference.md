@@ -2,7 +2,7 @@ This page examines use of `uuv_simulator`, https://github.com/uuvsimulator/uuv_s
 
 # Installation
 From https://github.com/uuvsimulator/uuv_simulator#installation:
-* Install Melodic: https://wiki.ros.org/melodic/Installation/Ubuntu
+* Install Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
 
   Install sources list, keys, ROS Melodic, initialize rosdep:
 
@@ -13,7 +13,7 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
       sudo rosdep init
       rosdep update
 
-  Set up `.bashrc` so opened shells see ROS Melodic.  Be sure `.bashrc` does not source setup for any other version of ROS.   Add this to `.bashrc`:
+  and set up `.bashrc` so opened shells see ROS Melodic:
 
       source /opt/ros/melodic/setup.bash
 
