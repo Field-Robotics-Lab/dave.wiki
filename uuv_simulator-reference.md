@@ -13,7 +13,7 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
       sudo rosdep init
       rosdep update
 
-  and set up `.bashrc` so opened shells see ROS Melodic:
+  and set up `.bashrc` for working with ROS Melodic:
 
       source /opt/ros/melodic/setup.bash
 
