@@ -17,4 +17,7 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
 
       source /opt/ros/melodic/setup.bash
 
+* Install uuv-simulator from ros-melodic:
+
+      sudo apt install ros-melodic-uuv-simulator
 
