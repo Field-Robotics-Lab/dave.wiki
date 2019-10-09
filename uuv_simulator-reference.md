@@ -21,7 +21,7 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
 
       sudo apt install ros-melodic-uuv-simulator
 
-* How to Test
+* How to test
   * Start an empty underwater world with ocean wave surface:
   ```bash
   roslaunch uuv_gazebo_worlds ocean_waves.launch
