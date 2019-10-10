@@ -1,7 +1,7 @@
 This page examines use of `uuv_simulator`, https://github.com/uuvsimulator/uuv_simulator.
 
 # Installation
-
+See also https://github.com/uuvsimulator/uuv_simulator#installation.
 ## Preparation
 From https://github.com/uuvsimulator/uuv_simulator#installation:
 * Install Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
@@ -19,14 +19,23 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
 
       source /opt/ros/melodic/setup.bash
 
-## Install with apt
+* Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
 
-* Install uuv-simulator from ros-melodic:
+      curl -sSL http://get.gazebosim.org | sh
+
+  and run Gazebo to verify that it starts:
+
+      gazebo
+
+## Install the uuv-simulator
+
+* If you don't want to modify uuv-simulator, you may install the uuv-simulator package for ros-melodic:
 
       sudo apt install ros-melodic-uuv-simulator
 
-## Install from source
-* Create workspace and clone repository:
+* If you want to modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, then install your workspace containing a clone of the `uuv_simultor` repository, see https://uuvsimulator.github.io/installation/#using-uuv_simulator-with-melodic-and-gazebo-9:
+
+* Create your `uuv_ws` workspace and clone the uuv_simulator repository:
 ```bash
 mkdir -p ~/uuv_ws/src; cd ~/uuv_ws/src
 git clone https://github.com/uuvsimulator/uuv_simulator.git
@@ -38,10 +47,12 @@ rosdep install --from-paths src --ignore-src --rosdistro=melodic -y --skip-keys 
 ```
 * Build
 ```bash
+cd ~/uuv_ws
 catkin_make
 ```
 * Source new setup.bash
 ```bash
+cd ~/uuv_ws
 source devel/setup.bash
 ```
 
