@@ -1,6 +1,8 @@
 This page examines use of `uuv_simulator`, https://github.com/uuvsimulator/uuv_simulator.
 
 # Installation
+
+## Preparation
 From https://github.com/uuvsimulator/uuv_simulator#installation:
 * Install Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
 
@@ -17,16 +19,39 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
 
       source /opt/ros/melodic/setup.bash
 
+## Install with apt
+
 * Install uuv-simulator from ros-melodic:
 
       sudo apt install ros-melodic-uuv-simulator
 
-* How to test
-  * Start an empty underwater world with ocean wave surface:
-  ```bash
-  roslaunch uuv_gazebo_worlds ocean_waves.launch
-  ```
-  * Spawn a UUV at the origin
-  ```bash
-  roslaunch uuv_descriptions upload_rexrov.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
-  ```
+## Install from source
+* Create workspace and clone repository:
+```bash
+mkdir -p ~/uuv_ws/src; cd ~/uuv_ws/src
+git clone https://github.com/uuvsimulator/uuv_simulator.git
+```
+* Install dependencies
+```bash
+cd ~/uuv_ws
+rosdep install --from-paths src --ignore-src --rosdistro=melodic -y --skip-keys "gazebo gazebo_msgs gazebo_plugins gazebo_ros gazebo_ros_control gazebo_ros_pkgs"
+```
+* Build
+```bash
+catkin_make
+```
+* Source new setup.bash
+```bash
+source devel/setup.bash
+```
+
+## How to test
+* Start an empty underwater world with ocean wave surface:
+```bash
+roslaunch uuv_gazebo_worlds ocean_waves.launch
+```
+* Spawn a UUV at the origin
+```bash
+roslaunch uuv_descriptions upload_rexrov.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+```
+
