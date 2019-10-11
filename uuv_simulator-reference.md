@@ -63,6 +63,11 @@ To modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, instal
   ```
 
 ## Diagnostics
+* Verify Gazebo version 9 and look for errors on basic startup:
+  ```bash
+  gazebo --version
+  gazebo --verbose
+  ```
 * If, when starting `roslaunch uuv_descriptions upload_rexrov.launch`, you get an error indicating that `Package pymap3d is not available`, install pip and pymap3d for Python 2:
   ```bash
   sudo apt update
