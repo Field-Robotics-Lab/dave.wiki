@@ -72,7 +72,7 @@ To modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, instal
   ```bash
   sudo apt update
   sudo apt install python-pip
-  sudo apt install pymap3d=1.5.2
+  sudo apt install pymap3d==1.5.2
   ```
 * If, when starting Gazebo, you get errors, incomplete graphics rendering, and warnings about "nouveau", consider trying a different graphics card.
 * When starting `roslaunch uuv_descriptions upload_rexrov.launch`, I currently get warning `The root link rexrov/base_link has an inertia specified in the URDF, but KDL does not support a root link with an inertia.  As a workaround, you can add an extra dummy link to your URDF.`.  We might apply this workaround.
