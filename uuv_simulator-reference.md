@@ -62,3 +62,13 @@ To modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, instal
   roslaunch uuv_descriptions upload_rexrov.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
   ```
 
+## Diagnostics
+* If, when starting `roslaunch uuv_descriptions upload_rexrov.launch`, you get an error indicating that `Package pymap3d is not available`, install pip and pymap3d for Python 2:
+  ```bash
+  sudo apt update
+  sudo apt install python-pip
+  sudo apt install pymap3d=1.5.2
+  ```
+* If, when starting Gazebo, you get errors, incomplete graphics rendering, and warnings about "nouveau", consider trying a different graphics card.
+
+
