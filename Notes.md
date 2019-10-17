@@ -29,7 +29,7 @@
 In page [[uuv_simulator reference]] we launched the ocean waves world and spawned a UUV at coordinate(0,0,-20).  Here we examine the `.world` files and other code that makes this happen.  Later we explore additions to this to provide a target capability: Grasp a ceramic cup.
 
 # `empty_world.launch`
-This starts Gazebo defining default parameters and opening `/usr/share/gazebo-9/empty.world`:
+This launch file, https://github.com/ros-simulation/gazebo_ros_pkgs/blob/jade-devel/gazebo_ros/launch/empty_world.launch, starts Gazebo, defining default parameters and opening `/usr/share/gazebo-9/empty.world`:
 
     <?xml version="1.0" ?>
     <sdf version="1.5">
