@@ -10,4 +10,4 @@ From http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick:
 * Start rostopic: `rostopic echo joy`.
 * Move joystick controls to see parameters change.
 
-We use the `joy` ROS joystick driver (https://docs.ros.org/api/joy/html/) `joy_node` node which provides message "Joy" which carries all joystick data.  Joy tutorials: http://wiki.ros.org/joy/Tutorials
+We use the `joy` ROS joystick driver (https://docs.ros.org/api/joy/html/) `joy_node` node which provides message "Joy" which carries all joystick data.  Joy tutorials: http://wiki.ros.org/joy/Tutorials.  The first tutorial to obtain `joy` messages.  The second tutorial consumes `joy` messages to produce `twist` messages.
