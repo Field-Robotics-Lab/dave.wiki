@@ -48,3 +48,4 @@ This launch file, https://github.com/ros-simulation/gazebo_ros_pkgs/blob/jade-de
 which defines world "default" with light and ground.
 
 # `ocean_waves.launch`
+For launch file syntax, see http://wiki.ros.org/roslaunch.
