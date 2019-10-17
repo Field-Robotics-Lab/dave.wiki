@@ -8,5 +8,5 @@ From http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick:
 * Somewhere type `rosparam set joy_node/dev "/dev/input/js0"`.
 * Start joysick node: `rosrun joy joy_node`.  Maybe disregard "force feedback" error.
 * Start rostopic: `rostopic echo joy`.
-* Move the joystick to see parameters change.
+* Move joystick controls to see parameters change.
 
