@@ -26,7 +26,19 @@
       /home/bdallen/uuv_ws/src/uuv_simulator/uuv_assistants/launch/publish_world_ned_frame.launch
 
 # Exploring uuv_simulator
-In page [[uuv_simulator reference]] we launched the ocean waves world and spawned a UUV at coordinate(0,0,-20).  Here we examine the `.world` files and other code that makes this happen.  Later we explore additions to this to provide a target capability: Grasp a ceramic cup.
+In page [[uuv_simulator reference]] we launched the ocean waves world and spawned a UUV at coordinate(0,0,-20).  Here we examine the `.launch` files, `.world` files, and other code that makes this happen.  Later we explore additions to this to provide a target capability: Grasp a ceramic cup.
+
+## `ocean_waves.launch`
+Launch file `ocean_waves.launch` does this:
+
+* Include Gazebo's `empty_world.launch`.
+* Include `uuv_assistants` file `publish_world_ned_frame.launch`.
+* Start node `publish_world_models` running `publish_world_models.py`.
+* Optionally launch `uuv_assistants` file `set_simulation_timer.launch`.
+
+## `upload_rexrov.launch`
+On default, starts `upload_rexrov_default.launch` with initial x,y,z,roll,pitch,yaw values.
+
 
 # `empty_world.launch`
 This launch file, https://github.com/ros-simulation/gazebo_ros_pkgs/blob/jade-devel/gazebo_ros/launch/empty_world.launch, starts Gazebo, defining default parameters and opening `/usr/share/gazebo-9/empty.world`:
