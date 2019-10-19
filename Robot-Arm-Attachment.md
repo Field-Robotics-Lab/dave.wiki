@@ -24,5 +24,16 @@ We use the `joy` ROS joystick driver (https://docs.ros.org/api/joy/html/) `joy_n
 We might use the Katana robot arm:
 
 * Katana driver: https://wiki.ros.org/katana_driver
+* `katana_driver` Wiki: https://wiki.ros.org/katana_driver
 * A tutorial: https://community.arm.com/developer/research/b/articles/posts/do-you-want-to-build-a-robot
+
+We may want to change proportions, which may require rebuilding from source.  For now, lets install and use this directly:
+
+    sudo apt-get install ros-kinetic-katana-driver
+
+and pick one of these two:
+
+    export KATANA_TYPE="katana_300_6m180"
+    export KATANA_TYPE="katana_450_6m90a"
+
 
