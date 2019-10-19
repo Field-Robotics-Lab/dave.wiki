@@ -21,6 +21,7 @@ From http://wiki.ros.org/joy/Tutorials/ConfiguringALinuxJoystick:
 We use the `joy` ROS joystick driver (https://docs.ros.org/api/joy/html/) `joy_node` node which provides message "Joy" which carries all joystick data.  Joy tutorials: http://wiki.ros.org/joy/Tutorials.  The first tutorial to obtain `joy` messages.  The second tutorial consumes `joy` messages to produce `twist` messages.
 
 # Robot Arm
+We need a 6 DOF manipulator.
 ## `niryo_one_ros`
 https://github.com/NiryoRobotics/niryo_one_ros
 
