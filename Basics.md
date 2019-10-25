@@ -18,8 +18,22 @@ The first step is difficult, so we start with examples from ROS Tutorials, where
 Tutorial http://wiki.ros.org/urdf/Tutorials defines a URDF robot for Gazebo.  Add it from https://github.com/ros/urdf_tutorial:
 
     cd ~/basic_package/src
-    git clone https://github.com/ros/urdf_tutorial.git
+    git clone https://github.com/ros/urdf_sim_tutorial.git
+
+The `urdf_tutorial` model defines a robot.  It includes a `package.xml` and `CMakeLists.txt` file.  Build it:
+
+    cd ~/basic_package
+    catkin_make
+
+and source the setup file from `.bashrc`:
+
+    source ~/basic_package/devel/setup.bash
+
+Then launch Gazebo with the robot using the most advanced launch file:
+
+    roslaunch urdf_sim_tutorial 13-diffdrive.launch
 
 
+Note the tutorial pages about learning URDF at http://wiki.ros.org/urdf/Tutorials.
     
     
