@@ -70,5 +70,25 @@ or both
 roslaunch uuv_descriptions upload_rexrov_oberon_arms.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
 ```
 
-### Controlling oberon4 and oberon7 with a gamepad:
-TODO: Not sure how to do this yet.
+### Controlling oberon4 and oberon7 with a gamepad.
+Partial progress:
+Installing `uuv_simulator` makes available a number of launchers in the oberon7_control package. For example:
+```bash
+roslaunch oberon7_control joint_effort_controllers.launch uuv_name:=rexrov
+```
+seems promising. However, this currently results in the following errors:
+```bash
+[INFO] [1572461853.162561, 0.000000]: Loading controller: /rexrov/oberon7/azimuth/controller
+[ERROR] [1572461873.656797, 357.492000]: Failed to load /rexrov/oberon7/azimuth/controller
+[INFO] [1572461873.659567, 357.496000]: Loading controller: /rexrov/oberon7/shoulder/controller
+[ERROR] [1572461874.667834, 358.502000]: Failed to load /rexrov/oberon7/shoulder/controller
+[INFO] [1572461874.669778, 358.504000]: Loading controller: /rexrov/oberon7/elbow/controller
+[ERROR] [1572461875.676637, 359.510000]: Failed to load /rexrov/oberon7/elbow/controller
+[INFO] [1572461875.678777, 359.512000]: Loading controller: /rexrov/oberon7/roll/controller
+[ERROR] [1572461876.685732, 360.518000]: Failed to load /rexrov/oberon7/roll/controller
+[INFO] [1572461876.688153, 360.520000]: Loading controller: /rexrov/oberon7/pitch/controller
+[ERROR] [1572461877.695606, 361.526000]: Failed to load /rexrov/oberon7/pitch/controller
+[INFO] [1572461877.697557, 361.528000]: Loading controller: /rexrov/oberon7/wrist/controller
+[ERROR] [1572461878.704791, 362.534000]: Failed to load /rexrov/oberon7/wrist/controller
+```
+These could be produced by a conflict with something I already have running, or by failure to correctly provide command-line options, or something else. Currently investigating.
