@@ -28,14 +28,17 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
       gazebo
 
 ## Install the uuv-simulator
-Note: if you don't want to modify uuv-simulator, you may instead install the uuv-simulator package for ros-melodic by typing `sudo apt install ros-melodic-uuv-simulator`.
+Although packages are available, work with uuv-simulator in your own `uuv_ws` ROS workspace where you can modify it.  Install your workspace containing clones of specific repositories for UUV operation compatible with uuv-simulator,  see https://uuvsimulator.github.io/installation/#using-uuv_simulator-with-melodic-and-gazebo-9.
 
-To modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, install your workspace containing a clone of the `uuv_simultor` repository, see https://uuvsimulator.github.io/installation/#using-uuv_simulator-with-melodic-and-gazebo-9:
-
-* Create your `uuv_ws` workspace and clone the uuv_simulator repository:
+* Create your `uuv_ws` workspace:
   ```bash
-  mkdir -p ~/uuv_ws/src; cd ~/uuv_ws/src
-  git clone https://github.com/uuvsimulator/uuv_simulator.git
+  mkdir -p ~/uuv_ws/src
+  ```
+* Clone specific repositories to support UUV operation:
+  ```bash
+  cd ~/uuv_ws/src
+  git clone https://github.com/uuvsimulator/uuv_simulator.git # the UUV body
+  git clone https://github.com/uuvsimulator/uuv_manipulators.git # the manipulator arm , Oberon, more?
   ```
 * Install dependencies
   ```bash
@@ -46,7 +49,7 @@ To modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, instal
   ```bash
   catkin_make
   ```
-* Source new setup.bashby typing this:
+* Source new setup.bash by typing this:
   ```bash
   source ~/uuv_ws/devel/setup.bash
   ```
@@ -57,9 +60,9 @@ To modify and work with uuv-simulator in your own `uuv_ws` ROS workspace, instal
   ```bash
   roslaunch uuv_gazebo_worlds ocean_waves.launch
   ```
-* Spawn a UUV at the origin
+* Spawn a UUV at the origin.  Type `roslaunch uuv_gazebo_worlds <tab>` to see available launch configurations.  For example spawn the rexrov_oberon4 configuration:
   ```bash
-  roslaunch uuv_descriptions upload_rexrov.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+  roslaunch uuv_descriptions upload_rexrov_oberon4.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
   ```
 
 ## Diagnostics
