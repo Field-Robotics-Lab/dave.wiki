@@ -31,5 +31,40 @@ Not available for Melodic.  Here are references.
 * `katana_driver` Wiki: https://wiki.ros.org/katana_driver
 * A tutorial: https://community.arm.com/developer/research/b/articles/posts/do-you-want-to-build-a-robot
 
+## uuv_manipulator 
+The [uuv_manipulator repository](https://github.com/uuvsimulator/uuv_manipulators) contains several arms designed for use with uuv_simulator. These include oberon4 and oberon7. They have very little documentation but oberon7 seems to have at least 6 degrees of freedom. oberon4 may also.
 
+It is trivial to get these attached to the rexrov system:
+1 . Install uuv_simulator.
 
+2 . Change into the src directory of the uuv_simulator workspace and clone the uuv_manipulator repository:
+
+```bash
+git clone https://github.com/uuvsimulator/uuv_manipulators.git
+```
+
+3 . Build your catkin workspace
+
+```bash
+cd ~/catkin_ws
+catkin_make # or <catkin build>, if you are using catkin_tools
+```
+
+4 . Start uuv_simulator:
+```bash
+roslaunch uuv_gazebo_worlds ocean_waves.launch
+```
+
+5 . In a separate window, spawn a system with the oberon4 arm attached:
+```bash
+roslaunch uuv_descriptions upload_rexrov_oberon4.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+```
+or the oberon7 arm
+```bash
+roslaunch uuv_descriptions upload_rexrov_oberon7.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+``` 
+
+or both
+```bash
+roslaunch uuv_descriptions upload_rexrov_oberon_arms.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+```
