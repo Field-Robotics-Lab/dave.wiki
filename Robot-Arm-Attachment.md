@@ -35,6 +35,7 @@ Not available for Melodic.  Here are references.
 The [uuv_manipulator repository](https://github.com/uuvsimulator/uuv_manipulators) contains several arms designed for use with uuv_simulator. These include oberon4 and oberon7. They have very little documentation but oberon7 seems to have at least 6 degrees of freedom. oberon4 may also.
 
 It is trivial to get these attached to the rexrov system:
+
 1 . Install uuv_simulator.
 
 2 . Change into the src directory of the uuv_simulator workspace and clone the uuv_manipulator repository:
@@ -68,3 +69,6 @@ or both
 ```bash
 roslaunch uuv_descriptions upload_rexrov_oberon_arms.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
 ```
+
+### Controlling oberon4 and oberon7 with a gamepad:
+TODO: Not sure how to do this yet.
