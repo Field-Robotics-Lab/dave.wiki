@@ -60,9 +60,9 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
   ```bash
   roslaunch uuv_gazebo_worlds ocean_waves.launch
   ```
-* Spawn a UUV at the origin.  Type `roslaunch uuv_gazebo_worlds <tab>` to see available launch configurations.  For example spawn the rexrov_oberon4 configuration:
+* Spawn a UUV at the origin.  Type `roslaunch uuv_gazebo_worlds <tab>` to see available launch configurations.  For example spawn the rexrov_oberon7 configuration:
   ```bash
-  roslaunch uuv_descriptions upload_rexrov_oberon4.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+  roslaunch uuv_descriptions upload_rexrov_oberon7.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
   ```
 
 ## Diagnostics
