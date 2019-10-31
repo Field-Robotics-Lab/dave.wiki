@@ -65,3 +65,5 @@ For launch file syntax, see http://wiki.ros.org/roslaunch.
 
 # Sensors
 File `~/uuv_ws/src/uuv_simulator/uuv_assistants/templates/robot_model/urdf/sensors.xacro.template` identifies example sensors: GPS, Pose 3D sensor, forward-looking sonar, DVL, RPT, Pressure, IMU, camera.  See `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/*.xacro` for more.
+
+File `~/uuv_ws/src/uuv_simulator/uuv_descriptions/robots/rexrov_sonar.xacro` has `xacro:forward_multibeam_sonar_m450_130`.  It uses plugin name `uuv_plugin` filename `libuuv_underwater_object_ros_plugin.so` built from `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/UnderwaterObjectROSPlugin.cc`.  It connects services for modeling underwater properties.
