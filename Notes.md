@@ -61,3 +61,7 @@ which defines world "default" with light and ground.
 
 # `ocean_waves.launch`
 For launch file syntax, see http://wiki.ros.org/roslaunch.
+
+
+# Sensors
+File `~/uuv_ws/src/uuv_simulator/uuv_assistants/templates/robot_model/urdf/sensors.xacro.template` identifies example sensors: GPS, Pose 3D sensor, forward-looking sonar, DVL, RPT, Pressure, IMU, camera.  See `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/*.xacro` for more.
