@@ -76,3 +76,23 @@ File `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins` has plugins, for example `~
 * `~/uuv_ws/src/uuv_simulator/uuv_tutorials/uuv_tutorial_rov_model/urdf/rov_example_base.xacro`
 
 File `rexrov_base.xacro` is included in several `rexrov_*` files, including `~/uuv_ws/src/uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro`, which is included in the `~/uuv_ws/src/uuv_simulator/uuv_descriptions/launch/upload_rexrov_oberon7.launch` file which we are using, meaning that the `image_sonar_ros_plugin` plugin is available in Gazebo.
+
+# Move the UUV
+A systematic approach to activating the UUV.
+## Move from command line
+
+* Launch ocean waves and UUV oberon7
+* Find topics
+* Move something via a topic
+
+### Launch
+
+    roslaunch ocean_waves.launch
+
+and
+
+    roslaunch upload_rexrov_oberon7.launch
+
+
+
+## Move using Joystick `js0`
