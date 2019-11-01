@@ -67,3 +67,12 @@ For launch file syntax, see http://wiki.ros.org/roslaunch.
 File `~/uuv_ws/src/uuv_simulator/uuv_assistants/templates/robot_model/urdf/sensors.xacro.template` identifies example sensors: GPS, Pose 3D sensor, forward-looking sonar, DVL, RPT, Pressure, IMU, camera.  See `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/*.xacro` for more.
 
 File `~/uuv_ws/src/uuv_simulator/uuv_descriptions/robots/rexrov_sonar.xacro` has `xacro:forward_multibeam_sonar_m450_130`.  It uses plugin name `uuv_plugin` filename `libuuv_underwater_object_ros_plugin.so` built from `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/UnderwaterObjectROSPlugin.cc`.  It connects services for modeling underwater properties.
+
+File `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins` has plugins, for example `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/include/uuv_sensor_ros_plugins/gazebo_ros_image_sonar.hh`, `.cpp`.  From `CMakeLists.txt` this makes `image_sonar_ros_plugin.so`.  File `image_sonar_ros_plugin.so` is referenced in `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro`.  File `sonar_snippets.xacro` is referenced in `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  File `sensor_snippets.xacro` is included from the following:
+
+* `~/uuv_ws/src/uuv_simulator/uuv_assistants/templates/robot_model/urdf/base.xacro.template`
+* `~/uuv_ws/src/uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`
+* `~/uuv_ws/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`
+* `~/uuv_ws/src/uuv_simulator/uuv_tutorials/uuv_tutorial_rov_model/urdf/rov_example_base.xacro`
+
+File `rexrov_base.xacro` is included in several `rexrov_*` files, including `~/uuv_ws/src/uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro`, which is included in the `~/uuv_ws/src/uuv_simulator/uuv_descriptions/launch/upload_rexrov_oberon7.launch` file which we are using, meaning that the `image_sonar_ros_plugin` plugin is available in Gazebo.
