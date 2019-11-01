@@ -112,3 +112,8 @@ See `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/Th
 
 
 ## Move using Joystick `js0`
+Move the UUV by launching `joy_accel.launch`:
+
+    roslaunch uuv_control_cascaded_pid joy_accel.launch model_name:=rexrov
+
+We can specify the Joystick ID, default `joy_id:=0`.  This starts `thruster_manager.launch` and `uuv_teleop.launch`.  The teleop uses the two joystick controls for up/down/rotate/move while the thruster manager turns these commands into `thrust` commands for the eight thrusters.
