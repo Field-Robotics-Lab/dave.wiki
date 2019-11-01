@@ -85,14 +85,30 @@ A systematic approach to activating the UUV.
 * Find topics
 * Move something via a topic
 
-### Launch
+Launch ocean_waves
 
-    roslaunch ocean_waves.launch
+    roslaunch uuv_gazebo_worlds ocean_waves.launch
 
-and
+Using `rosrun rqt_graph rqt_graph` we see nodes `/publish_world_models`, `/gazebo`, `,world_ned_frame_publisher`, and `gazebo_gui`.  Using `rostopic list` we see some Gazebo topics and `/hydrodynamics/current_velocity`.
 
-    roslaunch upload_rexrov_oberon7.launch
+Launch rexrov_oberon7
 
+    roslaunch uuv_descriptions upload_rexrov_oberon7.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
+
+In `rqt_graph`, clicking Refresh, we see nodes `/rexrov/ground_truth_to_tf_rexrov` and `/rexrov/robot_state_publisher`.  Topics between rexrov and Gazebo include `/rexrov/pose_gt`, `/tf`, `/tf_static`, `/rexrov/joint_states`.
+
+Using `rostopic list` we see many `/rexrov/*` topics including various sensors and eight thrusters.
+
+About the thrusters:  Thruster 0 is at `/rexrov/thrusters/0` and has these topics:
+
+* `dynamic_state_efficiency`
+* `input`
+* `is_on`
+* `thrust`
+* `thrust_efficiency`
+* `thrust_wrench`
+
+See `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/ThrusterROSPlugin.cc` and `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_plugins/src/ThrusterPlugin.cc`.  From `ThrusterPlugin.cc` `thrust` is of type `<msgs::Vector3d>`.  From `rostopic info /rexrov/thrusters/0/thrust`, it is of type `uuv_gazebo_ros_plugins_msgs/FloatStamped` and is published by Gazebo.  Topic `input` is subscribed by Gazebo and is of type `uuv_gazebo_ros_plugins_msgs/FloatStamped`.
 
 
 ## Move using Joystick `js0`
