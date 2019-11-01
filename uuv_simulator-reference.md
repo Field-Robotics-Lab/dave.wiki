@@ -64,6 +64,9 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
   ```bash
   roslaunch uuv_descriptions upload_rexrov_oberon7.launch mode:=default x:=0 y:=0 z:=-20 namespace:=rexrov
   ```
+* To drive the UUV(`joy_id:=0` is the default):
+  ```bash
+  roslaunch uuv_control_cascaded_pid joy_accel.launch model_name:=rexrov
 
 ## Diagnostics
 * Verify Gazebo version 9 and look for errors on basic startup:
