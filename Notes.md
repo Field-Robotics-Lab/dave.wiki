@@ -125,5 +125,5 @@ So we look at `jt_cartesian_controller.launch` and `joint_control.launch`.  `joi
 
     roslaunch oberon7_control joint_control.launch uuv_name:=rexrov
 
-No, this fails: `effort_controllers/JointEffortController does not exist.`
+No, this fails: `effort_controllers/JointEffortController does not exist.`  Note: there was no `joy_id:=0` option, which seems odd.
 
