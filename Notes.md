@@ -111,9 +111,19 @@ About the thrusters:  Thruster 0 is at `/rexrov/thrusters/0` and has these topic
 See `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/ThrusterROSPlugin.cc` and `~/uuv_ws/src/uuv_simulator/uuv_gazebo_plugins/uuv_gazebo_plugins/src/ThrusterPlugin.cc`.  From `ThrusterPlugin.cc` `thrust` is of type `<msgs::Vector3d>`.  From `rostopic info /rexrov/thrusters/0/thrust`, it is of type `uuv_gazebo_ros_plugins_msgs/FloatStamped` and is published by Gazebo.  Topic `input` is subscribed by Gazebo and is of type `uuv_gazebo_ros_plugins_msgs/FloatStamped`.
 
 
-## Move using Joystick `js0`
+## Move UUV using Joystick `js0`
 Move the UUV by launching `joy_accel.launch`:
 
     roslaunch uuv_control_cascaded_pid joy_accel.launch model_name:=rexrov
 
 We can specify the Joystick ID, default `joy_id:=0`.  This starts `thruster_manager.launch` and `uuv_teleop.launch`.  The teleop uses the two joystick controls for up/down/rotate/move while the thruster manager turns these commands into `thrust` commands for the eight thrusters.
+
+## Move Arm
+From `robot_config.yaml`, Oberon 7P manipulators have names: `azimuth`, `shoulder`, `elbow`, `roll`, `pitch`, `wrist`.  Arm setup is in `joint_effort_controllers.launch`.  This file is used in `uuv_manipulators/oberon7/oberon7_control/launch/jt_cartesian_controller.launch` and `uuv_manipulators/oberon7/oberon7_control/launch/joint_control.launch`.  These are used in `uuv_simulator/uuv_gazebo/launch/rexrov_demos/rexrov_oberon_demo.launch` and `uuv_simulator/uuv_gazebo/launch/rexrov_demos/rexrov_oberon_arms_demo.launch`.
+
+So we look at `jt_cartesian_controller.launch` and `joint_control.launch`.  `joint_control.launch` has arm names, so use that.  See `joint_control.launch` for arm actuations, including gripper open/close and RB and LB deadman.  Try this:
+
+    roslaunch oberon7_control joint_control.launch uuv_name:=rexrov
+
+No, this fails: `effort_controllers/JointEffortController does not exist.`
+
