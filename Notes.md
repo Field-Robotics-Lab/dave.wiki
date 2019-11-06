@@ -121,9 +121,10 @@ We can specify the Joystick ID, default `joy_id:=0`.  This starts `thruster_mana
 ## Move Arm
 From `robot_config.yaml`, Oberon 7P manipulators have names: `azimuth`, `shoulder`, `elbow`, `roll`, `pitch`, `wrist`.  Arm setup is in `joint_effort_controllers.launch`.  This file is used in `uuv_manipulators/oberon7/oberon7_control/launch/jt_cartesian_controller.launch` and `uuv_manipulators/oberon7/oberon7_control/launch/joint_control.launch`.  These are used in `uuv_simulator/uuv_gazebo/launch/rexrov_demos/rexrov_oberon_demo.launch` and `uuv_simulator/uuv_gazebo/launch/rexrov_demos/rexrov_oberon_arms_demo.launch`.
 
-So we look at `jt_cartesian_controller.launch` and `joint_control.launch`.  `joint_control.launch` has arm names, so use that.  See `joint_control.launch` for arm actuations, including gripper open/close and RB and LB deadman.  Try this:
+In looking at `jt_cartesian_controller.launch` and `joint_control.launch`, we see that `joint_control.launch` has arm names, so try that.  See `joint_control.launch` for arm actuations, including gripper open/close and RB and LB deadman.  Try this:
 
     roslaunch oberon7_control joint_control.launch uuv_name:=rexrov
 
 No, this fails: `effort_controllers/JointEffortController does not exist.`  Note: there was no `joy_id:=0` option, which seems odd.
+
 
