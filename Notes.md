@@ -127,4 +127,13 @@ In looking at `jt_cartesian_controller.launch` and `joint_control.launch`, we se
 
 No, this fails: `effort_controllers/JointEffortController does not exist.`  Note: there was no `joy_id:=0` option, which seems odd.
 
+# Sonar
+See files with `sonar` in their name.  Working up from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/src/gazebo_ros_image_sonar.cpp` and `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/include/uuv_sensor_ros_plugins/gazebo_ros_image_sonar.hh` we find `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/CMakeLists.txt` which builds `image_sonar_ros_plugin` and others including rpt, imu, cpc, magnetometer, dvl, pressure, gps.
+
+File `libimage_sonar_ros_plugin.so` is laded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro` which is loaded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  Several .xacro files load this, including `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`.
+
+
+
+
+
 
