@@ -133,7 +133,13 @@ See files with `sonar` in their name.  Working up from `uuv_simulator/uuv_sensor
 File `libimage_sonar_ros_plugin.so` is laded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro` which is loaded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  Several .xacro files load this, including `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`.
 
 
+## Using `rqt_image_view`
+This GUI offers a list of all compatible active "camera" topics.  Usage:
 
+    rosrun rqt_image_view rqt_image_view
 
+For example `/rexrov/rexrov/camera/camera_image`.  Unfortunately, `/rexrov/dvl_sonar` related topics have incompatible types.  Our dvl types are:
 
+* `/rexrov/dvl` type `uuv_sensor_ros_plugins_msgs/DVL`
+* `/rexrov/dvl_sonar0` type `sensor_msgs/Range`
 
