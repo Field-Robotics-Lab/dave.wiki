@@ -132,6 +132,18 @@ See files with `sonar` in their name.  Working up from `uuv_simulator/uuv_sensor
 
 File `libimage_sonar_ros_plugin.so` is laded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro` which is loaded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  Several .xacro files load this, including `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`.
 
+File `gazebo_ros_image_sonar.cpp` should provide these topics:
+
+* point cloud `points` or from `pointCloudTopicName`, type `sensor_msgs::PointCloud2`
+* depth image `depth/image_raw` or from `depthImageTopicName`, type `sensor_msgs::Image`
+* normal image from depth image + `_normals`, type `sensor_msgs::Image`
+* multibeam image from depth image + `_multibeam`, type `sensor_msgs::Image`
+* sonar image from depth image + `_sonar`, type `sensor_msgs::Image`
+* raw sonar image from depth image + `_raw_sonar`, type `sensor_msgs::Image`
+* depth image camera info `depth/camera_info` or from `depthImageCameraInfoTopicName`
+
+
+*  topics prefixed as `depth/image_raw` or a prefix provided by element `depthImageTopicName`.
 
 ## Using `rqt_image_view`
 This GUI offers a list of all compatible active "camera" topics.  Usage:
