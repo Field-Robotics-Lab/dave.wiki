@@ -132,7 +132,7 @@ See files with `sonar` in their name.  Working up from `uuv_simulator/uuv_sensor
 
 File `libimage_sonar_ros_plugin.so` is laded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro` which is loaded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  Several .xacro files load this, including `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`.
 
-File `gazebo_ros_image_sonar.cpp` should provide these topics:
+File `gazebo_ros_image_sonar.cpp` plugin `GazeboRosImageSonar` should provide these topics:
 
 * point cloud `points` or from `pointCloudTopicName`, type `sensor_msgs::PointCloud2`
 * depth image `depth/image_raw` or from `depthImageTopicName`, type `sensor_msgs::Image`
