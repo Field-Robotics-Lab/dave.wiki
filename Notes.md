@@ -142,6 +142,11 @@ File `gazebo_ros_image_sonar.cpp` plugin `GazeboRosImageSonar` should provide th
 * raw sonar image from depth image + `_raw_sonar`, type `sensor_msgs::Image`
 * depth image camera info `depth/camera_info` or from `depthImageCameraInfoTopicName`
 
+We might be interested in `depth/image_sonar`, emitted by calling `cv::Mat GazeboRosImageSonar::ConstructVisualScanImage(cv::Mat& raw_scan)`.  These use structures `depth_image` and its derivatives `normal_image`, `multibeam_image`, and `raw_scan`.  `depth_image` comes from `cv::Mat(height, width, CV_32FC1, (float*)_src) where `CV_32FC1` is a 32-bit float 1-channel array of value `_src`.
+
+Gazebo's `DepthCameraPlugin.hh` includes bindings for Gazebo events `OnNewDepthFrame`, `OnNewRGBPointCloud`, and `OnNewImageFrame`.
+
+
 ## Using `rqt_image_view`
 This GUI offers a list of all compatible active "camera" topics.  Usage:
 
