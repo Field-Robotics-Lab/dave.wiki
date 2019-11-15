@@ -130,7 +130,7 @@ No, this fails: `effort_controllers/JointEffortController does not exist.`  Note
 # Sonar
 See files with `sonar` in their name.  Working up from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/src/gazebo_ros_image_sonar.cpp` and `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/include/uuv_sensor_ros_plugins/gazebo_ros_image_sonar.hh` we find `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/CMakeLists.txt` which builds `image_sonar_ros_plugin` and others including rpt, imu, cpc, magnetometer, dvl, pressure, gps.
 
-File `libimage_sonar_ros_plugin.so` is laded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro` which is loaded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  Several .xacro files load this, including `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`.
+File `libimage_sonar_ros_plugin.so` is laded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro` which is loaded from `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.  Several .xacro files load this, including `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`, which should be loaded from `rexrov_oberon7.xacro`.
 
 File `gazebo_ros_image_sonar.cpp` plugin `GazeboRosImageSonar` should provide these topics:
 
@@ -142,9 +142,6 @@ File `gazebo_ros_image_sonar.cpp` plugin `GazeboRosImageSonar` should provide th
 * raw sonar image from depth image + `_raw_sonar`, type `sensor_msgs::Image`
 * depth image camera info `depth/camera_info` or from `depthImageCameraInfoTopicName`
 
-
-*  topics prefixed as `depth/image_raw` or a prefix provided by element `depthImageTopicName`.
-
 ## Using `rqt_image_view`
 This GUI offers a list of all compatible active "camera" topics.  Usage:
 
@@ -155,3 +152,10 @@ For example `/rexrov/rexrov/camera/camera_image`.  Unfortunately, `/rexrov/dvl_s
 * `/rexrov/dvl` type `uuv_sensor_ros_plugins_msgs/DVL`
 * `/rexrov/dvl_sonar0` type `sensor_msgs/Range`
 
+# SyllogismRXS Sonar
+In paper "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo", DeMarco produces Sonar images as follows:
+
+1) Calculate point-cloud using angle of incidence, distance, and surface reflectivity.  The reflectivity of a surface is defined by `laser_retro` defined in the surface's SDF file, values 0 to 255.
+1) Add Gaussian noise, transform to sonar image, add median blur, add salt-pepper noise.
+
+File `imaging_sonar_sim.cpp` runs a ROS node that subscribes to a point cloud topic of type `sensor_msgs::PointCloud` and publishes an image of type `sensor_msgs::ImagePtr` which should just be a pointer to `sensor_msgs::Image`.
