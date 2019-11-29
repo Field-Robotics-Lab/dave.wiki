@@ -98,3 +98,5 @@ Typing:
     rosservice list
 
 shows services including `/rexrov/*` services such as camera and thrusters.  I expect this list should include `/rexrov/oberon7/wrist/controller`.
+
+In the Gazebo GUI, in the World tab, we see Models/rexrov/oberon7 with parts including `wrist_link`.
