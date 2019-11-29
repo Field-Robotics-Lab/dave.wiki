@@ -92,3 +92,9 @@ seems promising. However, this currently results in the following errors:
 [ERROR] [1572461878.704791, 362.534000]: Failed to load /rexrov/oberon7/wrist/controller
 ```
 These could be produced by a conflict with something I already have running, or by failure to correctly provide command-line options, or something else. Currently investigating.
+
+Typing:
+
+    rosservice list
+
+shows services including `/rexrov/*` services such as camera and thrusters.  I expect this list should include `/rexrov/oberon7/wrist/controller`.
