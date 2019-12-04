@@ -23,6 +23,8 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
 
       sudo apt-get install ros-melodic-effort-controllers
 
+  If you previously ran `catkin_make` on `~/uuv_ws` then re-run it; it seems that Python cannot find module `uuv_manipulator_interfaces` otherwise.
+
 * Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
 
       curl -sSL http://get.gazebosim.org | sh
