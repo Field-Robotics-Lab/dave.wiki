@@ -19,6 +19,10 @@ From https://github.com/uuvsimulator/uuv_simulator#installation:
 
       source /opt/ros/melodic/setup.bash
 
+* Install effort controllers because the manipulator arm requires `effort_controllers/JointEffortController`:
+
+      sudo apt-get install ros-melodic-effort-controllers
+
 * Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
 
       curl -sSL http://get.gazebosim.org | sh
