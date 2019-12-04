@@ -73,6 +73,14 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
 * To drive the UUV(`joy_id:=0` is the default):
   ```bash
   roslaunch uuv_control_cascaded_pid joy_accel.launch model_name:=rexrov
+  ```
+
+* To additionally control the oberon7 arm:
+  ```bash
+  roslaunch oberon7_control joint_control.launch uuv_name:=rexrov
+  ```
+
+  Note: press right bumper button to operate joy as arm controller, do not press right bumper button to operate as rexrov controller.  To see topic graph for joy type `rqt_graph` and look for `/rexrov/joystick`.
 
 ## Diagnostics
 * Verify Gazebo version 9 and look for errors on basic startup:
