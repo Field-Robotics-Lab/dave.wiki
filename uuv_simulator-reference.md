@@ -40,6 +40,11 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
   ```bash
   mkdir -p ~/uuv_ws/src
   ```
+* Clone this repository:
+  ```bash
+  cd ~/uuv_ws/src
+  git clone https://github.com/Field-Robotics-Lab/DAVE
+  ```
 * Clone specific repositories to support UUV operation:
   ```bash
   cd ~/uuv_ws/src
@@ -61,7 +66,15 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
   ```
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
-## How to test
+## Run the UUV simulation
+
+```bash
+roslaunch uuv_dave uuv_dave.launch
+```
+The simulation may be controlled using a joystick.  Hold down the right bumper button to operate the joystick as an arm controller.  To see topic graph for joy type `rqt_graph` and look for `/rexrov/joystick`.
+
+## How to test (old)
+Components of the UUV simulation may be started individually:
 * Start an empty underwater world with ocean wave surface:
   ```bash
   roslaunch uuv_gazebo_worlds ocean_waves.launch
@@ -74,13 +87,11 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
   ```bash
   roslaunch uuv_control_cascaded_pid joy_accel.launch model_name:=rexrov
   ```
-
 * To additionally control the oberon7 arm:
   ```bash
   roslaunch oberon7_control joint_control.launch uuv_name:=rexrov
   ```
-
-  Note: press right bumper button to operate joy as arm controller, do not press right bumper button to operate as rexrov controller.  To see topic graph for joy type `rqt_graph` and look for `/rexrov/joystick`.
+* To see the topic graph for joy: type `rqt_graph` and look for `/rexrov/joystick`.
 
 ## Diagnostics
 * Verify Gazebo version 9 and look for errors on basic startup:
