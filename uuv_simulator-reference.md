@@ -71,7 +71,7 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
 ```bash
 roslaunch uuv_dave uuv_dave.launch
 ```
-The simulation may be controlled using a joystick.  Hold down the right bumper button to operate the joystick as an arm controller.  To see topic graph for joy type `rqt_graph` and look for `/rexrov/joystick`.
+The simulation may be controlled using a joystick.  Hold down the right bumper button to operate the joystick as an arm controller.
 
 ## How to test (old)
 Components of the UUV simulation may be started individually:
