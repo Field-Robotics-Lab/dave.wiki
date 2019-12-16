@@ -1,7 +1,5 @@
 Welcome to the DAVE wiki!
 
-DARPA Angler Virtual Environment
-
 # Download
 DAVE works with other components.  Download DAVE in workspace `uuv_ws` where other components may also be downloaded adjacent to DAVE:
 
