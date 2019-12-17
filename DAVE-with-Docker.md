@@ -4,17 +4,7 @@ Notes on running DAVE UUV Simulator in docker.
 ## Host setup
 
 On host, clone the source repositories (uuv_simulator, uuv_manipulator, DAVE, etc.) in `~/uuv_ws/src`.  Add link here to setup instructions.
-
-## Build docker container
-
-```
-cd ~/uuv_ws/src/DAVE/docker/uuvsim
-
-Notes on running DAVE UUV Simulator in docker.
-
-## Host setup
-
-On host, clone the source repositories (uuv_simulator, uuv_manipulator, DAVE, etc.) in `~/uuv_ws/src`.  Add link here to setup instructions.
+.
 
 The docker container will mount the source directory: `~/uuv_ws/src`
 
