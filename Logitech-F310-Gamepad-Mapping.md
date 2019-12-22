@@ -1,0 +1,1 @@
+This page describes the default mapping for the Logitech F310 Gamepad using the Rexrov uuv and Oberon 7 arm
