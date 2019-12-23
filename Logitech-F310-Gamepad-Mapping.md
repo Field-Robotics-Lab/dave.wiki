@@ -3,11 +3,17 @@ This page describes the default mapping for the [Logitech F310 Gamepad](https://
 ## Maneuvering the UUV
 In the default mode (when the RB button is not depressed) gamepad controls UUV movement as follows.
 
-### Left Analog Mini Stick
-
 ### Right Analog Mini Stick
+* Up: Thrust forward.
+* Down: Thrust reverse.
+* Left: Slide left.
+* Right: Slide right.
 
-### DPAD
+### Left Analog Mini Stick
+* Up: Lift.
+* Down: Sink.
+* Left: Rotate counter-clockwise.
+* Right: Rotate clockwise.
 
 ## Manipulating the Oberon 7 Robot Arm
 When the RB button is depressed, the gamepad controls the Oberon 7 Arm (part names are based on the [ViperX-250 specifications](http://support.interbotix.com/html/specifications/vx250.html)). 
