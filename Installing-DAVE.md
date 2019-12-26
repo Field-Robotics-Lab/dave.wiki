@@ -22,6 +22,10 @@
 
       gazebo
 
+  If using the NVidia graphics card, install the NVidia driver:
+
+      **install the NVidia driver**
+
 * Install ROS effort controllers because the manipulator arm requires `effort_controllers/JointEffortController`:
 
       sudo apt-get install ros-melodic-effort-controllers
