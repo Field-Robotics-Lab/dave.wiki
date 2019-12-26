@@ -1,5 +1,4 @@
-# Installation
-## Install ROS and Gazebo
+# Install ROS and Gazebo
 * Install ROS Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
 
   Install sources list, keys, ROS Melodic, initialize rosdep:
@@ -27,7 +26,7 @@
 
       sudo apt-get install ros-melodic-effort-controllers
 
-## Install the uuv-simulator
+# Install the uuv-simulator
 Although packages for individual UUV components are available, we recommend that you download UUV components from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
 
 * Create your `uuv_ws` workspace:
@@ -60,5 +59,5 @@ Although packages for individual UUV components are available, we recommend that
   ```
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
-## Test your Installation
+# Test your Installation
 You may test your installation by running the basic demo at [[uuv_simulator reference]].
