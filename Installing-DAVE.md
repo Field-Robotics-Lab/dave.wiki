@@ -26,8 +26,8 @@
 
       sudo apt-get install ros-melodic-effort-controllers
 
-# Install the uuv-simulator
-Although packages for individual UUV components are available, we recommend that you download UUV components from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
+# Install Project DAVE
+Project DAVE consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
 
 * Create your `uuv_ws` workspace:
   ```bash
@@ -60,4 +60,4 @@ Although packages for individual UUV components are available, we recommend that
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
 # Test your Installation
-You may test your installation by running the basic demo at [[uuv_simulator reference]].
+You may test your installation by running the reference configuration of Project DAVE at [[uuv_simulator reference]].
