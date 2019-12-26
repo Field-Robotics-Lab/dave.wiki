@@ -28,7 +28,7 @@
       sudo apt-get install ros-melodic-effort-controllers
 
 ## Install the uuv-simulator
-Although packages are available, work with uuv-simulator in your own `uuv_ws` ROS workspace where you can modify it.  Install your workspace containing clones of specific repositories for UUV operation compatible with uuv-simulator,  see https://uuvsimulator.github.io/installation/#using-uuv_simulator-with-melodic-and-gazebo-9.
+Although packages for individual UUV components are available, we recommend that you download UUV components from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
 
 * Create your `uuv_ws` workspace:
   ```bash
@@ -60,3 +60,5 @@ Although packages are available, work with uuv-simulator in your own `uuv_ws` RO
   ```
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
+## Test your Installation
+You may test your installation by running the basic demo at [[uuv_simulator reference]].
