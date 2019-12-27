@@ -1,4 +1,12 @@
-This page describes usage for the reference configuration of Project DAVE.
+This page describes usage for the reference configuration of Project DAVE.  The reference configuration includes:
+
+* An underwater environment, including an ocean floor.
+* A UUV including thrusters, a manipulator arm, and sensors.
+* A bar on the ocean floor that the UUV can grab.
+
+Here is an example view:
+
+![UUV reference view](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/screenshots/uuv_reference_view.png)
 
 # Run the UUV simulation
 
