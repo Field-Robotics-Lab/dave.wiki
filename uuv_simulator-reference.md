@@ -1,10 +1,25 @@
 This page describes usage for the reference configuration of Project DAVE.
 
-
-
-## Run the UUV simulation
+# Run the UUV simulation
 
 ```bash
 roslaunch uuv_dave uuv_dave.launch
 ```
-The simulation may be controlled using a joystick.  Hold down the right bumper button to operate the joystick as an arm controller.
+# Control the UUV
+The simulation may be controlled using a joystick.  Joystick operation depends on joystick mode:
+
+Mode | Control
+--- | ---
+Default | UUV Body
+Right Bumper pressed | Oberon 7 Arm
+
+UUV body controls:
+
+![UUV body controls](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/drawings/joy_uuv_controller.png)
+
+Oberon 7 Arm controls:
+
+![Arm controls](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/drawings/joy_arm_controller.png)
+
+# Control the Gazebo camera
+Control the camera scene view using the mouse, see http://gazebosim.org/hotkeys.html.
