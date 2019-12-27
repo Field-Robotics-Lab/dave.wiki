@@ -42,6 +42,7 @@ Project DAVE consists of this repository along with other UUV components availab
   cd ~/uuv_ws/src
   git clone https://github.com/Field-Robotics-Lab/DAVE
   ```
+  Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:Field-Robotics-Lab/DAVE`.
 * Clone specific repositories to support UUV operation:
   ```bash
   cd ~/uuv_ws/src
