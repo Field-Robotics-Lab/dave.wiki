@@ -22,9 +22,7 @@
 
       gazebo
 
-  If using the NVidia graphics card, install the NVidia driver:
-
-      **install the NVidia driver**
+  If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxconfig.org/how-to-install-the-nvidia-drivers-on-ubuntu-18-04-bionic-beaver-linux
 
 * Install ROS effort controllers because the manipulator arm requires `effort_controllers/JointEffortController`:
 
@@ -65,4 +63,4 @@ Project DAVE consists of this repository along with other UUV components availab
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
 # Test your Installation
-You may test your installation by running the reference configuration of Project DAVE at [[uuv_simulator reference]].
+You may test your installation by running the reference configuration of Project DAVE discussed at [[uuv_simulator reference]].
