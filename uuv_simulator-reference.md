@@ -30,4 +30,4 @@ Oberon 7 Arm controls:
 ![Arm controls](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/drawings/joy_arm_controller.png)
 
 # Control the Gazebo camera
-Control the camera scene view using the mouse, see http://gazebosim.org/hotkeys.html.
+Control Gazebo's camera scene view using the mouse, see http://gazebosim.org/hotkeys.html.
