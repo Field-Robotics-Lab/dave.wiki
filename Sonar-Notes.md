@@ -12,3 +12,9 @@ File `uuv_simulator/uuv_assistants/templates/robot_model/urdf/sensors.xacro.temp
     </xacro:forward_multibeam_p900>
 
 see sensor macros in `uuv_sensor_ros_plugins/urdf`.
+
+File `gazebo_ros_image_sonar.cpp` registers topics of depth image topic name + `_sonar` and `_raw_sonar`.  These topics provide images of type `sensor_msgs::Image`.
+
+Irrelated DVL sonar uses topic `/rexrov/dvl_sonar0` with message type `sensor_msgs::Range`.
+
+
