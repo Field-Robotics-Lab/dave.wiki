@@ -13,8 +13,44 @@ File `uuv_simulator/uuv_assistants/templates/robot_model/urdf/sensors.xacro.temp
 
 see sensor macros in `uuv_sensor_ros_plugins/urdf`.
 
-File `gazebo_ros_image_sonar.cpp` registers topics of depth image topic name + `_sonar` and `_raw_sonar`.  These topics provide images of type `sensor_msgs::Image`.
+File `gazebo_ros_image_sonar.cpp` registers topics of depth image topic name + `_sonar` and `_raw_sonar`.  These topics provide images of type `sensor_msgs::Image`.  File `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/CMakeLists.txt` uses `gazebo_ros_image_sonar.cpp` to create library plugin `libimage_sonar_ros_plugin.so` for Gazebo.
 
 Irrelated DVL sonar uses topic `/rexrov/dvl_sonar0` with message type `sensor_msgs::Range`.
+
+Call chain:
+
+* Launch file `upload_rexrov_oberon7.launch` starts node `robot_state_publisher` using XML generated from file `uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro`.
+* Xacro file `rexrov_oberon7.xacro` includes `uuv_simulator/uuv_descriptions/urdf/rexrov_base.xacro`.
+* `rexrov_base.xacro` includes `uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sensor_snippets.xacro`.
+* `sensor_snippets.xacro` includes 12 xacro files from `uuv_sensor_ros_plugins/urdf` including `uuv_simulator/sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro`.
+* `sonar_snippets.xacro` defines macro `forward_looking_sonar`.  This macro takes these parameters: `namespace suffix parent_link topic mass update_rate samples fov width height *inertia *origin` and loads the `libimage_sonar_ros_plugin.so` plugin.  The macro defines link, joint, and Gazebo properties.  Here is the Gazebo portion of this macro:
+
+      <gazebo reference="${namespace}/forward_sonar${suffix}_link">
+        <sensor name="${namespace}/image_sonar" type="depth">
+          <camera>
+  		  <horizontal_fov>${fov}</horizontal_fov>
+            <image>
+  		    <width>${width}</width>
+  		    <height>${height}</height>
+              <format>R8G8B8</format>
+            </image>
+            <clip>
+              <near>0.1</near>
+              <far>17</far>
+            </clip>
+            <save enabled="true">
+              <path>/tmp/camera</path>
+            </save>
+          </camera>
+  	    <plugin filename="libimage_sonar_ros_plugin.so" name="forward_sonar${suffix}_controller">
+  		  <topicName>${topic}</topicName>
+            <frameName>forward_sonar${suffix}_optical_frame</frameName>
+          </plugin>
+          <always_on>true</always_on>
+  	    <update_rate>${update_rate}</update_rate>
+        </sensor>
+      </gazebo>
+
+1/14/20: It looks like nothing calls this macro.  See https://github.com/uuvsimulator/uuv_simulator/issues/48.
 
 
