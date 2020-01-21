@@ -53,4 +53,36 @@ Call chain:
 
 1/14/20: It looks like nothing calls this macro.  See https://github.com/uuvsimulator/uuv_simulator/issues/48.
 
+# realistic_sonar_sim_48
+See branch https://github.com/NickSadjoli/uuv_simulator/tree/realistic-sonar-sim-48
 
+Clone and select branch:
+
+    mkdir ~/uuv_sonar_ws/src
+    cd ~/uuv_sonar_ws/src
+    git clone https://github.com/NickSadjoli/uuv_simulator
+    git checkout realistic-sonar-sim-48
+
+Get uuv_manipulators:
+
+    git clone https://github.com/uuvsimulator/uuv_manipulators.git
+
+Make:
+
+    cd ~/uuv_sonar_ws
+    catkin_make
+
+Source setup.bash and put this in `.bashrc`:
+
+    source ~/uuv_sonar_ws/devel/setup.bash
+
+Start resources in piecemeal based on `DAVE/uuv_dave/launch/uuv_dave.launch`:
+
+    roslaunch uuv_gazebo_worlds ocean_waves.launch
+    roslaunch uuv_descriptions upload_rexrov_oberon7.launch namespace:=rexrov x:=4 y:=4 z:=-94 yaw:=-1.8
+
+
+
+Start world file:
+
+    
