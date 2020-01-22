@@ -1,3 +1,5 @@
+**This page is old.**
+
 This page describes basic steps:
 
 The near goal is to connect two robot parts together and connect teleop joystics to each.
