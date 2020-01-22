@@ -81,8 +81,22 @@ Start resources in piecemeal based on `DAVE/uuv_dave/launch/uuv_dave.launch`:
     roslaunch uuv_gazebo_worlds ocean_waves.launch
     roslaunch uuv_descriptions upload_rexrov_oberon7.launch namespace:=rexrov x:=4 y:=4 z:=-94 yaw:=-1.8
 
+No, it looks like `forward_looking_sonar` is fully integrated into `uuv_simulator` but no code in `uuv_simultor` invokes it.  From commit https://github.com/NickSadjoli/uuv_simulator/commit/c56ebec77a00bc74b9dc671652c5a5132440bea5 we see invocation in file `rexrov_test.xacro`:
 
-
-Start world file:
-
-    
+    <xacro:forward_looking_sonar
+      namespace="${namespace}"
+      suffix="down"
+      parent_link="${namespace}/base_link"
+      topic="forward_sonar"
+      mass="0.015"
+      update_rate="10"
+      samples="100"
+        fov="1.54719755"
+        width="260"
+        height="120">
+      <inertia ixx="0.00001" ixy="0.0" ixz="0.0" iyy="0.00001" iyz="0.0" izz="0.00001" />
+      <origin xyz="0.83 0 -0.22" rpy="0 ${0.2*pi} 0" />
+      <!--<origin xyz="1.15 0 0.4" rpy="0 0.6 0"/>-->
+      <visual>
+      </visual>
+    </xacro:forward_looking_sonar>
