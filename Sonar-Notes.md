@@ -102,3 +102,6 @@ No, it looks like `forward_looking_sonar` is fully integrated into `uuv_simulato
     </xacro:forward_looking_sonar>
 
 but putting this into `uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro` fails with `Invalid <param> tag: Cannot load command parameter [robot_description]`.
+There is likely a syntax error inside macro `robot-description`.
+
+By creating launch and xacro files in realistic_sonar_sim_48, we can start the UUV with available sonar service `rexrov/depth/image_raw_sonar` of type `sensor_msgs/Image`.  When echoing this topic, I see that a large array of integers ins being generated.  Unfortunately, when running `rqt_image_view` on the image, the image is black.
