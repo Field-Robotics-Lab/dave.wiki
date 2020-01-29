@@ -100,3 +100,5 @@ No, it looks like `forward_looking_sonar` is fully integrated into `uuv_simulato
       <visual>
       </visual>
     </xacro:forward_looking_sonar>
+
+but putting this into `uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro` fails with `Invalid <param> tag: Cannot load command parameter [robot_description]`.
