@@ -6,7 +6,15 @@ Install syllo-gazebo:
     cd gits
     git clone https://github.com/SyllogismRXS/syllo-gazebo.git
 
-Install OpenCV 2:
+Install OpenCV2:
 
     sudo apt update
     sudo apt install python3-opencv
+
+This installs CV v3.2.0.
+
+Unfortunately, running `catkin_make` fails because this code was written for older versions of OpenCV and Gazebo.  Issues include:
+
+* We need to link to a header besides `opencv2/contrib/contrib.hpp`.
+* Change `math::Vector3` to `ignition::math::Vector3`.  `math::Angle`, math::Pose changed.
+* `GetLaserShape` may now be `LaserShape`, `GetWorldName` may be `WorldName`, `GetSimTime` changed, `GetRangeMax` may be `RangeMax`, `GetRangeMin` may be `RangeMin`, `GetRayCount` may be `RayCount`, `GetRangeCount` may bye `RangeCount`, `GetVerticalRayCount` may be `VerticalRayCount`, 
