@@ -24,7 +24,11 @@
 
       curl -sSL http://get.gazebosim.org | sh
 
-  and run Gazebo to verify that it starts:
+  and upgrade ignition-math:
+
+      sudo apt upgrade libignition-math2
+
+  then run Gazebo to verify that it starts:
 
       gazebo
 
