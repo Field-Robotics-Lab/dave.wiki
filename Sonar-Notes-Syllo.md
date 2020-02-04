@@ -13,6 +13,12 @@ Install OpenCV2:
 
 This installs CV v3.2.0.
 
+Source ROS Melodic and, later, the Syllo workspace by placing this in `.bashrc`:
+
+    source /opt/ros/melodic/setup.bash
+    source ~/gits/syllo-gazebo/catkin_ws/devel/setup.bash
+
+Run `catkin_make`.
 Unfortunately, running `catkin_make` fails because this code was written for older versions of OpenCV and Gazebo.  Issues include:
 
 * We need to link to a header besides `opencv2/contrib/contrib.hpp`.
