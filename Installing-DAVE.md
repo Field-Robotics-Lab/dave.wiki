@@ -16,7 +16,6 @@
 
 * Uninstall the older Gazebo 9 that was installed when installing ROS Melodic:
 
-      sudo apt-get remove ros-melodic-gazebo*
       sudo apt-get remove libgazebo*
       sudo apt-get remove gazebo*
 
