@@ -27,4 +27,4 @@ Unfortunately, running `catkin_make` fails because this code was written for old
 
 Okay, with the help of https://bitbucket.org/osrf/gazebo/src/default/Migration.md and https://osrf-distributions.s3.amazonaws.com/ign-math/api/1.0.0/namespaceignition_1_1math.html, the workspace is ported to work with Gazebo9.
 
-
+Present state: The workspace builds, but available world files fail or do not provide a sonar feed when using `roslaunch`.
