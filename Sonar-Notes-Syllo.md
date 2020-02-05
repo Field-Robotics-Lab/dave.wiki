@@ -23,4 +23,8 @@ Unfortunately, running `catkin_make` fails because this code was written for old
 
 * We need to link to a header besides `opencv2/contrib/contrib.hpp`.
 * Change `math::Vector3` to `ignition::math::Vector3`.  `math::Angle`, math::Pose changed.
-* `GetLaserShape` may now be `LaserShape`, `GetWorldName` may be `WorldName`, `GetSimTime` changed, `GetRangeMax` may be `RangeMax`, `GetRangeMin` may be `RangeMin`, `GetRayCount` may be `RayCount`, `GetRangeCount` may bye `RangeCount`, `GetVerticalRayCount` may be `VerticalRayCount`, 
+* `GetLaserShape` may now be `LaserShape`, `GetWorldName` may be `WorldName`, `GetSimTime` changed, `GetRangeMax` may be `RangeMax`, `GetRangeMin` may be `RangeMin`, `GetRayCount` may be `RayCount`, `GetRangeCount` may bye `RangeCount`, `GetVerticalRayCount` may be `VerticalRayCount`.
+
+Okay, with the help of https://bitbucket.org/osrf/gazebo/src/default/Migration.md and https://osrf-distributions.s3.amazonaws.com/ign-math/api/1.0.0/namespaceignition_1_1math.html, the workspace is ported to work with Gazebo9.
+
+
