@@ -14,11 +14,6 @@
 
       source /opt/ros/melodic/setup.bash
 
-* Uninstall the older Gazebo 9 that was installed when installing ROS Melodic:
-
-      sudo apt-get remove libgazebo*
-      sudo apt-get remove gazebo*
-
 * Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
 
       curl -sSL http://get.gazebosim.org | sh
