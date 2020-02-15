@@ -105,3 +105,21 @@ but putting this into `uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacr
 There is likely a syntax error inside macro `robot-description`.
 
 By creating launch and xacro files in realistic_sonar_sim_48, we can start the UUV with available sonar service `rexrov/depth/image_raw_sonar` of type `sensor_msgs/Image`.  When echoing this topic, I see that a large array of integers ins being generated.  Unfortunately, when running `rqt_image_view` on the image, the image is black.
+
+# Fix
+Add macro invocation and fix parameter list as seen in branch https://github.com/NickSadjoli/uuv_simulator/tree/realistic-sonar-sim-48:
+
+* Add `forward_looking_sonar` macro invocation in `src/uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro`
+* Fix parameter list for `forward_looking_sonar` in `src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro`.  Also add another macro, `fl_multibeam_generic`.
+
+Here is the diff for `sonar_snippets.xacro`:
+
+    diff -r uuv_ws2/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro uuv_ws3/src/uuv_simulator/uuv_sensor_plugins/uuv_sensor_ros_plugins/urdf/sonar_snippets.xacro
+    156c132
+    <       <visualize>true</visualize>
+    ---
+    >       <visualize>false</visualize>
+    193c169
+    <       samples fov width height *inertia *origin *visual">
+    ---
+    >       samples fov width height *inertia *origin">
