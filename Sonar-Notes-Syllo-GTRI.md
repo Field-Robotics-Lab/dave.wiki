@@ -1,4 +1,4 @@
-This page looks at running Sonar from SyllogismRXS/syllo-gazebo, https://github.com/SyllogismRXS/syllo-gazebo, based on paper "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo".
+This page looks at running Sonar from SyllogismRXS/syllo-gazebo, https://github.com/SyllogismRXS/syllo-gazebo, based on paper "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo", Georgia Tech.
 
 Install syllo-gazebo:
 
