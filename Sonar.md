@@ -4,6 +4,10 @@ File `rexrov_oberon7.xacro` loads `rexrov_base.xacro` which loads `sensor_snippe
 
 Launch file `uuv_dave.launch` runs `upload_rexrov_oberon7.launch` which runs `rexrov_oberon7.xacro`.  Launch file `uuv_dave.launch` also runs the `rqt_image_view` GUI for showing the sonar image service at `/rexrov/depth/image_raw_sonar`.  An additional instance of `rqt_mage_view` may be started for observing other views such as camera views.
 
+Here is an example Sonar view:
+
+![Example Sonar image](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/screenshots/example_sonar.png)
+
 Experiments may be performed on Sonar code by modifying `src/gazebo_ros_image_sonar.cpp` then typing:
 
     cd ~/uuv_ws
@@ -13,5 +17,5 @@ and then starting Gazebo:
 
     roslaunch uuv_dave uuv_dave.launch
 
-Gazebo can fail to start if an earlier instance is running.  Check for existing `gzclient` and `gzserver` processes.  Intermittently, failures such as a blank sonar window or an unresponsive UUV may occur, possibly due to race conditions in startup.
+Gazebo can fail to start if an earlier instance is running.  Check for existing `gzclient` and `gzserver` processes.  Failures such as a blank sonar window or an unresponsive UUV may intermittently occur, possibly due to race conditions in startup.
     
