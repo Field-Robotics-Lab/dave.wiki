@@ -12,5 +12,5 @@ and then starting Gazebo:
 
     roslaunch uuv_dave uuv_dave.launch
 
-Gazebo can fail to start if an earlier instance is running.  Check for existing `gzclient` and `gzserver` processes.
+Gazebo can fail to start if an earlier instance is running.  Check for existing `gzclient` and `gzserver` processes.  Other failures such as a blank sonar window or an unresponsive UUV intermittently occur, possibly due to race conditions in startup.
     
