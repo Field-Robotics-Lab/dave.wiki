@@ -26,3 +26,6 @@ Project DAVE may be installed directly on your host or run using Docker:
 * To install ROS Melodic, Gazebo 9, and DAVE directly on your host, see [[Installing DAVE]].
 * To use Project DAVE through a Docker container, which isolates ROS Melodic, Gazebo 9, and DAVE from the rest of your host, see [[DAVE with Docker]].
 
+# Demos
+* Teleop retrieval of a rectangular bar from the sea floor using an Oberon 7 arm mounted on a RexROV vehicle.
+
