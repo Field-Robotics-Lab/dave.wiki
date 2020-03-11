@@ -1,1 +1,1 @@
-[![Bar retrieval demo 1]Bar retrieval demo 1](https://youtu.be/QrkXKbiY-HQ)
+[![Bar retrieval demo 1](https://youtu.be/QrkXKbiY-HQ)](https://youtu.be/QrkXKbiY-HQ)
