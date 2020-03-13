@@ -68,10 +68,10 @@ Project DAVE consists of this repository along with other UUV components availab
   git clone https://github.com/uuvsimulator/uuv_manipulators.git # the manipulator arm , Oberon, more?
   ```
   or with SSH
-  ```
- cd ~/uuv_ws/src/
- git clone git@github.com:Field-Robotics-Lab/DAVE.git
- git clone git@github.com:Field-Robotics-Lab/gtri_based_sonar.git
+  ```bash
+  cd ~/uuv_ws/src/
+  git clone git@github.com:Field-Robotics-Lab/DAVE.git
+  git clone git@github.com:Field-Robotics-Lab/gtri_based_sonar.git
   ```
 * Build
   ```bash
