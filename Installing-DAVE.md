@@ -1,4 +1,7 @@
 # Install ROS and Gazebo
+
+## Install ROS Melodic
+
 * Install ROS Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
 
   Install sources list, keys, ROS Melodic, initialize rosdep:
@@ -14,6 +17,8 @@
 
       source /opt/ros/melodic/setup.bash
 
+## Install Gazebo 9
+
 * Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
 
       curl -sSL http://get.gazebosim.org | sh
@@ -25,6 +30,16 @@
   then run Gazebo to verify that it starts:
 
       gazebo
+
+  Verify that a supported version of gazebo is installed with
+ 
+`gazebo --version`
+
+which should yield something like...
+
+`Gazebo multi-robot simulator, version 9.12.0`
+
+## Graphics Drivers
 
   If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxconfig.org/how-to-install-the-nvidia-drivers-on-ubuntu-18-04-bionic-beaver-linux
 
