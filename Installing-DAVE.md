@@ -67,10 +67,11 @@ Project DAVE consists of this repository along with other UUV components availab
   git clone https://github.com/uuvsimulator/uuv_simulator.git # the UUV body
   git clone https://github.com/uuvsimulator/uuv_manipulators.git # the manipulator arm , Oberon, more?
   ```
-* Install dependencies
-  ```bash
-  cd ~/uuv_ws
-  rosdep install --from-paths src --ignore-src --rosdistro=melodic -y --skip-keys "gazebo gazebo_msgs gazebo_plugins gazebo_ros gazebo_ros_control gazebo_ros_pkgs"
+  or with SSH
+  ```
+ cd ~/uuv_ws/src/
+ git clone git@github.com:Field-Robotics-Lab/DAVE.git
+ git clone git@github.com:Field-Robotics-Lab/gtri_based_sonar.git
   ```
 * Build
   ```bash
