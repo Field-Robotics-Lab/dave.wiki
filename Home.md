@@ -23,7 +23,7 @@ We recommend a standard joystick controller for testing the UUV and its arm and 
 # Setup
 Project DAVE may be installed directly on your host or run using Docker:
 
-* To install ROS Melodic, Gazebo 9, and DAVE directly on your host, see [[Installing DAVE]].
+* To install ROS Melodic, Gazebo 9, UUV Simulator and DAVE directly on your host, see [[Installing DAVE]].
 * To use Project DAVE through a Docker container, which isolates ROS Melodic, Gazebo 9, and DAVE from the rest of your host, see [[DAVE with Docker]].
 
 # Demos
