@@ -17,13 +17,33 @@
 
       source /opt/ros/melodic/setup.bash
 
+## Install Other ROS Dependencies
+
+See https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_ros_extras.sh
+
 ## Install Gazebo 9
 
-* Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
+Currently DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 3/13/2020, Gazebo 9.12).
 
-      curl -sSL http://get.gazebosim.org | sh
+### Option 1: Using script
 
-  and upgrade ignition-math:
+Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
+
+```bash
+curl -sSL http://get.gazebosim.org | sh
+```
+
+Without reviewing this script, be careful that you are getting the appropriate version of Gazebo.
+
+### Option 2: Step-by-step
+
+It may be safer to use the step-by-step guidance from http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
+
+After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
+
+### Gazebo setup
+ 
+Upgrade ignition-math:
 
       sudo apt upgrade libignition-math2
 
@@ -46,6 +66,9 @@ which should yield something like...
 * Install ROS effort controllers because the manipulator arm requires `effort_controllers/JointEffortController`:
 
       sudo apt-get install ros-melodic-effort-controllers
+
+
+# [UUV Simulator Setup For DAVE](https://github.com/Field-Robotics-Lab/DAVE/wiki/UUV-Simulator-Setup)
 
 # Install Project DAVE
 Project DAVE consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
