@@ -68,7 +68,9 @@ which should yield something like...
       sudo apt-get install ros-melodic-effort-controllers
 
 
-# [UUV Simulator Setup For DAVE](https://github.com/Field-Robotics-Lab/DAVE/wiki/UUV-Simulator-Setup)
+# Install UUV Simulator Packages from Source
+
+[UUV Simulator Setup For DAVE](https://github.com/Field-Robotics-Lab/DAVE/wiki/UUV-Simulator-Setup)
 
 # Install Project DAVE
 Project DAVE consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
