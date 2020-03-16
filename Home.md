@@ -36,7 +36,7 @@ Project DAVE may be installed directly on your host or run using Docker:
 Walk through working examples to learn the structure of the project from working examples.  Includes demonstrations of functionality.
 
 * Teleop retrieval of a rectangular bar from the sea floor using an Oberon 7 arm mounted on a RexROV vehicle.
-* [Forward Looking Sonar - Standalone](tutorials/fls_model_standalone.md)
+* [Forward Looking Sonar - Standalone](fls_model_standalone)
 
 # Concepts
 
