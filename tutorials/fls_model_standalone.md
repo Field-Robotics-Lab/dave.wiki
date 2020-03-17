@@ -19,7 +19,9 @@ Run Gazebo with `roslaunch` so that Gazebo is aware of the models in the ROS pac
 roslaunch gazebo_ros empty_world.launch 
 ```
 
-You should now be able to graphically insert the model and see it in Gazebo.  Go to Insert tab in the GUI and navigation tot he blueview_p900 model.
+You should now be able to graphically insert the model and see it in Gazebo.  Go to Insert tab in the GUI and navigation tot he blueview_p900 model.  If successful you should see something like this...
+[[/tutorials/images/blueview_insert.png|ALT TEXT]]
+
 
 ## Create a world file with the new model already in place
 
