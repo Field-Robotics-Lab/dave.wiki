@@ -25,8 +25,32 @@ You should now be able to graphically insert the model and see it in Gazebo.  Go
 
 ## Create a world file with the new model already in place
 
+Following basic outline of [Tutorial: Using roslaunch to start Gazebo, world files and URDF models](http://gazebosim.org/tutorials?tut=ros_roslaunch).  Create a launch file and a world file to facilitate loading our `blueview_standalone.world` file with `roslaunch`.
 
+```
+roslaunch fls_gazebo blueview_standalone.launch 
+```
+
+Also add a few objects within the field of view of the sonar.
 
 ## Adding and configuring the plugin
 
+Generally following the [Intermediate: Velodyne](http://gazebosim.org/tutorials?tut=guided_i1) tutorial. In the `model.sdf` description,  add the sensor (of type [DepthCameraSensor](http://gazebosim.org/api/dev/classgazebo_1_1sensors_1_1DepthCameraSensor.html)) within the `forward_sonar_link` link SDF tags.
 
+There is not a lot of documentation on the Gazebo depth camera: [Use a Gazebo Depth Camera with ROS](http://gazebosim.org/tutorials/?tut=ros_depth_camera) and [DepthCameraSensor](http://gazebosim.org/api/dev/classgazebo_1_1sensors_1_1DepthCameraSensor.html).
+
+## Add viewer / visualization
+
+
+```rosrun rqt_image_view rqt_image_view ```
+
+[[/tutorials/images/standalone_sidebyside.png|ALT TEXT]]
+
+Use the rqt_image_view to look at the other image types to get a sense of the image generation process.
+
+
+Can also visualize using the Gazebo Topic Viewer
+
+[[/tutorials/images/blueview_gazeboviewer.png|ALT TEXT]]
+
+Then you can use Gazebo Translation and Rotation modes to move around the sonar head or the targets.
