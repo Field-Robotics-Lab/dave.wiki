@@ -68,4 +68,4 @@ Can also visualize using the Gazebo Topic Viewer
 
 [[/tutorials/images/blueview_gazeboviewer.png|ALT TEXT]]
 
-Then you can use Gazebo Translation and Rotation modes to move around the sonar head or the targets.
+Then you can use Gazebo Translation and Rotation modes to move around the sonar head or the targets.  Here is a [video demonstration](https://vimeo.com/398555796) of what you should see.
