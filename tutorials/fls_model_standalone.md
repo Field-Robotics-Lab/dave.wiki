@@ -1,8 +1,23 @@
 # Tutorial: FLS Standalone Model
-In this example we will create a `fls_gazebo` ROS package that includes a Gazebo model of a Blueview P900 forward looking sonar.
+
+In this example we will demonstrate one aspect of the `fls_gazebo` ROS package that includes a Gazebo model of a Blueview P900 forward looking sonar.
 See [creating new models](carlos_create_models) for generic past instructions on creating models.
 
+The goal is to great a standalone instance of the forward looking sonar model currently used in `uuv_simulator` to support testing and evaluation.
 
+
+## Quickstart
+
+To run the example, start gazebo with...
+```
+roslaunch fls_gazebo blueview_standalone.launch 
+```
+and then start the image viewer with...
+
+```rosrun rqt_image_view rqt_image_view ```
+and subscribe to `/depth/image_raw_sonar`.
+
+Below provides an outline of the steps taken to create this example.
 
 ## Creating a ROS package and a new model
 
