@@ -5,6 +5,7 @@ See [creating new models](carlos_create_models) for generic past instructions on
 
 The goal is to great a standalone instance of the forward looking sonar model currently used in `uuv_simulator` to support testing and evaluation.
 
+See [wiki discription of the image sonar plugin](image_sonar_description) for details on the plugin.
 
 ## Quickstart
 
@@ -14,7 +15,7 @@ roslaunch fls_gazebo blueview_standalone.launch
 ```
 which will start gazebo with a world file that includes the sonar model and two target objects.
 
-Then
+Then...
 ```
 roslaunch fls_gazebo blueview_visualize.launch 
 ```
