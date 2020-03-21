@@ -12,10 +12,21 @@ To run the example, start gazebo with...
 ```
 roslaunch fls_gazebo blueview_standalone.launch 
 ```
-and then start the image viewer with...
+which will start gazebo with a world file that includes the sonar model and two target objects.
 
-```rosrun rqt_image_view rqt_image_view ```
-and subscribe to `/depth/image_raw_sonar`.
+Then
+```
+roslaunch fls_gazebo blueview_visualize.launch 
+```
+The launch file also opens rqt and rviz to visualize the plugin generated images and point cloud.
+
+If everything works, you should see these three windows
+
+[[/tutorials/images/fls_standalone.png|ALT TEXT]]
+
+[[/tutorials/images/bv_visualize.png|ALT TEXT]]
+
+[[/tutorials/images/bv_rviz.png|ALT TEXT]]
 
 Below provides an outline of the steps taken to create this example.
 
