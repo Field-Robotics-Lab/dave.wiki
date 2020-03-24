@@ -6,7 +6,7 @@ This page describes usage for the reference configuration of Project DAVE.  The 
 
 Here is an example view:
 
-![UUV reference view](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/screenshots/uuv_reference_view.png)
+[[screenshots/uuv_reference_view.png]]
 
 # Run the UUV simulation
 
@@ -23,11 +23,11 @@ Right Bumper pressed | Oberon 7 Arm
 
 UUV body controls:
 
-![UUV body controls](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/drawings/joy_uuv_controller.png)
+[[drawings/joy_uuv_controller.png]]
 
 Oberon 7 Arm controls:
 
-![Arm controls](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/drawings/joy_arm_controller.png)
+[[drawings/joy_arm_controller.png]]
 
 # Control the Gazebo camera
 Control Gazebo's camera scene view using the mouse, see http://gazebosim.org/hotkeys.html.
