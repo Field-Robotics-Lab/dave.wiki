@@ -139,7 +139,7 @@ Here is the diff for `sonar_snippets.xacro`:
     ---
     >       samples fov width height *inertia *origin">
 
-# Syllogism GTRI
+# SyllogismRXS GTRI
 Here we look at running Sonar from SyllogismRXS/syllo-gazebo, https://github.com/SyllogismRXS/syllo-gazebo, based on paper "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo", Georgia Tech.
 
 Install syllo-gazebo:
