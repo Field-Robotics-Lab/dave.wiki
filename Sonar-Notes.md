@@ -1,7 +1,4 @@
-This page continues from 
-https://github.com/Field-Robotics-Lab/DAVE/wiki/Notes#sonar.
-
-Here we examine using the Sonar simulator provided in `uuv_simulator`.  Later we will examine gatech's Sonar simulator described in "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo".
+This page documents some details about Sonar models.
 
 # UUV
 File `uuv_simulator/uuv_assistants/templates/robot_model/urdf/sensors.xacro.template` adds sensors to the UUV frame, for example:
@@ -59,10 +56,6 @@ Code for the Gazebo Sonar plugin is under `uuv_ws/src/DAVE/sonar_dave_plugins`, 
 File `rexrov_oberon7.xacro` loads `rexrov_base.xacro` which loads `sensor_snippets` which loads `sonar_dave_plugins/urdf/sonar_snippets.xacro`, which defines several Sonar macros, in particular `forward_looking_sonar`.  File `rexrov_oberon7.xacro` uses macro `forward_looking_sonar` to instantiate the sonar.
 
 Launch file `uuv_dave.launch` runs `upload_rexrov_oberon7.launch` which runs `rexrov_oberon7.xacro`.  Launch file `uuv_dave.launch` also runs the `rqt_image_view` GUI for showing the sonar image service at `/rexrov/depth/image_raw_sonar`.  An additional instance of `rqt_image_view` may be started for observing other views such as camera views.
-
-Here is an example Sonar view:
-
-![Example Sonar image](https://github.com/Field-Robotics-Lab/DAVE/blob/master/doc/screenshots/example_sonar.png)
 
 Experiments may be performed on Sonar code by modifying `src/gazebo_ros_image_sonar.cpp` then typing:
 
@@ -128,7 +121,7 @@ There is likely a syntax error inside macro `robot-description`.
 
 By creating launch and xacro files in realistic_sonar_sim_48, we can start the UUV with available sonar service `rexrov/depth/image_raw_sonar` of type `sensor_msgs/Image`.  When echoing this topic, I see that a large array of integers ins being generated.  Unfortunately, when running `rqt_image_view` on the image, the image is black.
 
-# Fix
+## Fix
 Add macro invocation and fix parameter list as seen in branch https://github.com/NickSadjoli/uuv_simulator/tree/realistic-sonar-sim-48:
 
 * Add `forward_looking_sonar` macro invocation in `src/uuv_simulator/uuv_descriptions/robots/rexrov_oberon7.xacro`
@@ -145,3 +138,26 @@ Here is the diff for `sonar_snippets.xacro`:
     <       samples fov width height *inertia *origin *visual">
     ---
     >       samples fov width height *inertia *origin">
+
+# Syllogism GTRI
+Here we look at running Sonar from SyllogismRXS/syllo-gazebo, https://github.com/SyllogismRXS/syllo-gazebo, based on paper "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo", Georgia Tech.
+
+Install syllo-gazebo:
+
+    mkdir gits
+    cd gits
+    git clone https://github.com/SyllogismRXS/syllo-gazebo.git
+
+Port to work with newer ROS Melodic and Gazebo 9.  Issues include:
+
+* We need to link to a header besides `opencv2/contrib/contrib.hpp`.
+* Change `math::Vector3` to `ignition::math::Vector3`.  `math::Angle`, math::Pose changed.
+* `GetLaserShape` may now be `LaserShape`, `GetWorldName` may be `WorldName`, `GetSimTime` changed, `GetRangeMax` may be `RangeMax`, `GetRangeMin` may be `RangeMin`, `GetRayCount` may be `RayCount`, `GetRangeCount` may bye `RangeCount`, `GetVerticalRayCount` may be `VerticalRayCount`.
+
+Okay, with the help of https://bitbucket.org/osrf/gazebo/src/default/Migration.md and https://osrf-distributions.s3.amazonaws.com/ign-math/api/1.0.0/namespaceignition_1_1math.html, the workspace is ported to work with Gazebo9.
+
+# IVision
+The https://github.com/IvisionLab/sonar-simulation repository requires Ruby and QT4.  The install fails with a syntax error under bootstrap.sh.
+
+
+
