@@ -7,6 +7,7 @@ Project DAVE provides a "starting point" environment for performing UUV simulati
 
 2. Working Examples: Tutorials designed to improve familiarity with the capabilities of the simulation.
     * Teleop retrieval of a rectangular bar from the sea floor using an Oberon 7 arm mounted on a RexROV vehicle.
+    * [Examples of Vehicle Descriptions](vehicle_examples) 
     * [Forward Looking Sonar - Standalone](fls_model_standalone)
 
 # Concepts
