@@ -2,7 +2,7 @@ After successful installation, users will launch an underwater environment conta
 
 ## Controlling the Vehicle
 The vehicle can be teleoperated using a Gamepad.
-* Details for maneuvering vehicle and arm are listed in the [Logitech F310 Gamepad Mapping](Logitech-F310-Gamepad-Mapping)
+* The [Logitech F310 Gamepad Mapping](Logitech-F310-Gamepad-Mapping) provides key mappings for maneuvering the vehicle and arm. 
 
 ## Demonstration Videos
 Below are a few videos that demonstrate teleoperation of the vehicle and arm to successfully grasp the rectangular bar.
