@@ -14,6 +14,7 @@ Project DAVE provides a "starting point" environment for performing UUV simulati
 Documentation of high-level explanations and background material, including theories of operation.
 
 * [Working notes for UUV Simulator](Notes).
+* [UUV Simulator Reference](uuv_simulator-reference)
 * [Working notes for Sonar sensors](Sonar-Notes).
 
 # Troubleshooting
