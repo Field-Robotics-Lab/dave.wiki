@@ -1,3 +1,3 @@
 [[Home]]
 [[Installation]]
-[Vehicle Descriptions](Examples-of-Vehicle-Descriptions)
+[Vehicle Descriptions](vehicle_examples)
