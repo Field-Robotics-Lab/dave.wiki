@@ -11,8 +11,10 @@ Project DAVE provides a "starting point" environment for performing UUV simulati
     * [Forward Looking Sonar - Standalone](fls_model_standalone)
 
 # Concepts
-
 Documentation of high-level explanations and background material, including theories of operation.
+
+* [Working notes for UUV Simulator](Notes).
+* [Working notes for Sonar sensors](Sonar-Notes).
 
 # Troubleshooting
 
