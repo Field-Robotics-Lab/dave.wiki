@@ -6,7 +6,7 @@ Project DAVE provides a "starting point" environment for performing UUV simulati
 1. [[Installation]]: Pages for installing the project for the first time, including system requirements and two installation options (host-based vs. installation with Docker).
 
 2. Working Examples: Tutorials designed to improve familiarity with the capabilities of the simulation.
-    * [Retrieving a Bar from the Seafloor](Bar-Retrieval-Demos).
+    * [Retrieving a Bar from the Seafloor](Teleop-Bar-Retrieval).
     * [Examples of Vehicle Descriptions](vehicle_examples) 
     * [Forward Looking Sonar - Standalone](fls_model_standalone)
 
