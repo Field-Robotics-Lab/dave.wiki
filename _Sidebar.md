@@ -3,7 +3,7 @@
 * [[Installation]]
 * [Bar Retrieval](Teleop-Bar-Retrieval)
 * [Vehicle Descriptions](vehicle_examples)
-* [Sonar Models](Sonar)
+* [[Sonar Models]]
 
 #### Concepts
 * [UUV Simulator Notes](Notes).
