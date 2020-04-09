@@ -100,6 +100,7 @@ Project DAVE consists of this repository along with other UUV components availab
   ```
 * Build
   ```bash
+  cd ~/uuv_ws
   catkin_make
   ```
 * Source new setup.bash by typing this:
