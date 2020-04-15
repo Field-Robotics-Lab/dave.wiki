@@ -40,11 +40,11 @@ Sonar view:
 [[screenshots/basement_tank_cylinder_sonar.png]]
 
 # GTRI
-A GTRI-based sonar model is available in `gtri_based_sonar_gazebo` which was installed as described in [[Installing DAVE]].  Run with:
+A GTRI-based sonar model is available in `gtri_based_sonar_gazebo` which was installed as described in [[Install Directly on Host]].  Run with:
 
-    roslaunch gtri_based_sonar_gazebo basic.launch
+    roslaunch gtri_based_fls blueview_basement_cylinder.launch
 
-Move the Sonar using the `velocity_control` XTerminal.  Example view:
+Here is the view:
 
-[[screenshots/example_gtri_sonar.png]]
+[[screenshots/gtri_based_fls_tank.png]]
     
