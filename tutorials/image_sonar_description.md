@@ -4,6 +4,7 @@ The uuv_simulator includes the [gazebo_ros_image_sonar.cpp](https://github.com/u
 
 These notes are an attempt to describe both the plugin interface as well as the methods used in the implementation.
 
+See [fls_model_standalone](fls_model_standalone) for a working example.
 
 # Theory of Operation
 
@@ -27,14 +28,14 @@ The topic names can be described in the plugin SDF.  For this example, we have t
 
 | Message Type | Default or Typical Topic | Description |
 | ------------ | ------------------------ | ----------  |
-| sensor_msgs::PointCloud2 | /blueview_p900/point_cloud | |
+| sensor_msgs::PointCloud2 | /blueview_p900/point_cloud | The DepthCamera class provides a each new rgp point cloud which is published by the plugin.  See [Depth Campa API](https://ignitionrobotics.org/api/rendering/2.0/classignition_1_1rendering_1_1DepthCamera.html#aa4688678425619f843282d0b3b4b6918) |
 | ------------ | ------------------------ | ----------  |
 | sensor_msgs::Image      | /blueview_p900/image_depth | |
 | sensor_msgs::Image      | /blueview_p900/image_depth_normals | |
 | sensor_msgs::Image      | /blueview_p900/image_depth_multibeam | |
 | sensor_msgs::Image      | /blueview_p900/image_depth_normals | |
 | sensor_msgs::Image      | /blueview_p900/image_depth_raw_sonar | |
-| sensor_msgs::Image      | /blueview_p900/image_depth_sonar | |
+| sensor_msgs::Image      | /blueview_p900/image_depth_sonar | This is the 2D sonar view that mimics what is to be expected from sonar ouput. |
 | sensor_msgs::CameraInfo | /blueview_p900/image_depth/camera_info | |
 | -----------------       | ---------------------- | --- |
 | sensor_msgs::Image | /blueview_p900/image_raw
@@ -55,4 +56,32 @@ For the DepthCameraPlugin we see this implmentation pattern:
     * DepthCameraPlugin (Inherits from SensorPlugin): Source ( [DepthCameraPlugin.cc](https://bitbucket.org/osrf/gazebo/src/9_to_10_2020-01-23/plugins/DepthCameraPlugin.cc) ), [API](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1DepthCameraPlugin.html)
 
 
-For the Image Sonar, the DepthCameraPluign is replaced with the image sonar plugin.
+For the Image Sonar, the DepthCameraPlugin is replaced with the image sonar plugin in the tree above.  GazeboRosImageSonar inherits from the SensorPlugin and [GazeboRosCameraUtils](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosCameraUtils.html)
+
+Here is how the 2D sonar image is created:
+
+* Plugin sets up connection so that [DepthCamera ConnectNewDepthFrame](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1rendering_1_1DepthCamera.html#a19c8f3b8c4a2cbc8b74221f143aadb8e) event calls...
+	* OnNewDepthFrame, calls...
+		* ComputeSonarImage...
+			* Creates an [OpenCV Mat](https://docs.opencv.org/trunk/d3/d63/classcv_1_1Mat.html), depth_image, from the DepthCamera image
+			* Calls ComputeNormalImage to generate normal_image from the depth_image
+			* Calls ConstructSonarImage to generate multibeam_image from depth and normal images.
+			* Calls ConstructScanImage to genereate raw_scan from depth and multibeam images.  The raw_scan is a 400xN single channel, 32-bit OpenCV image ([CV_32FC1](https://gist.github.com/yangcha/38f2fa630e223a8546f9b48ebbb3e61a))  N is set by the horizontal FOV, where N = 2*(400*sin(fov/2))+20.  fov is the horizontal FOV; in [the example](https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf) this is 88.6 degrees
+				* A couple of TODO comments here on things that could be done.  Currently the size of the scan and the range! are hard-coded.
+				* The values for camera intrinsic prameters `focal_length_`, `cx_` and `cy_` are from [GazeboRosCameraUtils](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosCameraUtils.html).  Have to look at [source](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/melodic-devel/gazebo_plugins/src/gazebo_ros_camera_utils.cpp) to find the defaults: 
+					* focal_length = width/(2*tan(hfov/2)) 
+					* principal point
+						* cx_= (width+1)/2
+						* cy_= (height+1)/2
+				* Applies median filter: TODO
+				* Publishes the raw sonar image
+			* Calls ConstructVisualScanImage to generate visual_scan (the 2D sonar view) from the raw_scan
+			    * Draws the pie shaped scan image, including the background, grid-lines, etc.  Uses OpenCV to draw the image.
+			    * Color mapping from image intensity is fixed / hard-coded.
+				* Publishes the scan
+			* Publishes the depth_image (from the DepthCamera)
+
+
+Some questions:
+
+* The horizontal FOV is set in the example https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf.  In the [Camera::UpdateFOV()](https://bitbucket.org/osrf/gazebo/src/5f48d294547f2eccf368de73080470290dd6a3b1/gazebo/rendering/Camera.cc?at=default#Camera.cc-2006) function the vertical FOV is set by the camera aspect ratio.  Would we save some cycles by changing the camera image height in https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf ?
