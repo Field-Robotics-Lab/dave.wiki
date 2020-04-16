@@ -10,7 +10,7 @@ roslaunch dvl_gazebo teledyne_whn_standalone.launch
 ```
 
 ```
-roslaunch dvl_gazebo teledyne_whn_standalone.launch
+roslaunch dvl_gazebo test_teledyne_whn.launch
 ```
 Once Gazebo is up, choosing to "Follow" the `teledyne_whn` model simplifies the visualization.
 
