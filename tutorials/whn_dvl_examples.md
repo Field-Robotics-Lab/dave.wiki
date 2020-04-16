@@ -8,7 +8,7 @@ The package contains two launch files that can be run independently (both covere
 ```
 roslaunch dvl_gazebo teledyne_whn_standalone.launch
 ```
-
+OR
 ```
 roslaunch dvl_gazebo test_teledyne_whn.launch
 ```
