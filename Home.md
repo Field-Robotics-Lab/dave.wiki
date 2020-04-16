@@ -9,6 +9,7 @@ Project DAVE provides a "starting point" environment for performing UUV simulati
     * [Retrieving a Bar from the Seafloor](Teleop-Bar-Retrieval).
     * [Examples of Vehicle Descriptions](vehicle_examples) 
     * [Forward Looking Sonar - Standalone](fls_model_standalone)
+    * [Doppler Velocity Logger Examples](whn_dvl_examples)
 
 # Concepts
 Documentation of high-level explanations and background material, including theories of operation.
