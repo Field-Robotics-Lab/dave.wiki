@@ -9,6 +9,18 @@ See [fls_model_standalone](fls_model_standalone) for a working example.
 # Theory of Operation
 
 
+# History and Background
+
+Origins of this implementation are Cerqueira's "A novel GPU-based sonar simulator for real-time applications", although it is yet to be determined how consistent the current implmentation is with this description.  An abreviate summary of the plugin is taken from [UUV Simulator Issue #48](https://github.com/uuvsimulator/uuv_simulator/issues/48)
+
+1. Original implementation from the paper, using Gazebo+Rock https://github.com/romulogcerqueira/sonar_simulation
+2. KTH, SMARC @nilsbore implementation (https://github.com/smarc-project/smarc_simulations/blob/master/smarc_gazebo_plugins/smarc_gazebo_ros_plugins/src/gazebo_ros_image_sonar.cpp) claimed to be an implementation of "A novel GPU-based sonar simulator for real-time applications".
+3. Cherry picking from @nilsbore and @NickSadjoli  was committed to uuv_simulator in [PR#348](https://github.com/uuvsimulator/uuv_simulator/pull/348), 12 March 2019.  This is what is currently used in uuv_simulator for FLS 
+	1. The SMARC implementation was last updated 20 Nov., 2018.  Note that there are three versions of the sensor in [smarc_gazebo_ros_plugins](https://github.com/smarc-project/smarc_simulations/tree/master/smarc_gazebo_plugins/smarc_gazebo_ros_plugins/src)
+	2. The @NickSadjoli fork of [gazebo_ros_image_sonar.cpp](https://github.com/NickSadjoli/uuv_simulator/blob/realistic-sonar-sim-48/uuv_sensor_plugins/uuv_sensor_ros_plugins/src/gazebo_ros_image_sonar.cpp) was last changed 22 Feb., 2019
+	3. Given the above, can assume that the version in uuv_simulator is the most recent.
+
+
 
 # ROS Interface
 
@@ -58,7 +70,13 @@ For the DepthCameraPlugin we see this implmentation pattern:
 
 For the Image Sonar, the DepthCameraPlugin is replaced with the image sonar plugin in the tree above.  GazeboRosImageSonar inherits from the SensorPlugin and [GazeboRosCameraUtils](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosCameraUtils.html).  It borrows heavily from the [GazeboRosDepthCamera](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosDepthCamera.html) class.
 
-Here is how the 2D sonar image is created:
+The GazeboRosImageSonar recieves the depth image from the DepthCameraSensor.  A bit 
+A bit about how the DepthCameraSensor works.
+
+	* The basic idea is to use a render to texture workflow to create a 2D texture that represents depth as observed from the camera location.  See [Z-buffering](https://docs.unity3d.com/Manual/SL-CameraDepthTexture.html), [Unity - Using Depth Textures](https://docs.unity3d.com/Manual/SL-DepthTextures.html), https://docs.unity3d.com/Manual/SL-CameraDepthTexture.html
+	* For each render cycle, the DepthCameraSensor copies the (DepthCamera](https://bitbucket.org/osrf/gazebo/src/9_to_10_2020-01-23/gazebo/rendering/DepthCamera.cc) *depth buffer*, which is a 1-D, 32-bit float array that is clipped, setting values outside of the near and far bounds to +/-infinity.  See [DepthCameraSensor.cc::UpdateImpl](https://bitbucket.org/osrf/gazebo/src/ad0c7c71a3aeb6d2e184041c6fde460da7d325c4/gazebo/sensors/DepthCameraSensor.cc?at=default#lines-130).  It appears that, unlike with Unity, the depth buffer is represented in engineering units of meters.
+
+Here is how the 2D sonar image is created by the GazeboRosImageSonar plugin:
 
 * Plugin sets up connection so that [DepthCamera ConnectNewDepthFrame](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1rendering_1_1DepthCamera.html#a19c8f3b8c4a2cbc8b74221f143aadb8e) event calls...
 	* OnNewDepthFrame, calls...
