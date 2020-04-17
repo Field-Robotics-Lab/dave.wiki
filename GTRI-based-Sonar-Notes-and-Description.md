@@ -5,3 +5,18 @@ The GTRI-based Sonar model at https://github.com/Field-Robotics-Lab/gtri_based_s
 * Modules not related to modeling Sonar have been removed in order to simplify the repository.
 
 See https://github.com/Field-Robotics-Lab/DAVE/wiki/Sonar-Models#gtri for usage and example screenshot.
+
+# .xacro Interface
+Here is a proposed xacro macro for instantiating a named Sonar instance onto a parent link:
+
+Name: `gtri_based_fls`.
+Parameters: `namespace`, `suffix`, `parent_link`, `topic`, `*origin`.
+
+# ROS Interface
+Here are the topics published by the Sonar model:
+
+| Message type | Suggested topic name | Description |
+--- | --- | ---
+`sensor_msgs::PointCloud` | `sonar_cloud` | The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html
+`sensor_msgs::
+`sensor_msgs::CameraInfo` | `sonar_image_camera_info` | The height, width, and timestamp of the currently available Sonar image.
