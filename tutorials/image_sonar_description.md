@@ -56,16 +56,20 @@ For the DepthCameraPlugin we see this implmentation pattern:
     * DepthCameraPlugin (Inherits from SensorPlugin): Source ( [DepthCameraPlugin.cc](https://bitbucket.org/osrf/gazebo/src/9_to_10_2020-01-23/plugins/DepthCameraPlugin.cc) ), [API](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1DepthCameraPlugin.html)
 
 
-For the Image Sonar, the DepthCameraPlugin is replaced with the image sonar plugin in the tree above.  GazeboRosImageSonar inherits from the SensorPlugin and [GazeboRosCameraUtils](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosCameraUtils.html)
+For the Image Sonar, the DepthCameraPlugin is replaced with the image sonar plugin in the tree above.  GazeboRosImageSonar inherits from the SensorPlugin and [GazeboRosCameraUtils](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosCameraUtils.html).  It borrows heavily from the [GazeboRosDepthCamera](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosDepthCamera.html) class.
 
 Here is how the 2D sonar image is created:
 
 * Plugin sets up connection so that [DepthCamera ConnectNewDepthFrame](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1rendering_1_1DepthCamera.html#a19c8f3b8c4a2cbc8b74221f143aadb8e) event calls...
 	* OnNewDepthFrame, calls...
 		* ComputeSonarImage...
-			* Creates an [OpenCV Mat](https://docs.opencv.org/trunk/d3/d63/classcv_1_1Mat.html), depth_image, from the DepthCamera image
+			* Converts the float pointer to an [OpenCV Mat](https://docs.opencv.org/trunk/d3/d63/classcv_1_1Mat.html), depth_image, from the DepthCamera image.  Mat is CV_32FC1 (32-bit one-channel)
 			* Calls ComputeNormalImage to generate normal_image from the depth_image
+				* Applies 2D filtering
+				* [Dialates](https://docs.opencv.org/2.4/doc/tutorials/imgproc/erosion_dilatation/erosion_dilatation.html) image 
 			* Calls ConstructSonarImage to generate multibeam_image from depth and normal images.
+				* Implements the sonar equations.  Target strenght, source level, noise level and directivity index are all hardcoded!  These should be parameterized and/or parts of the models and environments.
+				* Publishes the sonar equation image - the multibeam_image.
 			* Calls ConstructScanImage to genereate raw_scan from depth and multibeam images.  The raw_scan is a 400xN single channel, 32-bit OpenCV image ([CV_32FC1](https://gist.github.com/yangcha/38f2fa630e223a8546f9b48ebbb3e61a))  N is set by the horizontal FOV, where N = 2*(400*sin(fov/2))+20.  fov is the horizontal FOV; in [the example](https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf) this is 88.6 degrees
 				* A couple of TODO comments here on things that could be done.  Currently the size of the scan and the range! are hard-coded.
 				* The values for camera intrinsic prameters `focal_length_`, `cx_` and `cy_` are from [GazeboRosCameraUtils](http://docs.ros.org/melodic/api/gazebo_plugins/html/classgazebo_1_1GazeboRosCameraUtils.html).  Have to look at [source](https://github.com/ros-simulation/gazebo_ros_pkgs/blob/melodic-devel/gazebo_plugins/src/gazebo_ros_camera_utils.cpp) to find the defaults: 
@@ -73,7 +77,8 @@ Here is how the 2D sonar image is created:
 					* principal point
 						* cx_= (width+1)/2
 						* cy_= (height+1)/2
-				* Applies median filter: TODO
+				* Applies median filter: Applies [OpenCV dialate function](https://docs.opencv.org/2.4/doc/tutorials/imgproc/erosion_dilatation/erosion_dilatation.html).  Parameterizing this would be an improvement.
+				* Applies speckle noise: Applies multiplicative Gaussian noise.  Could/should be parameterized
 				* Publishes the raw sonar image
 			* Calls ConstructVisualScanImage to generate visual_scan (the 2D sonar view) from the raw_scan
 			    * Draws the pie shaped scan image, including the background, grid-lines, etc.  Uses OpenCV to draw the image.
@@ -82,6 +87,10 @@ Here is how the 2D sonar image is created:
 			* Publishes the depth_image (from the DepthCamera)
 
 
-Some questions:
+Some questions and thoughts for improvement.
 
-* The horizontal FOV is set in the example https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf.  In the [Camera::UpdateFOV()](https://bitbucket.org/osrf/gazebo/src/5f48d294547f2eccf368de73080470290dd6a3b1/gazebo/rendering/Camera.cc?at=default#Camera.cc-2006) function the vertical FOV is set by the camera aspect ratio.  Would we save some cycles by changing the camera image height in https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf ?
+* The horizontal FOV is set in the [FLS example](https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf).  In the [Camera::UpdateFOV()](https://bitbucket.org/osrf/gazebo/src/5f48d294547f2eccf368de73080470290dd6a3b1/gazebo/rendering/Camera.cc?at=default#Camera.cc-2006) function the vertical FOV is set by the camera aspect ratio.  Would we save some cycles by changing the camera image height in  https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf ?
+* Improve specal noise application.  
+ 	* Currently hardcoded - shoudl be parameterized
+ 	* Do some research into how else it can be done?
+* Add a flag to be able to turn off publishing all the intermediate images.
