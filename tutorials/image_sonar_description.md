@@ -8,6 +8,20 @@ See [fls_model_standalone](fls_model_standalone) for a working example.
 
 # Theory of Operation
 
+Conceptually the image generation is based on Gazebo's DepthCameraSensor rasterization which is then transformed to a 2D sonar scan.  Below is an outline of the process with more details in the Implementation Description below.
+
+## DepthCameraSensor
+
+Gazebo's [DepthCameraSensor](https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1DepthCameraSensor.html) provides the *depth buffer* (or *z-buffer*) from the rendering engine.  This is done via *rasterization* (as opposed to ray tracing).  [Rasterization: A Practical Implementation](https://www.scratchapixel.com/lessons/3d-basic-rendering/rasterization-practical-implementation/overview-rasterization-algorithm) provides a very nice overview of rasterization vis a vis ray-tracing.
+
+## GazeboRosImageSonar
+
+Applies a number of transformations to convert the depth buffer to 2D sonar scan image.
+
+1. Depth-buffer -> Normal-image:  Calculates normalized gradients in x, y and z and stores result as three channel (RBG) image.
+1. Depth-buffer and Normal-image -> Multibeam-image (SNR): Implements sonar equations with arbitrary constants.  Target strength is proportional to the z channel of the gradient information from the Normal-image.  Removes offset and normalizes the sonar signal-to-noise ratio (SNR).  Resulting Multibeam-image is value of normalized SNR stored in image plane coordinates and published as an 8-bit monochrome image.  
+1. Depth-buffer and Multibeam-image (SNR) -> Raw-scan: Based on intrinsic camera parameters, creates 2D scan perspective (the horizontal slice) from the Multibeam-image (SNR) at the Depth-buffer location.  Applies a median filter (dialation) and addes Gaussian speckle noise.
+1. Raw-scan -> Visual-scan: Draws the view (grid-lines and blue background) and applies hard-coded, ad-hoc color map.
 
 # History and Background
 
@@ -83,10 +97,13 @@ Here is how the 2D sonar image is created by the GazeboRosImageSonar plugin:
 		* ComputeSonarImage...
 			* Converts the float pointer to an [OpenCV Mat](https://docs.opencv.org/trunk/d3/d63/classcv_1_1Mat.html), depth_image, from the DepthCamera image.  Mat is CV_32FC1 (32-bit one-channel)
 			* Calls ComputeNormalImage to generate normal_image from the depth_image
-				* Applies 2D filtering
-				* [Dialates](https://docs.opencv.org/2.4/doc/tutorials/imgproc/erosion_dilatation/erosion_dilatation.html) image 
+				* Applies 2D filtering to generate the depth gradients via [Sobel Operator](https://en.wikipedia.org/wiki/Sobel_operator). Generates gradients in x and y.
+				* Uses [erode](https://docs.opencv.org/2.4/doc/tutorials/imgproc/erosion_dilatation/erosion_dilatation.html) to set normals to zero where depth is zero.
+				* Note - it seems like only the 3rd channel of the normal image is used by the next step, so could throw away the first two channels?
+				* Note - the normalization seems to be ad hoc.
+				* Note - the result seems to be functionally equivalent to inverting the original depth buffer.
 			* Calls ConstructSonarImage to generate multibeam_image from depth and normal images.
-				* Implements the sonar equations.  Target strenght, source level, noise level and directivity index are all hardcoded!  These should be parameterized and/or parts of the models and environments.
+				* Implements the sonar equations.  Target strength, source level, noise level and directivity index are all hardcoded!  These should be parameterized and/or parts of the models and environments.
 				* Publishes the sonar equation image - the multibeam_image.
 			* Calls ConstructScanImage to genereate raw_scan from depth and multibeam images.  The raw_scan is a 400xN single channel, 32-bit OpenCV image ([CV_32FC1](https://gist.github.com/yangcha/38f2fa630e223a8546f9b48ebbb3e61a))  N is set by the horizontal FOV, where N = 2*(400*sin(fov/2))+20.  fov is the horizontal FOV; in [the example](https://github.com/Field-Robotics-Lab/DAVE/blob/master/fls_gazebo/models/blueview_p900/model.sdf) this is 88.6 degrees
 				* A couple of TODO comments here on things that could be done.  Currently the size of the scan and the range! are hard-coded.
