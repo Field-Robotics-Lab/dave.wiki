@@ -4,6 +4,7 @@ The GTRI-based Sonar model at https://github.com/Field-Robotics-Lab/gtri_based_s
 * The algorithm for converting the point cloud from the Gazebo Ray module to a Gazebo camera image has been merged into the Gazebo module.  The image is no longer calculated and advertised on a separate ROS Node.
 * Modules not related to modeling Sonar have been removed in order to simplify the repository.
 
+# Example Usage
 See https://github.com/Field-Robotics-Lab/DAVE/wiki/Sonar-Models#gtri for usage and example screenshot.
 
 # .xacro Interface
@@ -13,7 +14,7 @@ Name: `gtri_based_fls`.
 Parameters: `namespace`, `suffix`, `parent_link`, `topic`, `*origin`.
 
 # ROS Interface
-Here are the topics published by the Sonar model:
+Here are the topics published by this Sonar model:
 
 | Message type | Suggested topic name | Description |
 --- | --- | ---
