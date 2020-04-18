@@ -17,6 +17,15 @@ Here are the topics published by the Sonar model:
 
 | Message type | Suggested topic name | Description |
 --- | --- | ---
-`sensor_msgs::PointCloud` | `sonar_cloud` | The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html
-`sensor_msgs::
+`sensor_msgs::PointCloud` | `sonar_cloud` | The point cloud is calculated from Gazebo's RaySensor interface.
+`sensor_msgs::Image` | `sonar_image` | The Sonar image calculated from the point cloud.
 `sensor_msgs::CameraInfo` | `sonar_image_camera_info` | The height, width, and timestamp of the currently available Sonar image.
+
+# Implementation
+The implementation is divided into two parts, 1) point cloud and 2) camera image:
+
+## Point Cloud
+The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html.
+
+## Sonar Image
+The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp`.
