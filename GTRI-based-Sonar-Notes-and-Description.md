@@ -26,7 +26,33 @@ Here are the topics published by this Sonar model:
 The implementation is divided into two parts, 1) point cloud and 2) camera image:
 
 ## Point Cloud
-The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html.
+The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html, see file `ImagingSonar.cc`, currently on branch `basement_world` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/basement_world/gtri_based_fls_gazebo/src/ImagingSonar.cc.
+
+Here is the basic flow:
+
+### Initialization
+Function `load` reads the requested topic names and sets up the Sonar so it doesn't run unless there are topic listeners.  It also sets Gazebo's `RaySensor` to get callbacks to function `OnNewLaserScans` from Gazebo's `MultiRayShape` class for processing scans during runtime.
+### Runtime
+
+* Function `OnNewLaserScans` takes a timestamp and, if not running behind, calls `PutLaserData`.
+* Using angle, ray, and range information in `RaySensor`, function `PutLaserData` performs nested iterations over the 2-dimensional array of `VerticalRayCount` by `VerticalRangeCount`.  For each, it computes a cloud datapoint using math on range (length of ray) and retro (intensity of ray) values.
 
 ## Sonar Image
-The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp`.
+The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp`, currently on branch `basement_world` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/basement_world/gtri_based_fls_gazebo/src/cloud_to_image.cpp.  File `ColorMaps.cpp` maps the Sonar image to its rendered colors.
+### Initialization
+Function `init_cloud_to_image` records the angle the image is calculated across and the Sonar's topic name for use during runtime.
+### Runtime
+Function `publish_cloud_to_image` projects the point cloud onto a camera image and then publishes the camera image.  Here are some of the transforms along the way:
+
+* A Gaussion sample is applied at each point.
+* A blank `cv::Mat` image is created
+* For each point: translate to x,y coordinate and draw a circle of radius 1.
+* Apply a median blur `medianBlur` of 3 (instead of adding salt and pepper).
+* Apply coloring using function `Gray2Jet_matlab` provided in file `ColorMaps.cpp`.
+* Manipulate `contour` points of type `cv::Point`.
+* Rotate the image.
+* Using `cv_bridge::CvImage`, convert the image to ROS type `sensor_msgs::ImagePtr`.
+* Timestamp the image.
+* Publish the image and its associated camera image info.
+
+
