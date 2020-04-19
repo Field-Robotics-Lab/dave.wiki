@@ -42,8 +42,8 @@ Origins of this implementation are Cerqueira's "A novel GPU-based sonar simulato
 
 The current implementation is equivalent to a perfectly square vertical beam pattern which leads to unexpected results.  Ran these two commands...
 
- * 'roslaunch fls_gazebo blueview_cylinder.launch'
- * 'roslaunch fls_gazebo blueview_visualize.launch'
+ * `roslaunch fls_gazebo blueview_cylinder.launch`
+ * `roslaunch fls_gazebo blueview_visualize.launch`
 
 To generate this narrated example: [UUV Simulator Image Sonar Demo - Vertical Beam Pattern](https://vimeo.com/409527254)
 
