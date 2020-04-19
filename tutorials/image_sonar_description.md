@@ -34,7 +34,18 @@ Origins of this implementation are Cerqueira's "A novel GPU-based sonar simulato
 	2. The @NickSadjoli fork of [gazebo_ros_image_sonar.cpp](https://github.com/NickSadjoli/uuv_simulator/blob/realistic-sonar-sim-48/uuv_sensor_plugins/uuv_sensor_ros_plugins/src/gazebo_ros_image_sonar.cpp) was last changed 22 Feb., 2019
 	3. Given the above, can assume that the version in uuv_simulator is the most recent.
 
+# Demonstrations
 
+* See [fls_model_standalone](fls_model_standalone) for a working example.
+
+## Demonstrate Lack of Vertical Beam Patter
+
+The current implementation is equivalent to a perfectly square vertical beam pattern which leads to unexpected results.  Ran these two commands...
+
+ * 'roslaunch fls_gazebo blueview_cylinder.launch'
+ * 'roslaunch fls_gazebo blueview_visualize.launch'
+
+To generate this narrated example: [UUV Simulator Image Sonar Demo - Vertical Beam Pattern](https://vimeo.com/409527254)
 
 # ROS Interface
 
@@ -129,3 +140,5 @@ Some questions and thoughts for improvement.
  	* Currently hardcoded - shoudl be parameterized
  	* Do some research into how else it can be done?
 * Add a flag to be able to turn off publishing all the intermediate images.
+* Changing the clip, near/far tags in the plugin (parameters of the depth camera) has not effect on generated image.
+
