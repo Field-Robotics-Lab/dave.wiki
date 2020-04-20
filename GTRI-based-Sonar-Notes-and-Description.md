@@ -65,7 +65,9 @@ Function `load` reads the requested topic names and sets up the Sonar so it does
 ### Runtime
 
 * Function `OnNewLaserScans` takes a timestamp and, if not running behind, calls `PutLaserData`.
-* Using angle, ray, and range information in `RaySensor`, function `PutLaserData` performs nested iterations over the 2-dimensional array of `VerticalRayCount` by `VerticalRangeCount`.  For each, it computes a cloud datapoint using math on range (length of ray) and retro (intensity of ray) values and pushes the xyz point onto the `points` array and the intensity onto `channel[0]` of the `channels` array.
+* Using angle, ray, and range information in `RaySensor`, function `PutLaserData` performs nested iterations over the 2-dimensional array of `VerticalRayCount` by `VerticalRangeCount`.  For each, it computes a cloud datapoint using math on range (length of ray) and retro (intensity of ray) values and pushes the xyz point onto the `points` array and the intensity onto `channel[0]` of the `channels` array of arrays.
+
+  To work with the `RaySensor`, we need to understand the Gazebo RaySensor class (https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html#a47aa298aceeb6084459df00a0d610ba6) and how to configure the shape of the ray using the MultiRayShape class (https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1physics_1_1MultiRayShape.html).  The ray shape parameters are adjustable using SDF tags (http://sdformat.org/spec?ver=1.6&elem=sensor#sensor_ray).  For discussion see https://answers.gazebosim.org//question/20930/where-is-the-lasershape-in-the-ray-sensor-defined/.
 
 ## Sonar Image
 The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp`, currently on branch `basement_world` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/basement_world/gtri_based_fls_gazebo/src/cloud_to_image.cpp.  File `ColorMaps.cpp` maps the Sonar image to its rendered colors.
