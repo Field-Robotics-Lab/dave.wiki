@@ -19,7 +19,7 @@ In addition, the package contains URDF and SDF models and Xacro macros for use i
 ## teledyne\_whn\_standalone.launch
 
 ### Launch and Operation
-The `teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the uuv\_gazebo\_worlds ocean\_waves.world provided by the UUV simulator containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center as depicted below.
+The `teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the uuv\_gazebo\_worlds ocean\_waves.world provided by the UUV simulator containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center as depicted below).
 
 [[/tutorials/images/standalone_whn_startup.png|Standalone WHN600 DVL at simulation startup]]
 
@@ -37,10 +37,9 @@ The following launch arguments can be used to modify the execution:
 The following ROS topics are relevant:
 
 - **/dvl/dvl/state** (`std_msgs/Bool`): should be true as long as the DVL is active (can be activated and deactivated with the `dvl/dvl/change_state` service).
-- **/dvl/dvl** (`uuv_sensor_ros_plugins_msgs/DVL`): provides the current DVL-derived linear velocities (relative to the `dvl_base_link`, which is oriented forward-right-down) and covariance, and the ranges and other information for the 4 individual DVL sonar beams.
+- **/dvl/dvl** (`uuv_sensor_ros_plugins_msgs/DVL`): provides the current DVL-derived linear velocities (relative to the `dvl_base_link`, which is oriented forward-right-down) and covariance, perceived altitude above the bottom (computed as the average of the 4 individual sonar ranges), and the ranges and other information for the 4 individual DVL sonar beams.
 - **/dvl/dvl\_twist** (`geometry_msgs/TwistWithCovarianceStamped`): provides the current DVL-derived linear velocities
-- **/dvl/dvl\_sonar0\_ray**, **/dvl/dvl\_sonar1\_ray**, **/dvl/dvl\_sonar2\_ray**, and **/dvl/dvl\_sonar3\_ray** (`sensor_msgs/Range`): Not currently being published (will need to look at the implementation code to find out why)
-- **/dvl/dvl\_ray\_sonar0**, **/dvl/dvl\_ray\_sonar0**, **/dvl/dvl\_ray\_sonar0**, and **/dvl/dvl\_ray\_sonar0** (`sensor_msgs/Range`): Range and other information for each individual DVL sonar.
+- **/dvl/dvl\_sonar0**, **/dvl/dvl\_sonar0**, **/dvl/dvl\_sonar0**, and **/dvl/dvl\_sonar0** (`sensor_msgs/Range`): Range and other information for each individual DVL sonar.
 
 ### ROS Nodes
 #### spawn\_whn (`gazebo_ros/spawn_model)`
