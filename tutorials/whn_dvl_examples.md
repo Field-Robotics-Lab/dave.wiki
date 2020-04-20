@@ -30,7 +30,7 @@ After approximately 10 seconds, the DVL will begin moving in a descending left-h
 The following launch arguments can be used to modify the execution:
 
 - **gui** (default `true`): set to false to run the simulation without the GUI or rendered scene.
-- **paused** (default `false`): set to true to start the simulation with physics paused (can be unpaused and repaused with the `gazebo/pause_physics` and `gazebo/unpause_physics` services respecively.
+- **paused** (default `false`): set to true to start the simulation with physics paused (can be unpaused and repaused with the `/gazebo/pause_physics` and `/gazebo/unpause_physics` services respecively.
 - **world_name** (default `uuv_gazebo_worlds/worlds/ocean_waves.world`): used to change the world model that is used when the simulation commences.
 
 ### ROS Topics
