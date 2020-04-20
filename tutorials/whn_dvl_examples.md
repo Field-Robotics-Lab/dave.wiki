@@ -94,11 +94,11 @@ The following Xacro files are provided for the generation of URDF models for dif
 
 **Nortek DVL500-300m** (`urdf/nortek_dvl500_300.xacro`)
 
-**Nortek DVL500-4000m* (`urdf/nortek_dvl500_4000.xacro`)
+**Nortek DVL500-4000m** (`urdf/nortek_dvl500_4000.xacro`)
 
-**Nortek DVL1000-300m* (`urdf/nortek_dvl1000_300.xacro`)
+**Nortek DVL1000-300m** (`urdf/nortek_dvl1000_300.xacro`)
 
-*Nortek DVL500-4000m** (`urdf/nortek_dvl1000_4000.xacro`)
+**Nortek DVL500-4000m** (`urdf/nortek_dvl1000_4000.xacro`)
 
 **Sonardyne Syrinx 600** (`urdf/sonardyne_syrinx_600.xacro`)
 
