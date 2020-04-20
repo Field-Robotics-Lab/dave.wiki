@@ -47,8 +47,7 @@ Function `publish_cloud_to_image` projects the point cloud onto a camera image a
 * A Gaussion sample is applied at each point.
 * A blank `cv::Mat` image is created
 * For each point: translate to x,y coordinate and draw a circle of radius 1.
-* Apply a median blur `medianBlur` of 3 
-* Apply salt and pepper noise
+* Apply a median blur `medianBlur` of 3 (no salt and pepper)
 * Apply coloring using function `Gray2Jet_matlab` provided in file `ColorMaps.cpp`.
 * Manipulate `contour` points of type `cv::Point`.
 * Rotate the image.
