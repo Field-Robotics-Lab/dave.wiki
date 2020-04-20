@@ -92,18 +92,18 @@ The `teledyne_whn` Xacro file provides a set of macros for the addition of a Tel
 
 The following Xacro files are provided for the generation of URDF models for different commercially available DVLs.  Each provide the same top-level macros as `teledyne_whn.xacro` and implement sensor characteristics as specified in the vendor-provided datasheets.  They can be utilized in the same manner as the macros in `teledyne_whn.xacro`.
 
-#### Nortek DVL500-300m Macros (`urdf/nortek_dvl500_300.xacro`)
+**Nortek DVL500-300m** (`urdf/nortek_dvl500_300.xacro`)
 
-#### Nortek DVL500-4000m Macros (`urdf/nortek_dvl500_4000.xacro`)
+**Nortek DVL500-4000m* (`urdf/nortek_dvl500_4000.xacro`)
 
-#### Nortek DVL1000-300m Macros (`urdf/nortek_dvl1000_300.xacro`)
+**Nortek DVL1000-300m* (`urdf/nortek_dvl1000_300.xacro`)
 
-#### Nortek DVL500-4000m Macros (`urdf/nortek_dvl1000_4000.xacro`)
+*Nortek DVL500-4000m** (`urdf/nortek_dvl1000_4000.xacro`)
 
-#### Sonardyne Syrinx 600 Macros (`urdf/sonardyne_syrinx_600.xacro`)
+**Sonardyne Syrinx 600** (`urdf/sonardyne_syrinx_600.xacro`)
 
-#### Teledyne Explorer 1000 (Phased Array) Macros (`urdf/teledyne_explorer_1000.xacro`)
+**Teledyne Explorer 1000 (Phased Array)** (`urdf/teledyne_explorer_1000.xacro`)
 
-#### Teledyne Explorer 4000 (Piston) Macros (`urdf/teledyne_explorer_4000.xacro`)
+**Teledyne Explorer 4000 (Piston)** (`urdf/teledyne_explorer_4000.xacro`)
 
 **NOTE for all models and macros**: Gravity has been disabled for all of these models for the time being so that they can be incorporated without additional plugins and controllers.
