@@ -22,6 +22,36 @@ Here are the topics published by this Sonar model:
 `sensor_msgs::Image` | `sonar_image` | The Sonar image calculated from the point cloud.
 `sensor_msgs::CameraInfo` | `sonar_image_camera_info` | The height, width, and timestamp of the currently available Sonar image.
 
+## Composition of `sensor_msgs::PointCloud`
+`PointCloud` consists of a header, a number of xyz points, and the same number of values, see http://docs.ros.org/melodic/api/sensor_msgs/html/msg/PointCloud.html:
+
+* std_msgs/Header header
+  * uint32 seq
+  * time stamp
+  * string frame_id
+* geometry_msgs/Point32[] points 
+  * float32 x
+  * float32 y
+  * float32 z
+* sensor_msgs/ChannelFloat32[] channels | string name
+  * float32[] values
+
+## Composition of `sensor_msgs::Image`:
+`Image` consists of a header, height, width, encoding information, and `uint8[]` data, see http://docs.ros.org/melodic/api/sensor_msgs/html/msg/Image.html:
+* std_msgs/Header header
+  * uint32 seq
+  * time stamp
+  * string frame_id
+* uint32 height
+* uint32 width
+* string encoding
+* uint8 is_bigendian
+* uint32 step
+* uint8[] data
+
+## Composition of `sensor_msgs::CameraInfo`:
+`CameraInfo` contains metatata about the camera image, see http://docs.ros.org/melodic/api/sensor_msgs/html/msg/CameraInfo.html.
+
 # Implementation
 The implementation is divided into two parts, 1) point cloud and 2) camera image:
 
@@ -35,7 +65,7 @@ Function `load` reads the requested topic names and sets up the Sonar so it does
 ### Runtime
 
 * Function `OnNewLaserScans` takes a timestamp and, if not running behind, calls `PutLaserData`.
-* Using angle, ray, and range information in `RaySensor`, function `PutLaserData` performs nested iterations over the 2-dimensional array of `VerticalRayCount` by `VerticalRangeCount`.  For each, it computes a cloud datapoint using math on range (length of ray) and retro (intensity of ray) values.
+* Using angle, ray, and range information in `RaySensor`, function `PutLaserData` performs nested iterations over the 2-dimensional array of `VerticalRayCount` by `VerticalRangeCount`.  For each, it computes a cloud datapoint using math on range (length of ray) and retro (intensity of ray) values and pushes the xyz point onto the `points` array and the intensity onto `channel[0]` of the `channels` array.
 
 ## Sonar Image
 The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp`, currently on branch `basement_world` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/basement_world/gtri_based_fls_gazebo/src/cloud_to_image.cpp.  File `ColorMaps.cpp` maps the Sonar image to its rendered colors.
