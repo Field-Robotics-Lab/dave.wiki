@@ -36,7 +36,7 @@ The following launch arguments can be used to modify the execution:
 ### ROS Topics
 The following ROS topics are relevant:
 
-- **/dvl/dvl/state** (`std_msgs/Bool`): should be true as long as the DVL is active (can be activated and deactivated with the `dvl/dvl/change_state` service).
+- **/dvl/dvl/state** (`std_msgs/Bool`): should be true as long as the DVL is active (can be activated and deactivated with the `/dvl/dvl/change_state` service).
 - **/dvl/dvl** (`uuv_sensor_ros_plugins_msgs/DVL`): provides the current DVL-derived linear velocities (relative to the `dvl_base_link`, which is oriented forward-right-down) and covariance, perceived altitude above the bottom (computed as the average of the 4 individual sonar ranges), and the ranges and other information for the 4 individual DVL sonar beams.
 - **/dvl/dvl\_twist** (`geometry_msgs/TwistWithCovarianceStamped`): provides the current DVL-derived linear velocities
 - **/dvl/dvl\_sonar0**, **/dvl/dvl\_sonar0**, **/dvl/dvl\_sonar0**, and **/dvl/dvl\_sonar0** (`sensor_msgs/Range`): Range and other information for each individual DVL sonar.
@@ -49,10 +49,10 @@ The `spawn_whn` node is used to spawn the standalone WHN600 model in the gazebo 
 The `apply_velocity` node publishes periodic `gazebo_msgs/ModelState` messages to the `/gazebo/set_model_state` topic to control the motion of the DVL model (fixed speed forward at 1 meter per second, down at 0.5 meters per second, and left turn at 0.25 radians per second).  The model name and frame to which the new state is relative are provided as ROS parameters (set in the launch file).  The frame of relative motion should be the model's base link to ensure correct motion.
 
 #### joint\_state\_publisher (`joint_state_publisher/joint_state_publisher`)
-The `joint_state_publisher` node continually publishes the state of the model's joints to the `joint_states` topic as it moves through the world so that they will be available to the robot state publisher.
+The `joint_state_publisher` node continually publishes the state of the model's joints to the `/joint_states` topic as it moves through the world so that they will be available to the robot state publisher.
 
 #### robot\_state\_publisher (`robot_state_publisher/robot_state_publisher`)
-The `robot_state_publisher` node subscribes to the `joint_states` topic and publishes transforms to the `tf` topic.  The DVL plugin uses the transforms associated with the 4 DVL sonar beams in its calculations.
+The `robot_state_publisher` node subscribes to the `/joint_states` topic and publishes transforms to the `/tf` topic.  The DVL plugin uses the transforms associated with the 4 DVL sonar beams in its calculations.
 
 See launch file for additional information regarding parameters and arguments.
 
