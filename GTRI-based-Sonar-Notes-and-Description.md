@@ -56,7 +56,7 @@ Here are the topics published by this Sonar model:
 The implementation is divided into two parts, 1) point cloud and 2) camera image:
 
 ## Point Cloud
-The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html, see file `ImagingSonar.cc`, currently on branch `basement_world` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/basement_world/gtri_based_fls_gazebo/src/ImagingSonar.cc.
+The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html, see file `ImagingSonar.cc` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/master/gtri_based_fls_gazebo/src/ImagingSonar.cc.
 
 Here is the basic flow:
 
@@ -82,7 +82,7 @@ Function `load` reads the requested topic names and sets up the Sonar so it does
   To work with the `RaySensor`, we need to understand the Gazebo RaySensor class (https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html#a47aa298aceeb6084459df00a0d610ba6) and how to configure the shape of the ray using the MultiRayShape class (https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1physics_1_1MultiRayShape.html).  The ray shape parameters are adjustable using SDF tags (http://sdformat.org/spec?ver=1.6&elem=sensor#sensor_ray).  For discussion see https://answers.gazebosim.org//question/20930/where-is-the-lasershape-in-the-ray-sensor-defined/.
 
 ## Sonar Image
-The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp`, currently on branch `basement_world` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/basement_world/gtri_based_fls_gazebo/src/cloud_to_image.cpp.  File `ColorMaps.cpp` maps the Sonar image to its rendered colors.
+The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/master/gtri_based_fls_gazebo/src/cloud_to_image.cpp.  File `ColorMaps.cpp` maps the Sonar image to its rendered colors.
 ### Initialization
 Function `init_cloud_to_image` records the angle the image is calculated across and the Sonar's topic name for use during runtime.
 ### Runtime
