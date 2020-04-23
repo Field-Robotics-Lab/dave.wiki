@@ -7,4 +7,7 @@
 
 #### Concepts
 * [UUV Simulator Notes](Notes).
-* [Sonar Sensors Notes](Sonar-Notes).
+* Sonar Sensors Notes
+  * [Image-based Sonar](image_sonar_description)
+  * [Ray-based Sonar](GTRI-based-Sonar-Notes-and-Description)
+  * [Old notes](Sonar-Notes).
