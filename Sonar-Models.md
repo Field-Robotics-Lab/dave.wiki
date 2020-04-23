@@ -39,12 +39,19 @@ Sonar view:
 
 [[screenshots/basement_tank_cylinder_sonar.png]]
 
+Cloud view:
+
+[[screenshots/basement_tank_cylinder_cloud.png]]
+
 # GTRI
 A GTRI-based sonar model is available in `gtri_based_sonar_gazebo` which was installed as described in [[Install Directly on Host]].  Run with:
 
     roslaunch gtri_based_fls blueview_basement_cylinder.launch
 
-Here is the view:
+Sonar view:
 
 [[screenshots/gtri_based_fls_tank.png]]
-    
+
+Cloud view
+
+[[screenshots/gtri_based_fls_cloud.png]]
