@@ -5,7 +5,7 @@ See [creating new models](carlos_create_models) for generic past instructions on
 
 The goal is to great a standalone instance of the forward looking sonar model currently used in `uuv_simulator` to support testing and evaluation.
 
-See [wiki discription of the image sonar plugin](image_sonar_description) for details on the plugin.
+See [wiki description of the image sonar plugin](image_sonar_description) for details on the plugin.
 
 ## Quickstart
 
