@@ -10,4 +10,5 @@
 * Sonar Sensors Notes
   * [Image-based Sonar](image_sonar_description)
   * [Ray-based Sonar](GTRI-based-Sonar-Notes-and-Description)
-  * [IVision Sonar](Sonar-Notes-IVision).
+  * [IVision Sonar](Sonar-Notes-IVision)
+  * [WHN DVL Sonar](whn_dvl_examples)
