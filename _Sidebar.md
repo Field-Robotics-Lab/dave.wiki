@@ -7,7 +7,7 @@
 
 #### Concepts
 * [UUV Simulator Notes](Notes).
-* [Ray Sensors](gazebo_ros_ray_sensors)
+* [Ray Sensors](Gazebo_ROS_Ray_Sensors)
   * [Image-based Sonar](image_sonar_description)
   * [GTRI-based Sonar](GTRI-based-Sonar-Notes-and-Description)
   * [IVision Sonar](Sonar-Notes-IVision)
