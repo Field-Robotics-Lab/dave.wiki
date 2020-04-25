@@ -1,12 +1,3 @@
-Gazebo ROS Ray sensors publish these messages:
-
-* `sensor_msgs/Range`: The closest distance in the scan.
-* `sensor_msgs/LaserScan`: One horizontal scan from the center vertical ray.
-* `sensor_msgs/PointCloud`: The point cloud of range and retro values given a height, width, scan angle, and horizontal angle.
-* `sensor_msgs/PointCloud2`: Version 2 of `sensor_msgs/PointCloud`.
-
-These ray sensors calculate reflection length and intensity by identifying collision points along a straight line.  Collision objects may be one of either Physics (non-gpu) or graphics (gpu).
-
 Key points about Gazebo ROS Ray sensors:
 
 * ROS provides four ray sensors:
@@ -14,7 +5,15 @@ Key points about Gazebo ROS Ray sensors:
   * gazebo_ros_gpu_laser - Same as gazebo_ros_laser, but is faster because it uses the GPU to identify points reflected from graphics information rather than from physics information.
   * gazebo_ros_block_laser - Publishes `sensor_msgs/PointCloud`.
   * gazebo_ros_range - Returns the minimum range value rather than `sensor_msgs/PointCloud2`.
+* Ray sensors calculate reflection length and intensity by identifying collision points along a straight line.
+* Collision objects may be one of either Physics (non-gpu) or graphics (gpu).
 * In ROS 2, there is one plugin for all of this: gazebo_ros_ray_sensor.  Select ray or gpu_ray for detection approach.  Select output_type, one of `Range`, `LaserScan`, `PointCloud`, or `PointCloud2`, for the desired output.  They are all compatible with GPU or Physics-based sensing.
+
+Gazebo ROS Ray sensors publish these messages:
+
+* gazebo_ros_range: `sensor_msgs/Range`: The closest distance in the scan.
+* gazebo_ros_laser, gazebo_ros_gpu_laser: `sensor_msgs/LaserScan`: One horizontal scan from the center vertical ray.
+* gazebo_ros_block_laser: `sensor_msgs/PointCloud`, `sensor_msgs/PointCloud2`: The point cloud of range and retro values given a height, width, scan angle, and horizontal angle.
 
 Links:
 * Documentation about ROS Ray sensors: https://github.com/ros-simulation/gazebo_ros_pkgs/wiki/ROS-2-Migration:-Ray-sensors.
