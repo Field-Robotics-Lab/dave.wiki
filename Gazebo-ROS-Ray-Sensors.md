@@ -23,10 +23,10 @@ The gazebo_ros_block_laser sensor identifies length and retro values along strai
 
 [[drawings/ray_to_sonar.png]]
 
-Here is a top-down approach for working with the gazebo_ros_block_laser plugin:
-* Top: Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.  Here we define the horizontal and vertical angular widths and the number of rays horizontally and vertically.  Each ray contributes a point to the point cloud.
-* Lower top: Convert the point-cloud to a 2-dimensional view.  Here we can apply randomization and coloring algorithms to make the point cloud look like a 2D view that we are targeting.
-* Middle: Adjust retro values.  Specifically, we can reduce measured retro values for points above and below the multi-ray scan line.  I recommend this.
-* Low: Modify the ROS gazebo_ros_block_laser plugin to modify range and retro values before sending them up.  Currently, values returned for range and retro are the average of four points along the horizontal and vertical grid requested, specifically the requested point, the point to the right, the point below, and the point below and right.
-* Lower: Modify Gazebo code in MultiRayShape or RayShape (MultiRayShape manages an array of RayShape) to adjust how range and retro values are calculated.
-* Even lower: See how gazebo/physics/ode/ODEMultiRayShape.cc calls SetLength and SetRetro on RayShape.  We would add code down hear if we wanted to model ray reflections.
+Here are some adjustments we can make:
+
+* Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.  Here we define the horizontal and vertical angular widths and the number of rays horizontally and vertically.  Each ray contributes a point to the point cloud.
+* Convert the point-cloud to a 2-dimensional view.  Here we can apply randomization and coloring algorithms to make the point cloud look like a 2D view that we are targeting.
+* Calculate a sonar ray trace from a laser point cloud.
+* Note that currently, values returned for range and retro are the average of four points along the horizontal and vertical grid requested, specifically the requested point, the point to the right, the point below, and the point below and right.
+* To model ray reflections, simulate sonar transmitters at points of reflections, see how gazebo/physics/ode/ODEMultiRayShape.cc calls SetLength and SetRetro on RayShape.
