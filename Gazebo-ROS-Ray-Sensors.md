@@ -18,7 +18,11 @@ Documentation about ROS Ray sensors is here: https://github.com/ros-simulation/g
   * gazebo_ros_range - Returns the minimum range value rather than `sensor_msgs/PointCloud2`.
 * In ROS 2, there is one plugin for all of this: gazebo_ros_ray_sensor.  Select ray or gpu_ray for detection approach.  Select output_type, one of `Range`, `LaserScan`, `PointCloud`, or `PointCloud2`, for the desired output.  They are all compatible with GPU or Physics-based sensing.
 
-# Working with Ray Sensors
+# Simulating Sonar
+The gazebo_ros_block_laser sensor identifies length and retro values along straight lines.  It performs horizontal and vertical sweeps to produce a point cloud from which shape can be inferred.  Unlike laser, sonar spreads out in distance and weakens as it spreads.  To model sonar with the gazebo_ros_block_laser plugin, we turn the point cloud into a sonar ray trace:
+
+[[drawings/ray_to_sonar.png]]
+
 Here is a top-down approach for working with the gazebo_ros_block_laser plugin:
 * Top: Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.  Here we define the horizontal and vertical angular widths and the number of rays horizontally and vertically.  Each ray contributes a point to the point cloud.
 * Lower top: Convert the point-cloud to a 2-dimensional view.  Here we can apply randomization and coloring algorithms to make the point cloud look like a 2D view that we are targeting.
