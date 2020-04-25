@@ -1,5 +1,6 @@
 drawings = \
-	joy_uuv_controller.png joy_arm_controller.png
+	joy_uuv_controller.png joy_arm_controller.png \
+	ray_to_sonar.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
