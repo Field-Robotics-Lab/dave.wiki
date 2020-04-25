@@ -18,4 +18,11 @@ Documentation about ROS Ray sensors is here: https://github.com/ros-simulation/g
   * gazebo_ros_range - Returns the minimum range value rather than `sensor_msgs/PointCloud2`.
 * In ROS 2, there is one plugin for all of this: gazebo_ros_ray_sensor.  Select ray or gpu_ray for detection approach.  Select output_type, one of `Range`, `LaserScan`, `PointCloud`, or `PointCloud2`, for the desired output.  They are all compatible with GPU or Physics-based sensing.
 
+# Working with Ray Sensors
+Here is a top-down approach for working with the gazebo_ros_block_laser plugin:
 
+* Top: Convert the point-cloud to a 2-dimensional view.  Here we can apply randomization and coloring algorithms to make the point cloud look like a 2D view that we are targeting.
+* Middle: Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.
+* Low: Modify the ROS gazebo_ros_block_laser plugin to modify range and retro values before sending them.  Currently, values returned for range and retro are the average of four points along the horizontal and vertical grid requested, specifically the requested point, the point to the right, the point below, and the point below and right.
+* Lower: Modify Gazebo code in MultiRayShape or RayShape (MultiRayShape manages an array of RayShape) to adjust how range and retro values are calculated.
+* Even lower: See how gazebo/physics/ode/ODEMultiRayShape.cc calls SetLength and SetRetro on RayShape.  We would add code near hear if we wanted to model ray reflections.
