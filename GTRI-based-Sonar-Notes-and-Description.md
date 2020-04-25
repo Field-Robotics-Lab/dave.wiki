@@ -8,7 +8,7 @@ The GTRI-based Sonar model at https://github.com/Field-Robotics-Lab/gtri_based_s
 See https://github.com/Field-Robotics-Lab/DAVE/wiki/Sonar-Models#gtri for usage and example screenshot.
 
 # .xacro Interface
-Here is a proposed xacro macro for instantiating a named Sonar instance onto a parent link:
+Here is the xacro macro for instantiating a named Sonar instance onto a parent link:
 
 Name: `gtri_based_fls`.
 Parameters: `namespace`, `suffix`, `parent_link`, `topic`, `*origin`.
@@ -55,8 +55,13 @@ Here are the topics published by this Sonar model:
 # Implementation
 The implementation is divided into two parts, 1) point cloud and 2) camera image:
 
+* The point cloud is created using averaging functions on range and retro values from `physics::MultiRayShape`, see `gazebo_ros_block_laser.cpp`.
+* The point cloud is transformed to the location of the sensor, randomization is applied on the x values, and the image is created, blurred, colored, clipped, and rotated.
+
 ## Point Cloud
 The point cloud is calculated from information available in Gazebo's RaySensor interface, https://osrf-distributions.s3.amazonaws.com/gazebo/api/dev/classgazebo_1_1sensors_1_1RaySensor.html, see file `ImagingSonar.cc` at https://github.com/Field-Robotics-Lab/gtri_based_sonar/blob/master/gtri_based_fls_gazebo/src/ImagingSonar.cc.
+
+This point cloud is identical to the point cloud the gazebo_ros_block_laser ROS plugin makes except that the ROS one has an optional parameter for adding gaussian noise.
 
 Here is the basic flow:
 
@@ -86,17 +91,18 @@ The Sonar image is calculated from the point cloud, see file `cloud_to_image.cpp
 ### Initialization
 Function `init_cloud_to_image` records the angle the image is calculated across and the Sonar's topic name for use during runtime.
 ### Runtime
-Function `publish_cloud_to_image` projects the point cloud onto a camera image and then publishes the camera image.  Here are some of the transforms along the way:
+Function `publish_cloud_to_image` projects the point cloud onto a camera image and then publishes the camera image.  Here are the transforms:
 
-* A Gaussion sample is applied at each point.
-* A blank `cv::Mat` image is created
-* For each point: translate to x,y coordinate and draw a circle of radius 1.
-* Apply a median blur `medianBlur` of 3 (no salt and pepper)
-* Apply coloring using function `Gray2Jet_matlab` provided in file `ColorMaps.cpp`.
-* Manipulate `contour` points of type `cv::Point`.
-* Rotate the image.
-* Using `cv_bridge::CvImage`, convert the image to ROS type `sensor_msgs::ImagePtr`.
-* Timestamp the image.
-* Publish the image and its associated camera image info.
+* The point cloud is transformed to the location of the Sonar sensor using the `tf::TransformListener` transform.
+* The x value of each point is randomized by adding a random Gaussian distribution that has a mean of 0 and std of 0.01.
+* A Blank `cv::Mat` image `img` is created, size 600x600 and holding 8-bit unsigned integers.
+* Each point in the point cloud is cast onto image `img` by drawing a circle of radius 1 with the color being the retro value from 0 to 255.
+* Apply a median blur over `img` using a kernel size of 3 (for each point, use the middle value of the 3x3 square around it).
+* Create new image `img_color` from `img`, with the same size but holding three 8-bit unsigned colors for Blue-Green-Red, substituting each retro value from 0 to 255 to a color based on coloring algorithm `getColor_matlab` defined in file `colorMaps.cpp`.
+* Fill the edges black.
+* Rotate the image 180 degrees using `cv::warpAffine`.
+* Create the ROS `sensor_msgs/Image` message from the `img_color` image using `cv_bridge::CvImage`.
+* Publish the message.
+
 
 
