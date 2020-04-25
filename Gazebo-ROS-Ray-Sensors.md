@@ -23,6 +23,8 @@ The gazebo_ros_block_laser sensor identifies length and retro values along strai
 
 [[drawings/ray_to_sonar.png]]
 
+Note that the output of this algorithm is a ray trace along a line and does not have a vertical component.
+
 Here are some adjustments we can make:
 
 * Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.  Here we define the horizontal and vertical angular widths and the number of rays horizontally and vertically.  Each ray contributes a point to the point cloud.
