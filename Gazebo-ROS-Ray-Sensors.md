@@ -21,13 +21,19 @@ Links:
 * Gazebo ROS Plugin tutorial: http://gazebosim.org/tutorials?tut=ros_gzplugins.
 
 # Simulating Sonar
-The gazebo_ros_block_laser sensor identifies length and retro values along straight lines by performing horizontal and vertical sweeps to produce a point cloud from which shape can be inferred.  Sonar, unlike laser, spreads out in distance and weakens as it spreads.  To model sonar with the gazebo_ros_block_laser plugin, we turn the point cloud into a sonar ray trace sweep.  This drawing (http://www.ee.columbia.edu/~kinget/EE6350_S14/DM6350_web/files/murata.pdf) shows how a point cloud is used to calculate the intensity of one sonar point:
+The gazebo_ros_block_laser sensor identifies length and retro values along straight lines by performing horizontal and vertical sweeps to produce a point cloud from which shape can be inferred.  Sonar, unlike laser, spreads out in distance and weakens as it spreads.  To model sonar with the gazebo_ros_block_laser plugin, we turn the point cloud into a sonar ray trace sweep.  This drawing (from http://www.ee.columbia.edu/~kinget/EE6350_S14/DM6350_web/files/murata.pdf) shows beam power based on angle:
+
+ how a point cloud is used to calculate the intensity of one sonar point:
+
+[[drawings/example_ultrasonic_radiation_spec.png]]
+
+This drawing shows how the gazebo_ros_block_laser plugin can be adapted to simulate ultrasound:
 
 [[drawings/ray_to_sonar.png]]
 
-Note that the output of this algorithm is a ray trace along a line and does not have a vertical component.
+Note that the output of this algorithm is a LaserScan rather than a PointCloud; it is a ray trace along a line and does not have a vertical component.
 
-Here are some adjustments we can make:
+Here are some adjustments we can make to improve Sonar realism:
 
 * Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.  Here we define the horizontal and vertical angular widths and the number of rays horizontally and vertically.  Each ray contributes a point to the point cloud.
 * Convert the point-cloud to a 2-dimensional view.  Here we can apply randomization and coloring algorithms to make the point cloud look like a particular 2D Sonar view.
@@ -36,4 +42,4 @@ Here are some adjustments we can make:
 * If we wanted to model ray reflections, we would simulate sonar transmitters at points of reflections, see gazebo/physics/ode/ODEMultiRayShape.cc where it calls SetLength and SetRetro on RayShape.
 
 # P900 Sonar
-The P900 series BlueView 2D Imaging Sonar does not have a round pattern of power decay based on angle as suggested in the diagram above.  Based on their Spec sheet, https://seatronics-group.com/files/6714/1926/6524/Teledyne_Blueview_P900_Series_Sonar_-_Datasheet.pdf, the beam width is 1&deg; x 20&deg;.  The P900-45 offers a 45&deg; field of view with a beam spacing of 0.18&deg; and max range of 100 m.  It would be nice to see a power chart for the P900.  It may be possible to calculate these values using equations, for example www.fao.org/3/x5818e05.htm, ref. Figure 31a and Figure 32.
+The P900 series BlueView 2D Imaging Sonar does not have a round pattern of power decay based on angle as suggested in the diagram above.  Based on their Spec sheet, https://seatronics-group.com/files/6714/1926/6524/Teledyne_Blueview_P900_Series_Sonar_-_Datasheet.pdf, the beam width is 1&deg; x 20&deg;.  The P900-45 offers a 45&deg; field of view for 512 beams with a beam spacing of 0.18&deg; and max range of 100 m.  It would be nice to see a power chart for the P900.  It may be possible to calculate these values using equations, for example www.fao.org/3/x5818e05.htm, see Figure 31a and Figure 32.
