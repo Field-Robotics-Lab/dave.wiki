@@ -34,3 +34,6 @@ Here are some adjustments we can make:
 * Calculate a sonar ray trace from a laser point cloud (proposed here).
 * Currently, values returned for range and retro are the average of four points along the horizontal and vertical grid requested, specifically the requested point, the point to the right, the point below, and the point below and right.  We may want to undo this processing.
 * If we wanted to model ray reflections, we would simulate sonar transmitters at points of reflections, see gazebo/physics/ode/ODEMultiRayShape.cc where it calls SetLength and SetRetro on RayShape.
+
+# P900 Sonar
+The P900 series BlueView 2D Imaging Sonar does not have a round pattern of power decay based on angle as suggested in the diagram above.  Based on their Spec sheet, https://seatronics-group.com/files/6714/1926/6524/Teledyne_Blueview_P900_Series_Sonar_-_Datasheet.pdf, the beam width is 1&deg; x 20&deg;.  The P900-45 offers a 45&deg; field of view with a beam spacing of 0.18&deg; and max range of 100 m.  It would be nice to see a power chart for the P900.  It may be possible to calculate these values using equations, for example www.fao.org/3/x5818e05.htm, ref. Figure 31a and Figure 32.
