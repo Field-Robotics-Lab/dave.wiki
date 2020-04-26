@@ -34,9 +34,9 @@ Note that the output of this algorithm is a LaserScan rather than a PointCloud; 
 Here are some approaches we can take to improve Sonar realism:
 
 * Adjust sensor ray parameters, see http://sdformat.org/spec?ver=1.7&elem=sensor.  Here we define the horizontal and vertical angular widths and the number of rays horizontally and vertically.  Each ray contributes a point to the point cloud.
-* Convert the point-cloud to a 2-dimensional view.  Here we can apply randomization and coloring algorithms to make the point cloud look like a particular 2D Sonar view.
+* Convert the point-cloud to a 2-dimensional view.  Here we apply randomization and coloring algorithms to make the point cloud look like a particular 2D Sonar view.
 * Calculate a sonar ray trace from a laser point cloud (proposed here).
-* Currently, values returned for range and retro are the average of four points along the horizontal and vertical grid requested, specifically the requested point, the point to the right, the point below, and the point below and right.  We may want to undo this processing.
+* Currently, values returned for range and retro are the average of four points along the horizontal and vertical grid requested, specifically the requested point, the point to the right, the point below, and the point below and to the right.  We may want to remove this processing.
 * If we wanted to model ray reflections, we would simulate sonar transmitters at points of reflections, see gazebo/physics/ode/ODEMultiRayShape.cc where it calls SetLength and SetRetro on RayShape.
 
 # P900 Sonar
