@@ -12,3 +12,17 @@ In the first draft:
   * The incident angle on the target.
   * The retro reflectivity of the target.
 * The Sonar intensity value is calculated from the intensities of the lidar rays, collectively.  The lidar rays used might be the set of rays within the beam pattern where the power loss is no more than 3 dB.
+
+# Gazebo and ROS
+Gazebo provides abstract parent class `Sensor`.  Gazebo implements child classes including `SonarSensor`.  We intended to use `RaySensor` as described above.  Here we examine both.
+
+Notes:
+
+* The Gazebo 9 API is available here: Gazebo 11 API is not available?: http://gazebosim.org/api.html.
+* Here is a list of Gazebo sensors: http://osrf-distributions.s3.amazonaws.com/gazebo/api/1.9.1/classgazebo_1_1sensors_1_1Sensor.html.
+* Gazebo 11 source code is available here: http://gazebosim.org/download.
+
+Here we look at Gazebo 11 source code.
+
+## RaySensor
+
