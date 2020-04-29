@@ -14,15 +14,35 @@ In the first draft:
 * The Sonar intensity value is calculated from the intensities of the lidar rays, collectively.  The lidar rays used might be the set of rays within the beam pattern where the power loss is no more than 3 dB.
 
 # Gazebo and ROS
-Gazebo provides abstract parent class `Sensor`.  Gazebo implements child classes including `SonarSensor`.  We intended to use `RaySensor` as described above.  Here we examine both.
+Gazebo provides many sensors.  Here is a list from its source code directory:
+
+    AltimeterSensor         ImuSensor                SensorManager
+    AltimeterSensor_TEST    ImuSensor_TEST           SensorManager_TEST
+    CameraSensor            LogicalCameraSensor      SensorsIface
+    CameraSensor_TEST       MagnetometerSensor       Sensor_TEST
+    ContactSensor           MagnetometerSensor_TEST  SensorTypes
+    DepthCameraSensor       MultiCameraSensor        SonarSensor
+    DepthCameraSensor_TEST  Noise                    SonarSensor_TEST
+    ForceTorqueSensor       Noise_TEST               WideAngleCameraSensor
+    ForceTorqueSensor_TEST  RaySensor                WirelessReceiver
+    GaussianNoiseModel      RaySensor_TEST           WirelessReceiver_TEST
+    GpsSensor               RFIDSensor               WirelessTransceiver
+    GpsSensor_TEST          RFIDTag                  WirelessTransmitter
+    GpuRaySensor            Sensor                   WirelessTransmitter_TEST
+    GpuRaySensor_TEST       SensorFactory
+
+Of significance, Gazebo provides SonarSensor and MagnetometerSensor.
+
+ROS provides plugins for interfacing with many but not all of these sensors, see https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_plugins/include/gazebo_plugins.
 
 Notes:
 
 * The Gazebo 9 API is available here: Gazebo 11 API is not available?: http://gazebosim.org/api.html.
 * Here is a list of Gazebo sensors: http://osrf-distributions.s3.amazonaws.com/gazebo/api/1.9.1/classgazebo_1_1sensors_1_1Sensor.html.
 * Gazebo 11 source code is available here: http://gazebosim.org/download.
+* Gazebo includes `MagnetometerSensor`.
 
-Here we look at Gazebo 11 source code.
+Here we look at Gazebo 11 source code to see what Gazebo offers.
 
 ## RaySensor
 
