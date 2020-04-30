@@ -73,4 +73,4 @@ Here are some possibilities for working with the Gazebo Sonar modeler:
 
 Step (1) requires a new Gazebo ROS plugin, which should be relatively easy.  We can use `sensor_msgs/Range` or make a Sonar message.
 Step (2) involves changing the mesh object in the Gazebo sensor.
-Step (3) requires changing the iteration loop in UpdateImpl in the Gazebo sensor and tracking intensity values.
+Step (3) requires changing the iteration loop in `UpdateImpl` in the Gazebo sensor and tracking intensity values.
