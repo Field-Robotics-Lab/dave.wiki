@@ -47,4 +47,4 @@ Notes:
 * Gazebo includes `SonarSensor` and `MagnetometerSensor`.
 
 # Gazebo SonarSensor
-The Gazebo Sonar sensor uses configuration parameters that define the shape of the Sonar cone at max range.
+The Gazebo Sonar sensor uses configuration parameters that define the shape of the Sonar cone at max range, see `<sonar>` under http://sdformat.org/spec?ver=1.7&elem=sensor.
