@@ -39,10 +39,10 @@ Notes:
 
 * The Gazebo 9 API is available here: Gazebo 11 API is not available?: http://gazebosim.org/api.html.
 * Here is a list of Gazebo sensors: http://osrf-distributions.s3.amazonaws.com/gazebo/api/1.9.1/classgazebo_1_1sensors_1_1Sensor.html.
-* Gazebo 11 source code is available here: http://gazebosim.org/download.
-* Gazebo includes `MagnetometerSensor`.
+* Gazebo source code is available here: http://gazebosim.org/download.  Sensors are under `gazebo/sensors`.
+* Gazebo includes `SonarSensor` and `MagnetometerSensor`.
 
-Here we look at Gazebo 11 source code to see what Gazebo offers.
+Here we look at Gazebo 11 source code.
 
 ## RaySensor
 
