@@ -1,4 +1,8 @@
 **Note: This page is evolving.**
+# Sonar from Ray
+We could model Sonar from lidar rays as shown here, but we may prefer to work with Gazebo's existing SonarSensor, described below in Gazebo SonarSensor.
+
+**Note: this approach may not be chosen.  Please see Gazebo SonarSensor, below, instead.**
 
 The NPS Sonar plugin, `nps_gazebo_ros_sonar`, returns a list of Sonar (range, intensity) tuples.  Internally, this works by calculating lidar points across a horizontal and vertical span covering the Sonar region and applying math on that to present a sweep of Sonar data, specifically, a list of Sonar tuples.
 
@@ -42,7 +46,5 @@ Notes:
 * Gazebo source code is available here: http://gazebosim.org/download.  Sensors are under `gazebo/sensors`.
 * Gazebo includes `SonarSensor` and `MagnetometerSensor`.
 
-Here we look at Gazebo 11 source code.
-
-## RaySensor
-
+# Gazebo SonarSensor
+The Gazebo Sonar sensor uses configuration parameters that define the shape of the Sonar cone at max range.
