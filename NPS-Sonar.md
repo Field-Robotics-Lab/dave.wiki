@@ -1,9 +1,11 @@
 **Note: This page is evolving.**
 # Sonar from Ray
-
+The Gazebo Ray sensor `sensors/RaySensor.cc` takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise, see `<ray>`.
 **Note: this Sonar from Ray approach may not be chosen.  Please see Gazebo SonarSensor, below, instead.**
 
 We could model Sonar from lidar rays as shown here, but we may prefer to work with Gazebo's existing SonarSensor, described below in Gazebo SonarSensor.
+
+The Gazebo Ray sensor `sensors/RaySensor.cc` takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise, see `<ray>`.
 
 The NPS Sonar plugin, `nps_gazebo_ros_sonar`, returns a list of Sonar (range, intensity) tuples.  Internally, this works by calculating lidar points across a horizontal and vertical span covering the Sonar region and applying math on that to present a sweep of Sonar data, specifically, a list of Sonar tuples.
 
@@ -47,9 +49,27 @@ Notes:
 * Gazebo includes `SonarSensor`.  Side note: Gazebo also includes `MagnetometerSensor`.
 
 # Gazebo SonarSensor
-The Gazebo Sonar sensor uses configuration parameters that define the shape of the Sonar cone, see `<sonar>` under http://sdformat.org/spec?ver=1.7&elem=sensor.  Specifically:
+The Gazebo Sonar sensor, `sensors/SonarSensor.cc`, uses configuration parameters that define the shape of the Sonar cone, see `<sonar>` under http://sdformat.org/spec?ver=1.7&elem=sensor.  Specifically:
 
 * `min`: The minimum range of the Sonar cone.
 * `max`: The maximum range of the Sonar cone.
 * `radius`: The radius of the cone at maximum range.
-* `geometry`: The Sonar collision shape, currently: `cone` or `sphere`.
+* `geometry`: The Sonar collision shape, currently: `cone` or `sphere`.  Shape is a `physics::MeshShape`.  This shape is used to generate the Sonar contact information.
+
+The Gazebo SonarSensor returns Gazebo message `msgs::SonarStamped`, see `gazebo/msgs/`.  Specifically: SonarStamped is a timestamped Sonar and includes a Vector3d point of contact.
+
+The Gazebo SonarSensor defines a mesh object (a cone) and subscribes to the contact topic.  Sonar returned is `range` of type `double` which is the closest collision point to the Sonar sensor origin.  Intensity is not returned.
+
+Gazebo Sonar vs. Gazebo Ray:
+
+* The Sonar model is superior because it identifies reflections based on actual mesh shapes rather than projecting out a set of rays and finding the range of the closest ray.
+* The Sonar model is inferior because it does not have a retro value from which to infer power.
+
+Here are some possibilities for working with the Gazebo Sonar modeler:
+
+1) Create a `nps_gazebo_ros_sonar` plugin so we can examine existing performance of the Gazebo Sonar modeler configured to detect using a cone shape.
+1) Change the shape of the cone to model the physical 3 dB loss boundary.  This could include lobes.
+1) Add an Intensity measure.  Intensity can be the count of collisions or the angular width of collisions.  Intensity can even be bucketed by distance, for example a Sonar reflection could have an array of 100 intensity responses based on distance and angle of incidence for the set of points of contact examined.
+
+Step (1) requires a new Gazebo ROS plugin, which should be relatively easy.  We can use `sensor_msgs/Range` or make a Sonar message.
+Steps (2) and (3) require changing the Gazebo sensor.
