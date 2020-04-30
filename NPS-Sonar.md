@@ -56,20 +56,21 @@ The Gazebo Sonar sensor, `sensors/SonarSensor.cc`, uses configuration parameters
 * `radius`: The radius of the cone at maximum range.
 * `geometry`: The Sonar collision shape, currently: `cone` or `sphere`.  Shape is a `physics::MeshShape`.  This shape is used to generate the Sonar contact information.
 
-The Gazebo SonarSensor returns Gazebo message `msgs::SonarStamped`, see `gazebo/msgs/`.  Specifically: SonarStamped is a timestamped Sonar and includes a Vector3d point of contact.
+The Gazebo SonarSensor internally manages Gazebo message `msgs::SonarStamped`, see `gazebo/msgs/`.  At the interface, it returns `range` which is the distance from the Sonar to the closest point of contact.  Although the SonarSensor tracks the location of the contact relative to sensor origin as `Vector3d contact`, this value is not available at the interface.
 
-The Gazebo SonarSensor defines a mesh object (a cone) and subscribes to the contact topic.  Sonar returned is `range` of type `double` which is the closest collision point to the Sonar sensor origin.  Intensity is not returned.
+The Gazebo SonarSensor works by defining a mesh collision object (cone) to collide against.  Range is determined by looping through points of contact with this cone and returning the shortest length.
 
 Gazebo Sonar vs. Gazebo Ray:
 
-* The Sonar model is superior because it identifies reflections based on actual mesh shapes rather than projecting out a set of rays and finding the range of the closest ray.
-* The Sonar model is inferior because it does not have a retro value from which to infer power.
+* The Sonar model excels because it identifies reflections based on actual mesh shapes rather than projecting out a set of rays and finding the range of the closest ray.
+* The Sonar model does not offer a power value as-is.  The Ray model returns a laser_retro value.  
 
 Here are some possibilities for working with the Gazebo Sonar modeler:
 
-1) Create a `nps_gazebo_ros_sonar` plugin so we can examine existing performance of the Gazebo Sonar modeler configured to detect using a cone shape.
+1) Create a `nps_gazebo_ros_sonar` plugin so we can examine existing performance of the Gazebo Sonar modeler configured to detect using a cone shape.  We may want to perform a "sweep" and return an array of range values.
 1) Change the shape of the cone to model the physical 3 dB loss boundary.  This could include lobes.
-1) Add an Intensity measure.  Intensity can be the count of collisions or the angular width of collisions.  Intensity can even be bucketed by distance, for example a Sonar reflection could have an array of 100 intensity responses based on distance and angle of incidence for the set of points of contact examined.
+1) Add an Intensity measure.  Intensity can be the count of collisions or the angular span across which collisions happen.  Intensity can even be bucketed by distance and weighted.  For example a Sonar response might consist of an array of 100 intensity responses for 100 buckets, where the intensity is weighted on the number of collision points and the angle of incident of the collisions.
 
 Step (1) requires a new Gazebo ROS plugin, which should be relatively easy.  We can use `sensor_msgs/Range` or make a Sonar message.
-Steps (2) and (3) require changing the Gazebo sensor.
+Step (2) involves changing the mesh object in the Gazebo sensor.
+Step (3) requires changing the iteration loop in UpdateImpl in the Gazebo sensor and tracking intensity values.
