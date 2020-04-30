@@ -65,10 +65,12 @@ Here are strengths of Gazebo Sonar vs. Gazebo Ray:
 
 Here are some possibilities for working with the Gazebo Sonar model:
 
-1) Create a `nps_gazebo_ros_sonar` plugin so we can examine existing performance of the Gazebo Sonar modeler configured to detect using a cone shape.  We may then want to perform a "sweep" to return multiple range values across a horizontal angular sweep.
-1) Change the shape of the cone to model the physical 3 dB loss boundary.  This shape could include lobes.
-1) Add an Intensity measure.  Intensity can be the count of collisions or the angular span across which collisions happen.  Intensity can even be bucketed by distance and weighted.  For example a Sonar response might consist of an array of 100 intensity values for 100 buckets from min range to max range, where the intensity is weighted on the number of collision points and the angle of incident of the collisions.
+1) Create a `nps_gazebo_ros_sonar` plugin so we can examine existing performance of the Gazebo Sonar model.
+1) Change the shape of the cone to model an actual 3 dB loss boundary.  This shape can include lobes.
+1) Add an Intensity measure.  Intensity can be a vector of values bucketed by distance and weighted.  For example a Sonar response might consist of an array of 100 intensity values for 100 buckets from min range to max range, where intensity is weighted on the number of collision points and the angle of incidence of the collisions.
+1) Add "sweep" capability for measuring range across an angular sweep.
 
-Step (1) requires a new Gazebo ROS plugin, which should be relatively easy.  We can use the existing `sensor_msgs/Range` topic for measuring one point instead of a sweep array.  If we use "sweep" then we will need to implement sweep range in the plugin and create a new message or overload `sensor_msgs/LaserScan`.
+Step (1) requires a new Gazebo ROS plugin, which should be relatively easy.  We can use the existing `sensor_msgs/Range` topic for measuring the distance.
 Step (2) involves changing the shape of the mesh object in the Gazebo sensor to match Sonar radiation characteristics.
-Step (3) requires changing the iteration loop in `UpdateImpl` in the Gazebo sensor to track intensity values.
+Step (3) involves changing the iteration loop in `UpdateImpl` in the Gazebo sensor to additionally calculate intensity values.
+Step (4) requires installing angular sweep capability into the Gazebo sensor.  The implementation might require a new message type or it might overload `sensor_msgs/LaserScan`.  The implementation might be computationally expensive if calculating range for one point is expensive.
