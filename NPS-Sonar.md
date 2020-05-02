@@ -44,7 +44,7 @@ For ROS sensors, see https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kine
 
 Notes:
 
-* The Gazebo 9 API is available here: http://gazebosim.org/api.html (Gazebo 11 API is not available?)
+* The Gazebo 9 API is available here: http://gazebosim.org/api.html.
 * Gazebo source code is available here: http://gazebosim.org/download.  Sensors are under `gazebo/sensors`.
 * Gazebo includes `SonarSensor`.  Side note: Gazebo also includes `MagnetometerSensor`.
 
