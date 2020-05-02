@@ -76,11 +76,26 @@ Step (3) involves changing the iteration loop in `UpdateImpl` in the Gazebo sens
 Step (4) requires installing angular sweep capability into the Gazebo sensor.  The implementation might require a new message type or it might overload `sensor_msgs/LaserScan`.  The implementation might be computationally expensive if calculating range for one point is expensive.
 
 # SonarSensor Demo
-Here is a demo of the Gazebo Sonar sensor accessed using the new ROS Gazebo Sonar plugin described in Step (1):
+Here is a demo view of the Gazebo Sonar sensor accessed using the new ROS Gazebo Sonar plugin described in Step (1):
 
 [[screenshots/example_nps_sonar.png]]
 
-Here is the SDF specification for the Sonar, defining a cone mesh with a 0.5 meter radius at maximum distance of 7 meters away:
+The Sonar sensor publishes that that the cylinder target is about 1.8 meters away.  Here is an example range setting from the `sensor_msgs/Range` message:
+
+    header: 
+      seq: 506
+      stamp: 
+        secs: 41
+        nsecs: 109000000
+      frame_id: "standalone_nps_sonar_robot/nps_sonar1_link"
+    radiation_type: 0
+    field_of_view: 0.0
+    min_range: 0.10000000149
+    max_range: 7.0
+    range: 1.80746734142
+    ---
+
+Here is the SDF Sonar specification used in this demo, defining a cone mesh with a 0.5 meter radius at its maximum distance of 7 meters away:
 
       <sonar>
         <geometry>cone</geometry>
@@ -89,7 +104,7 @@ Here is the SDF specification for the Sonar, defining a cone mesh with a 0.5 met
         <radius>0.5</radius>
       </sonar>
 
-The plugin publishes `sensor_msgs/Range` indicating that the cylinder is 1.8 meters away.  Here is an example range setting:
+Here is an example `sensor_msgs/Range` output indicating that the cylinder is 1.8 meters away:
 
     header: 
       seq: 506
