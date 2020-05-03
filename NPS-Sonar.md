@@ -55,11 +55,12 @@ Step (3) involves changing the iteration loop in `UpdateImpl` in the Gazebo sens
 Step (4) requires installing angular sweep capability into the Gazebo sensor.  The implementation might require a new message type or it might overload `sensor_msgs/LaserScan`.  The implementation might be computationally expensive if calculating range for one point is expensive.
 
 # SonarSensor Demo
-Here is a demo view of the Gazebo Sonar sensor accessed using the new ROS Gazebo Sonar plugin described in Step (1):
+A Gazebo ROS Sonar plugin is available at https://github.com/Field-Robotics-Lab/nps_sonar.  It is currently built as described in Step (1) above.  It may be run by installing it with other plugins in the Project DAVE workspace as described at https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host.
+Here is a demo view:
 
 [[screenshots/example_nps_sonar.png]]
 
-The Sonar sensor publishes that that the cylinder target is about 1.8 meters away.  Here is an example range setting from the `sensor_msgs/Range` message:
+Here is an example range setting from the `sensor_msgs/Range` message, indicating that the cylinder target is about 1.8 meters away:
 
     header: 
       seq: 506
@@ -74,7 +75,7 @@ The Sonar sensor publishes that that the cylinder target is about 1.8 meters awa
     range: 1.80746734142
     ---
 
-Here is the SDF Sonar specification used in this demo, defining a cone mesh with a 0.5 meter radius at its maximum distance of 7 meters away:
+Here is the SDF Sonar specification used in this demo, defining a cone mesh detection region with a 0.5 meter radius at its maximum distance of 7 meters away:
 
       <sonar>
         <geometry>cone</geometry>
@@ -83,7 +84,7 @@ Here is the SDF Sonar specification used in this demo, defining a cone mesh with
         <radius>0.5</radius>
       </sonar>
 
-Here is an example `sensor_msgs/Range` output indicating that the cylinder is 1.8 meters away:
+Here is example `sensor_msgs/Range` output indicating that the cylinder is 1.8 meters away:
 
     header: 
       seq: 506
@@ -99,7 +100,7 @@ Here is an example `sensor_msgs/Range` output indicating that the cylinder is 1.
     ---
 
 
-# Alternative: Sonar from Ray Sensor
+# Alternative: Deriving Sonar from Ray Sensor
 An alternative approach considered it to esitmate Sonar from lidar rays using the gazebo_ros_block_laser plugin where the ray sensor  takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise.
 **Note: this Sonar from Ray approach may not be chosen depending on evaluation of the native Gazebo Sonar sensor.**
 
