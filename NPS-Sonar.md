@@ -44,18 +44,18 @@ Here are strengths of Gazebo Sonar vs. Gazebo Ray:
 
 Here are some possibilities for working with the Gazebo Sonar model:
 
-1) Create a `nps_gazebo_ros_sonar` ROS plugin so we can examine existing performance of the Gazebo Sonar model (done).
+1) Create a `nps_gazebo_ros_sonar` ROS plugin so we can examine existing performance of the Gazebo Sonar model (done).  Note that this provides range but not intensity.
 1) Change the shape of the cone to model an actual 3 dB loss boundary.  This shape can include lobes.
 1) Add an Intensity measure.  Intensity can be a vector of values bucketed by distance and weighted.  For example a Sonar response might consist of an array of 100 intensity values for 100 buckets from min range to max range, where intensity is weighted on the number of collision points and the angle of incidence of the collisions.
 1) Add "sweep" capability for measuring range across an angular sweep.  Currently, only a point is returned, not a horizontal trace or a horizontal/vertical point cloud.
 
-Step (1) requires a new Gazebo ROS plugin (now available).  It uses the existing `sensor_msgs/Range` topic for measuring the distance.
+Step (1) requires a new Gazebo ROS plugin (now available).  It uses the existing `sensor_msgs/Range` topic for measuring the distance.  Current limitation: The Range topic does not include a retro field.
 Step (2) involves changing the shape of the mesh object in the Gazebo sensor to match Sonar radiation characteristics.
 Step (3) involves changing the iteration loop in `UpdateImpl` in the Gazebo sensor to additionally calculate intensity values.
 Step (4) requires installing angular sweep capability into the Gazebo sensor.  The implementation might require a new message type or it might overload `sensor_msgs/LaserScan`.  The implementation might be computationally expensive if calculating range for one point is expensive.
 
 # SonarSensor Demo
-A Gazebo ROS Sonar plugin is available at https://github.com/Field-Robotics-Lab/nps_sonar.  It is currently built as described in Step (1) above.  It may be run by installing it with other plugins in the Project DAVE workspace as described at https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host.
+A Gazebo ROS Sonar plugin is available at https://github.com/Field-Robotics-Lab/nps_sonar.  It is currently built as described in Step (1) above, which provides range but not intensity.  It may be run by installing it with other plugins in the Project DAVE workspace as described at https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host.
 Here is a demo view:
 
 [[screenshots/example_nps_sonar.png]]
