@@ -47,7 +47,7 @@ Here are some possibilities for working with the Gazebo Sonar model:
 1) Create a `nps_gazebo_ros_sonar` ROS plugin so we can examine existing performance of the Gazebo Sonar model (done).
 1) Change the shape of the cone to model an actual 3 dB loss boundary.  This shape can include lobes.
 1) Add an Intensity measure.  Intensity can be a vector of values bucketed by distance and weighted.  For example a Sonar response might consist of an array of 100 intensity values for 100 buckets from min range to max range, where intensity is weighted on the number of collision points and the angle of incidence of the collisions.
-1) Add "sweep" capability for measuring range across an angular sweep.  Currently, only a point is returned, not a point cloud.
+1) Add "sweep" capability for measuring range across an angular sweep.  Currently, only a point is returned, not a horizontal trace or a horizontal/vertical point cloud.
 
 Step (1) requires a new Gazebo ROS plugin (now available).  It uses the existing `sensor_msgs/Range` topic for measuring the distance.
 Step (2) involves changing the shape of the mesh object in the Gazebo sensor to match Sonar radiation characteristics.
