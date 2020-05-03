@@ -55,8 +55,11 @@ Step (3) involves changing the iteration loop in `UpdateImpl` in the Gazebo sens
 Step (4) requires installing angular sweep capability into the Gazebo sensor.  The implementation might require a new message type or it might overload `sensor_msgs/LaserScan`.  The implementation might be computationally expensive if calculating range for one point is expensive.
 
 # SonarSensor Demo
-A Gazebo ROS Sonar plugin is available at https://github.com/Field-Robotics-Lab/nps_sonar.  It is currently built as described in Step (1) above, which provides range but not intensity.  It may be run by installing it with other plugins in the Project DAVE workspace as described at https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host.
-Here is a demo view:
+A Gazebo ROS Sonar plugin is available at https://github.com/Field-Robotics-Lab/nps_sonar.  It is currently built as described in Step (1) above, which provides range but not intensity.  It may be run by installing it with other plugins in the Project DAVE workspace as described at https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host.  Its demo is run by typing the following:
+
+    roslaunch nps_sonar blueview_basement_cylinder.launch 
+
+Here is the view, showing the Sonar cone in blue and the reflection vector in red:
 
 [[screenshots/example_nps_sonar.png]]
 
