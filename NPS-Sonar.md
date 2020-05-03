@@ -1,25 +1,4 @@
 **Note: This page is evolving.**
-# Sonar from Ray
-The Gazebo Ray sensor `sensors/RaySensor.cc` takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise, see `<ray>`.
-**Note: this Sonar from Ray approach may not be chosen.  Please see Gazebo SonarSensor, below, instead.**
-
-We could model Sonar from lidar rays as shown here, but we may prefer to work with Gazebo's existing SonarSensor, described below in Gazebo SonarSensor.
-
-The Gazebo Ray sensor `sensors/RaySensor.cc` takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise, see `<ray>`.
-
-The NPS Sonar plugin, `nps_gazebo_ros_sonar`, returns a list of Sonar (range, intensity) tuples.  Internally, this works by calculating lidar points across a horizontal and vertical span covering the Sonar region and applying math on that to present a sweep of Sonar data, specifically, a list of Sonar tuples.
-
-In the first draft:
-
-* The Sonar output is of type `sensor_msgs/LaserScan` and has exactly one element in it.  We use this message type because it already exists and it is closest to what we need.  A new type such as "SonarPoint" may be more concise.  We cannot use type `sensor_msgs/Range` because although it has range, it lacks the intensity field.
-* The Sonar output is calculated from an array of horizontal and vertical lidar range and retro values.  The code for accessing this array is based on how `gazebo_ros_block_laser` accesses LaserShape when it generates its point cloud.
-* The Sonar distance property is the average of the distances.
-* The Sonar intensity property is from factors including:
-  * Beam pattern (based on axially symmetric function of angle away from Sonar center).
-  * The incident angle on the target.
-  * The retro reflectivity of the target.
-* The Sonar intensity value is calculated from the intensities of the lidar rays, collectively.  The lidar rays used might be the set of rays within the beam pattern where the power loss is no more than 3 dB.
-
 # Gazebo and ROS
 Gazebo provides more sensors than ROS has Gazebo plugins for.  Here is a list of Gazebo sensors taken from Gazebo's `sensors` source code directory:
 
@@ -120,5 +99,22 @@ Here is an example `sensor_msgs/Range` output indicating that the cylinder is 1.
     ---
 
 
+# Alternative: Sonar from Ray Sensor
+An alternative approach considered it to esitmate Sonar from lidar rays using the gazebo_ros_block_laser plugin where the ray sensor  takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise.
+**Note: this Sonar from Ray approach may not be chosen depending on evaluation of the native Gazebo Sonar sensor.**
 
+The Gazebo Ray sensor `sensors/RaySensor.cc` takes horizontal and vertical scan bounds, range bounds, and parameters for applying signal noise, see `<ray>`.
+
+The NPS Sonar plugin, `nps_gazebo_ros_sonar`, returns a list of Sonar (range, intensity) tuples.  Internally, this works by calculating lidar points across a horizontal and vertical span covering the Sonar region and applying math on that to present a sweep of Sonar data, specifically, a list of Sonar tuples.
+
+In the first draft:
+
+* The Sonar output is of type `sensor_msgs/LaserScan` and has exactly one element in it.  We use this message type because it already exists and it is closest to what we need.  A new type such as "SonarPoint" may be more concise.  We cannot use type `sensor_msgs/Range` because although it has range, it lacks the intensity field.
+* The Sonar output is calculated from an array of horizontal and vertical lidar range and retro values.  The code for accessing this array is based on how `gazebo_ros_block_laser` accesses LaserShape when it generates its point cloud.
+* The Sonar distance property is the average of the distances.
+* The Sonar intensity property is from factors including:
+  * Beam pattern (based on axially symmetric function of angle away from Sonar center).
+  * The incident angle on the target.
+  * The retro reflectivity of the target.
+* The Sonar intensity value is calculated from the intensities of the lidar rays, collectively.  The lidar rays used might be the set of rays within the beam pattern where the power loss is no more than 3 dB.
 
