@@ -12,4 +12,5 @@
   * [GTRI-based Sonar](GTRI-based-Sonar-Notes-and-Description)
   * [IVision Sonar](Sonar-Notes-IVision)
   * [WHN DVL Sonar](whn_dvl_examples)
-  * [NPS Sonar](NPS-Sonar)
+  * [NPS Sonar (old, needs moved)](NPS-Sonar)
+  * [NPS Ray-based Sonar](NPS-Ray-based-Sonar)
