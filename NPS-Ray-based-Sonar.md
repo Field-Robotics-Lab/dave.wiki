@@ -63,10 +63,12 @@ ROS message is C++ type `sensor_msgs::LaserScan`, see http://docs.ros.org/melodi
 # Single Beam Sonar
 We created a single-beam Sonar based on the Gazebo ROS `gazebo_ros_gpu_laser` plugin.  Rather than returning an array of rays, the single-beam Sonar calculates one range and intensity value based on range and intensity values in the underlying ray scan.  This calculation happens in the `OnScan` function, see file https://github.com/Field-Robotics-Lab/uw_sensors_gazebo/blob/gpu_sonar/src/nps_gazebo_ros_gpu_sonar_single_beam.cpp.
 
-To build: Clone this repository under `~/uuv_ws/src` as described in  then at `~/uuv_ws` type `catkin_make`:
+To build: Clone this repository under `~/uuv_ws/src` (see https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host) then at `~/uuv_ws` type `catkin_make`.  Use the `gpu_sonar` branch until it has been merged:
 
     cd ~/uuv_ws/src
     git clone git clone https://github.com/uuvsimulator/nps_sonar.git
+    cd nps_sonar
+    git checkout gpu_sonar
     cd ~/uuv_ws
     catkin_make
 
@@ -74,7 +76,7 @@ An alternative clone approach is to use the git protocol: `git clone git@github.
 
 To run:
 
-    roslaunch nps_single_beam_sonar blueview_basement_cylinder.launch
+    roslaunch nps_uw_sensors sonar_single_beam_basic.launch 
 
 Here is an example view:
 
@@ -82,16 +84,16 @@ Here is an example view:
 
 To see the beam message, use `rostopic echo`:
 
-    rostopic echo standalone_nps_single_beam_sonar_robot/nps_single_beam_sonar1_sonar_range
+    rostopic echo sonar_single_beam_robot/sonar_single_beam1_sonar_range
 
-Here is an example output:
+Here is example output:
 
     header: 
       seq: 0
       stamp: 
-        secs: 26
-        nsecs: 778000000
-      frame_id: "standalone_nps_single_beam_sonar_robot/standalone_nps_single_beam_sonar_robot/nps_single_beam_sonar1_link"
+        secs: 42
+        nsecs: 813000000
+      frame_id: "sonar_single_beam_robot/sonar_single_beam_robot/sonar_single_beam1_link"
     angle_min: -0.10000000149
     angle_max: 0.10000000149
     angle_increment: 0.10000000149
