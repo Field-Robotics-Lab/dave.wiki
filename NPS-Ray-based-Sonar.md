@@ -15,7 +15,7 @@ Here we examine simulating Sonar using the Gazebo GpuRaySensor sensor.  We start
 * Ros Melodic source online: https://github.com/ros-simulation/gazebo_ros_pkgs/tree/melodic-devel/gazebo_plugins.
 * ROS Melodic source download: Clone `gazebo_ros_pkgs` and checkout branch melodic-devel:
 
-      git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
+      git clone https://github.com/ros-simulation/nps_gazebo_ros_pkgs.git
       git checkout melodic-devel
 
   Some files of interest:
@@ -66,17 +66,17 @@ We created a single-beam Sonar based on the Gazebo ROS `gazebo_ros_gpu_laser` pl
 To build: Clone this repository under `~/uuv_ws/src` (see https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host) then at `~/uuv_ws` type `catkin_make`.  Use the `gpu_sonar` branch until it has been merged:
 
     cd ~/uuv_ws/src
-    git clone https://github.com/uuvsimulator/uw_sensors_gazebo.git
-    cd uw_sensors_gazebo
+    git clone https://github.com/uuvsimulator/nps_uw_sensors_gazebo.git
+    cd nps_uw_sensors_gazebo
     git checkout gpu_sonar
     cd ~/uuv_ws
     catkin_make
 
-An alternative to cloning with https is to use the git protocol: `git clone git@github.com:Field-Robotics-Lab/uw_sensors_gazebo.git`.
+An alternative to cloning with https is to use the git protocol: `git clone git@github.com:Field-Robotics-Lab/nps_uw_sensors_gazebo.git`.
 
 To run:
 
-    roslaunch nps_uw_sensors sonar_single_beam_basic.launch 
+    roslaunch nps_uw_sensors_gazebo sonar_single_beam_basic.launch 
 
 Here is an example view:
 
