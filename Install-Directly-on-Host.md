@@ -23,7 +23,7 @@ See https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_ros_extras.s
 
 ## Install Gazebo 9
 
-Currently DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 3/13/2020, Gazebo 9.12).
+Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 3/13/2020, Gazebo 9.12).
 
 ### Option 1: Using script
 
@@ -70,7 +70,7 @@ which should yield something like...
 
 # Install UUV Simulator Packages from Source
 
-[UUV Simulator Setup For DAVE](https://github.com/Field-Robotics-Lab/DAVE/wiki/UUV-Simulator-Setup)
+[UUV Simulator Setup For DAVE](https://github.com/Field-Robotics-Lab/dave/wiki/UUV-Simulator-Setup)
 
 # Install Project DAVE
 Project DAVE consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
@@ -82,10 +82,10 @@ Project DAVE consists of this repository along with other UUV components availab
 * Clone this repository and other relevant repositories provided under Field-Robotics-Lab:
   ```bash
   cd ~/uuv_ws/src
-  git clone https://github.com/Field-Robotics-Lab/DAVE
+  git clone https://github.com/Field-Robotics-Lab/dave
   git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar
   ```
-  Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:Field-Robotics-Lab/DAVE`.
+  Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:Field-Robotics-Lab/dave`.
 * Clone specific repositories to support UUV operation:
   ```bash
   cd ~/uuv_ws/src
@@ -95,7 +95,7 @@ Project DAVE consists of this repository along with other UUV components availab
   or with SSH
   ```bash
   cd ~/uuv_ws/src/
-  git clone git@github.com:Field-Robotics-Lab/DAVE.git
+  git clone git@github.com:Field-Robotics-Lab/dave.git
   git clone git@github.com:Field-Robotics-Lab/gtri_based_sonar.git
   ```
 * Build
