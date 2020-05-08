@@ -66,7 +66,7 @@ We created a single-beam Sonar based on the Gazebo ROS `gazebo_ros_gpu_laser` pl
 To build: Clone this repository under `~/uuv_ws/src` (see https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host) then at `~/uuv_ws` type `catkin_make`.  Use the `gpu_sonar` branch until it has been merged:
 
     cd ~/uuv_ws/src
-    git clone git clone https://github.com/uuvsimulator/uw_sensors_gazebo.git
+    git clone https://github.com/uuvsimulator/uw_sensors_gazebo.git
     cd uw_sensors_gazebo
     git checkout gpu_sonar
     cd ~/uuv_ws
