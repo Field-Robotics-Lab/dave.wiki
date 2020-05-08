@@ -72,7 +72,7 @@ To build: Clone this repository under `~/uuv_ws/src` (see https://github.com/Fie
     cd ~/uuv_ws
     catkin_make
 
-An alternative clone approach is to use the git protocol: `git clone git@github.com:Field-Robotics-Lab/nps_sonar.git`.
+An alternative to cloning with https is to use the git protocol: `git clone git@github.com:Field-Robotics-Lab/nps_sonar.git`.
 
 To run:
 
