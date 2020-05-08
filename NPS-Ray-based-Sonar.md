@@ -61,4 +61,45 @@ Gazebo message is C++ type `ConstLaserScanStampedPtr`, type `gazebo.msgs.LaserSc
 ROS message is C++ type `sensor_msgs::LaserScan`, see http://docs.ros.org/melodic/api/sensor_msgs/html/msg/LaserScan.html.
 
 # Single Beam Sonar
-Using `gazebo_ros_gpu_laser` as a template, we create `nps_single_beam_sonar` to produce one Sonar point calculated from three points obtained from Gazebo's `GpuRaySensor` sensor.  This work is (will be) in https://github.com/Field-Robotics-Lab/uw_sensors_gazebo.
+Using `gazebo_ros_gpu_laser` as a template, we create `nps_single_beam_sonar` to produce one Sonar range and intensity value calculated from three points obtained from Gazebo's `GpuRaySensor` sensor.  This work is currently in https://github.com/Field-Robotics-Lab/nps_sonar under `nps_gazebo_ros_gpu_single_beam_sonar`, see function `OnScan` in https://github.com/Field-Robotics-Lab/nps_sonar/blob/master/nps_gazebo_ros_gpu_single_beam_sonar/src/nps_gazebo_ros_gpu_single_beam_sonar.cpp.  This work has not yet been incorporated into https://github.com/Field-Robotics-Lab/uw_sensors_gazebo.
+
+To build: Clone under `~/uuv_ws/src` then at `~/uuv_ws` type `catkin_make`:
+
+    cd ~/uuv_ws/src
+    git clone git clone https://github.com/uuvsimulator/nps_sonar.git
+    cd ~/uuv_ws
+    catkin_make
+
+An alternative clone approach is to use the git protocol: `git clone git@github.com:Field-Robotics-Lab/nps_sonar.git`.
+
+To run:
+
+    roslaunch nps_single_beam_sonar blueview_basement_cylinder.launch
+
+Here is an example view:
+
+[[screenshots/single_beam_sonar.png]]
+
+To see the beam message, use `rostopic echo`:
+
+    rostopic echo standalone_nps_single_beam_sonar_robot/nps_single_beam_sonar1_sonar_range
+
+Here is an example output:
+
+    header: 
+      seq: 0
+      stamp: 
+        secs: 26
+        nsecs: 778000000
+      frame_id: "standalone_nps_single_beam_sonar_robot/standalone_nps_single_beam_sonar_robot/nps_single_beam_sonar1_link"
+    angle_min: -0.10000000149
+    angle_max: 0.10000000149
+    angle_increment: 0.10000000149
+    time_increment: 0.0
+    scan_time: 0.0
+    range_min: 0.10000000149
+    range_max: 10.0
+    ranges: [1.75006902217865]
+    intensities: [3.530477523803711]
+    ---
+
