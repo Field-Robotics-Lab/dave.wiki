@@ -80,13 +80,13 @@ The `uuvsim_teledyne_whn.launch` file uses macros from a Xacro file to generate 
 
 After approximately 10 seconds, the UUVwill begin moving in a descending left-hand turn.  It will continue with this pattern until impacting the bottom.  During its descent, the DVL sonar beam visualization will indicate its perceived height above the bottom.
 
-[[/tutorials/images/mounted_whn_running.png|Xacro-generated WHN600 DVL mounted to a simple UUV during simulation run"]]
+[[/tutorials/images/mounted_whn_running.png|Xacro-generated WHN600 DVL mounted to a simple UUV during simulation run]]
 
 Launch arguments, ROS nodes, and relevant ROS topics are the same as with the standalone WHN600 example.
 
-### Models and Macros
+### UUV Simulator Models and Macros
 #### Teledyne WHN URDF (`models/teledyne_whn_urdf/model.urdf`)
-The `teledyne_whn_urdf` model is a self-contained implementation of the Teledyne WND600 DVL in URDF format.  This model can be directly loaded into the ROS parameter server and added to Gazebo scenes with a `gazebo_ros/spawn_model` node.  The standalone WHN600 model is connected to a dimensionless link so that it points directly down.  If this model is to be used as the basis for incorporation into a specific URDF robot model, it can be added to the model by copying everything after the `dvl_base_link` definition into the robot's URDF file and using the `dvl_base_joint` to connect the DVL to the robot's base link.
+The `teledyne_whn_urdf` model is a self-contained implementation of the Teledyne WND600 DVL incorporating the UUV Simulator plugin in URDF format.  This model can be directly loaded into the ROS parameter server and added to Gazebo scenes with a `gazebo_ros/spawn_model` node.  The standalone WHN600 model is connected to a dimensionless link so that it points directly down.  If this model is to be used as the basis for incorporation into a specific URDF robot model, it can be added to the model by copying everything after the `dvl_base_link` definition into the robot's URDF file and using the `dvl_base_joint` to connect the DVL to the robot's base link.
 
 In order for the DVL plugin to work correctly, it must have access to the ROS transforms for the robot link to which it is attached.  These may be published by the plugin controlling the robot body or by a combination of joint and robot state publishers (as in the standalone DVL example).
 
@@ -98,16 +98,35 @@ In order for the DVL plugin to work correclty, it must have access to the ROS tr
 **NOTE**:  The DVL plugin for this model has not been tested.
 
 #### Teledyne WHN Macros (`urdf/teledyne_whn.xacro`)
-The `teledyne_whn` Xacro file provides a set of macros for the addition of a Teledyne WHN600 DVL to an arbitrary Xacro-generated robot model (see `urdf/test_teledyne_whn.xacro` for a simple example).  Four top-level macros are provided:
+The `urdf/teledyne_whn` Xacro file provides a set of macros for the addition of a Teledyne WHN600 DVL to an arbitrary Xacro-generated robot model (see `urdf/uuvsim_teledyne_whn.xacro` for a simple example).  Four top-level macros are provided:
 
-- **dvl\_macro**: provides for the generation of a DVL model with a user-specified namespace, parent link (robot base link), inertial reference frame, and origin relative to the inertial reference frame.
-- **dvl\_sensor\_enu**: provides for the generation of a DVL model in an east-north-up inertial reference frame (i.e., the default Gazebo frame) with a user-specified namespace, parent link, and origin relative to the inertial reference frame.  The `test_teledyne_whn.launch` example utilizes this macro.
-- **dvl\_sensor\_ned**: provides for the generation of a DVL model in a north-east-down inertial reference frame with a user-specified namespace, parent link, and origin relative to the inertial reference frame.  The NED frame must be explicitly defined or included in the world model (see `worlds/uuv_dave_ocean_waves_watch_dvl.world`).
-- **dvl\_plugin\_macro**: provides for the generation of a DVL model with user-specified namespace, suffix (sensor ID), parent link, individual sonar ROS topic names, visual scale, update rate, sensor noise parameters, inertial reference frame, and origin relative to the inertial reference frame.  This macro provides the most flexibility and can be used to model most real-world DVLs.  The `dvl_macro` macro is essentially a wrapper for this macro and can be used as an example for its use.
+- **dvl\_macro**: provides for the generation of a DVL model with a user-specified namespace, parent link (robot base link), inertial reference frame, and origin relative to the inertial reference frame.  Parameters are as follows:
+-- *namespace*:  string namespace in which all of the links and ROS topics reside.
+-- *parent_link*:  robot link to which the sensor link will be attached.
+-- *inertial_reference_frame*:  static reference frame (i.e., world frame) in which the robot maneuvers.
+-- *\*origin*:  block parameter for the location of the DVL sensor link on the robot.
+- **dvl\_sensor\_enu**: provides for the generation of a DVL model in an east-north-up inertial reference frame (i.e., the default Gazebo frame) by invoking the `dvl_macro` macro with appropriate parameters (the `uuvsim_teledyne_whn.launch` example utilizes this macro).  Parameters are as follows:
+-- *namespace*:  string namespace in which all of the links and ROS topics reside.
+-- *parent_link*:  robot link to which the sensor link will be attached.
+-- *\*origin*:  block parameter for the location of the DVL sensor link on the robot.
+- **dvl\_sensor\_ned**: provides for the generation of a DVL model in an north-east-down inertial reference frame (i.e., the default Gazebo frame) by invoking the `dvl_macro` macro with appropriate parameters.  The NED frame must be explicitly defined or included in the world model (see `worlds/uuv_dave_ocean_waves_watch_dvl.world`) for models generated with this macro to function properly.  Parameters are as follows:
+-- *namespace*:  string namespace in which all of the ROS topics reside.
+-- *parent_link*:  robot link to which the sensor link will be attached.
+-- *\*origin*:  block parameter for the location of the DVL sensor link on the robot.
+- **dvl\_plugin\_macro**: provides for the generation of a DVL model with user-specified namespace, suffix (sensor ID), parent link, individual sonar ROS topic names, visual scale, update rate, sensor noise parameters, inertial reference frame, and origin relative to the inertial reference frame.  This macro provides the most flexibility and can be used to model most real-world DVLs.  The `dvl_macro` macro is essentially a wrapper for this macro and can be used as an example for its use.  Parameters are as follows:
+-- *namespace*:  string namespace in which all of the links and ROS topics reside.
+-- *suffix*:  arbitrary identifying suffix that is added to all joint and link names.
+-- *parent_link*:  robot link to which the sensor link will be attached.
+-- *topic*:  ROS topic to which DVL sensor messages are to be published.
+-- *update_rate*:  rate at which DVL sensor messages are to be published (Hz).
+-- *reference_frame:  static reference frame (i.e., world frame) in which the robot maneuvers.
+-- *noise_sigma*:  standard deviation of the velocity solution (only used for covariance matrix computation).
+-- *noise_amplitude*:  standard deviation of the Gaussian noise added to each of the computed linear velocity vectors.
+-- *\*origin*:  block parameter for the location of the DVL sensor link on the robot.
 
 #### Additional Macro Files
 
-The following Xacro files are provided for the generation of URDF models for different commercially available DVLs.  Each provide the same top-level macros as `teledyne_whn.xacro` and implement sensor characteristics as specified in the vendor-provided datasheets.  They can be utilized in the same manner as the macros in `teledyne_whn.xacro`.
+The following Xacro files are provided for the generation of URDF UUV Simulator plugin models for different commercially available DVLs.  Each provide the same top-level macros as `urdf/teledyne_whn.xacro` and implement sensor characteristics as specified in the vendor-provided datasheets.  They can be utilized in the same manner as the macros in `urdf/teledyne_whn.xacro`.
 
 - **Nortek DVL500-300m** (`urdf/nortek_dvl500_300.xacro`)
 - **Nortek DVL500-6000m** (`urdf/nortek_dvl500_6000.xacro`)
@@ -116,5 +135,94 @@ The following Xacro files are provided for the generation of URDF models for dif
 - **Sonardyne Syrinx 600** (`urdf/sonardyne_syrinx_600.xacro`)
 - **Teledyne Explorer 1000 (Phased Array)** (`urdf/teledyne_explorer_1000.xacro`)
 - **Teledyne Explorer 4000 (Piston)** (`urdf/teledyne_explorer_4000.xacro`)
+
+**NOTE for all models and macros**: Gravity has been disabled for all of these models for the time being so that they can be incorporated without additional plugins and controllers.
+
+## Woods Hole Oceanographic Institute Deep Submergence Lab Environment Plugin Utilization
+
+The WHOI Deep Submergence Lab (DSL) environment plugins require the `ds_sim` and `ds_msgs` ROS packages, both of which are available at https://bitbucket.org/whoidsl/.  Prior to compiling the packages for ROS Melodic (Gazebo 8 and higher), the `ds_sim` repository must be switched to the `feature/melodic` branch.
+
+The `dvl_gazebo` package contains two launch files that can be run independently to launch DVL models utilizing the WHOI DVL plugin.  These launch files function similarly to those launching the UUV Simulator plugin models and can be executed with the following commands:
+
+```
+roslaunch dvl_gazebo whoi_teledyne_whn_standalone.launch
+```
+OR
+```
+roslaunch dvl_gazebo whoi_teledyne_whn.launch
+```
+
+As with their UUV Simulator counterparts, choosing to "Follow" `teledyne_whn` model wil simplify the visualization.
+
+In addition, the package contains an SDF model and Xacro macros for use in implementing DVLs in other Gazebo simulations.
+
+### whoi\_teledyne\_whn\_standalone.launch
+
+#### Launch and Operation
+The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `dvl_gazebo/uuv_dave_ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
+
+After approximately 10 seconds, the model will begin a descending left hand circle as with UUV Simulator plugin standalone demonstration.  The simulation will procede as depicted in the figures above except that the individual sonar beams will not be visible.
+
+Available launch arguments are the same as described for previous launch files.
+
+#### ROS Topics
+The following ROS topics are relevant:
+
+- **/dvl/dvl** (`ds_sensor_msgs/Dvl`): Provides current DVL sensor status and information.  Information that is correctly represented are linear velocity and covariance, individual sonar ranges and covariance, individual sonar beam unit vectors (in the DVL reference frame).  Additional message fields are either not currently implemented by the sensor or plugin (e.g., raw velocity and covariance) or are fixed to align with static sensor and plugin implementations (e.g., velocity_mode, coordinate_mode, and dvl_type).
+- **/dvl/ranges** (`ds_sensor_msgs/Ranges3D`): provides current range information for each of the DVL's sonar beams.  Information includes range quality and validity metrics, and a 3D point in the DVL reference frame corresponding to its return range (out to maximum range).
+- **/dvl/dvl_cloud** (`sensor_msgs/PointCloud`): Point cloud representation of the individual DVL beams.  The published point cloud does not provide any representation of the current ranges or velocities, but can be used to ensure proper pose relative to a robot body (e.g., using RVIZ).
+
+#### ROS Nodes
+
+Unlike the UUV Simulator plugin, the WHOI model does not rely on externally generated transforms to function properly.  Rather, it relies on a custom Gazebo sensor.  This implementation obviates the requirement for `joint_state_publisher` or `robot_state_publisher` nodes.  Further, this implementation allows the DVL model to be included in the world file as SDF rather than spawned dynamically using URDF, so the `spawn_whn` node is also not required.  An `apply_velocity` node is used to move the model through the world.
+
+See launch file for additional information regarding parameters and arguments (including the Gazebo parameters for inclusion of the `ds_sim` DVL sensor).
+
+### whoi\_teledyne\_whn.launch
+
+#### Launch and Operation
+The `whoi_teledyne_whn.launch` file uses macros from a Xacro file to generate a WHN600 DVL model mounted on a simple medium-sized "UUV".  The cylindrical UUV is 4 meters in length, 1 meter in diameter, and has a mass or 200 kilograms.  As with the standalone DVL example, the model is not within the world's camera field of view, but the it is located just below the water's surface near the model's center.
+
+After approximately 10 seconds, the UUVwill begin moving in a descending left-hand turn.  It will continue with this pattern until impacting the bottom.  Individual DVL sonar beams are not visible.
+
+Launch arguments and relevant ROS topics are the same as with the standalone WHN600 example.
+
+#### ROS Nodes
+
+Launching ROS with the `whoi_teledyne_whn.launch` file invokes all of the ROS nodes described in the UUV Simulator `uuvsim_teledyne_whn-standalone.launch` section of this tutorial.  The `joint_state_publisher` and `robot_state_publisher` nodes have been specifically included to facilitate RViz utilization.  In addition to those nodes, an `rviz` node is started with a configuration loaded to visualize the point cloud generated by the DVL plugin (see below).
+
+[[tutorials/images/whoi_dvl_rviz.png |RViz visualization of WHOI DSL DVL plugin configuration]]
+
+The RViz visualization does not provide any sensed information, but the displayed point cloud can be used to verify the correct placement and orientation of the DVL on the robot.  See `rviz/whoi_teledyne_dvl.rviz` file for specific configuration.
+ 
+### WHOI DSL Models and Macros
+#### Teledyne WHN (`models/teledyne_whn_whoi/model.sdf`)
+The `teledyne whn_whoi` model is a self-contained implementation of the Teledyne WND600 DVL using the WHOI plugin in SDF format.  This model can be included in any SDF world and connected to a robot in that world through a joint connecting the model's `dvl_base_link` to the robot's base link.  Because the WHOI DSL environment implements a custom Gazebo DVL sensor rather than relying on embedded Ray sensors, this model's plugin does not require access to externally generated transforms and will work as is (this model is loaded into the world file for the `whoi_teledyne_whn_standalone.launch` demo).
+
+#### Teledyne WHN Macros (`urdf_whoi/teledyne_whn.xacro`)
+The `urdf_whoi/teledyne_whn` Xacro file provides a set of macros for the addition of a Teledyne WHN600 DVL to an arbitrary Xacro-generated robot model (see `urdf_whoi/whoi_teledyne_whn.xacro` for a simple example).  A single top-level macros is provided:
+
+- **teledyne\_whn\_macro**: provides for the generation of a DVL model with a user-specified parameters.  The macro generates the DVL link, its sensor (both the Gazebo sensor element and plugin), and the joint attaching the DVL to a robot.  Parameters are as follows:
+-- *name*:  string name of the sensor that will be incorporated into link, joint, and sensor names.
+-- *namespace*:  string namespace in which all of the ROS topics reside.
+-- *xyz*:  location on the DVL link at which the visual and collision elements are centered (inertial is centered on the origin).
+-- *dvl_topic*:  ROS topic to which DVL sensor messages will be published.
+-- *ranges_topic*:  ROS topic to which consolidated sonar beam range messages will be published.
+-- *robot_link*:  robot link to which the sensor link will be attached.
+-- *joint_xyz*:  position on the robot to which the DVL is to be mounted.
+
+Additional macros provided in `urdf_whoi/teledyne_whn.xacro` (*teledyne\_whn\_link*, *teledyne\_whn\_sensor*, and *teledyne\_whn\_joint*) can be used individually for a more customized link, sensor, and joint configuration if desired, but they have not been tested extensively in this manner.
+
+#### Additional Macro Files
+
+The following Xacro files are provided for the generation of URDF WHOI plugin models for different commercially available DVLs.  Each provide the same top-level macros as `urdf_whoi/teledyne_whn.xacro` and implement sensor characteristics as specified in the vendor-provided datasheets.  They can be utilized in the same manner as the macros in `urdf_whoi/teledyne_whn.xacro`.
+
+- **Nortek DVL500-300m** (`urdf_whoi/nortek_dvl500_300.xacro`)
+- **Nortek DVL500-6000m** (`urdf_whoi/nortek_dvl500_6000.xacro`)
+- **Nortek DVL1000-300m** (`urdf_whoi/nortek_dvl1000_300.xacro`)
+- **Nortek DVL1000-4000m** (`urdf_whoi/nortek_dvl1000_4000.xacro`)
+- **Sonardyne Syrinx 600** (`urdf_whoi/sonardyne_syrinx_600.xacro`)
+- **Teledyne Explorer 1000 (Phased Array)** (`urdf_whoi/teledyne_explorer_1000.xacro`)
+- **Teledyne Explorer 4000 (Piston)** (`urdf_whoi/teledyne_explorer_4000.xacro`)
 
 **NOTE for all models and macros**: Gravity has been disabled for all of these models for the time being so that they can be incorporated without additional plugins and controllers.
