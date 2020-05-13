@@ -15,7 +15,7 @@ Here we examine simulating Sonar using the Gazebo GpuRaySensor sensor.  We start
 * Ros Melodic source online: https://github.com/ros-simulation/gazebo_ros_pkgs/tree/melodic-devel/gazebo_plugins.
 * ROS Melodic source download: Clone `gazebo_ros_pkgs` and checkout branch melodic-devel:
 
-      git clone https://github.com/ros-simulation/nps_gazebo_ros_pkgs.git
+      git clone https://github.com/ros-simulation/gazebo_ros_pkgs.git
       git checkout melodic-devel
 
   Some files of interest:
