@@ -2,6 +2,7 @@
 #### Tutorials
 * [[Installation]]
 * [Bar Retrieval](Teleop-Bar-Retrieval)
+* [Panel-Manipulation](BOP-Panel-Manipulation-Mission)
 * [Vehicle Descriptions](vehicle_examples)
 * [[Sonar Models]]
 
