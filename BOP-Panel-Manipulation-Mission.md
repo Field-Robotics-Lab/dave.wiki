@@ -1,7 +1,25 @@
-Run the following command to start Gazebo with the rexrov UUV spawned in front of a bop panel.  
+# Overview  
+This launch file starts Gazebo with the rexrov UUV spawned in front of a bop panel. The purpose of this is to demonstrate the capabilities and functionalities of the manipulator. The robot is in velocity control mode, meaning that the robot will hover in position when there is no input provided to the controller.  
+Run the following command in a sourced terminal  
 `roslaunch uuv_dave valve_manipulation_demo.launch`  
-The UUV will hold it's position when no commands is given to the controller.  
-The following video demonstrates missions involving opening and closing the valves.
+This launch includes the following:
+* Launches the uuv_dave_ocean_waves world
+* Spawns the rexrov UUV with the oberon7 manipulator and the joint controller node for the manipulator
+* Joystick velocity controller 
+* Spawns the BOP panel
+* Launch rviz and rqt_image_view  
+After running the launch command, this is how the Gazebo environment should look like.  
+![](https://github.com/Field-Robotics-Lab/dave/blob/bop_panel_demo/tutorial_pictures/overview.png)   
+The task is to use the front camera's feed to close/open valves by turning the knob dials on the BOP panel using the oberon7 manipulator arm.  
+  
+![](https://github.com/Field-Robotics-Lab/dave/blob/bop_panel_demo/tutorial_pictures/rqt_image_view.png)
+## Velocity Control mode  
+The `joy_velocity.launch` that was included in this launch file starts a `velocity_control` node that enables the UUV to hold it's position when there are no command given to the controller.  
+[This video](https://vimeo.com/419861065) talks more about the velocity control teleop mode.  
+![](https://vimeo.com/419861065)  
+## Full mission
+A full mission associated with setup can be seen in the following video.
 [![bop panel manipulation mission](https://img.youtube.com/vi/vKMR8-7WRF4/0.jpg)](https://www.youtube.com/watch?v=vKMR8-7WRF4&feature=youtu.be)
+
 
 
