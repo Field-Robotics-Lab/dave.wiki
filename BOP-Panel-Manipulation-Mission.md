@@ -14,7 +14,7 @@ The task is to use the front camera's feed to close/open valves by turning the k
   
 ![](https://github.com/Field-Robotics-Lab/dave/blob/bop_panel_demo/tutorial_pictures/rqt_image_view.png)
 ## Velocity Control mode  
-The `joy_velocity.launch` that was included in this launch file starts a `velocity_control` node that enables the UUV to hold it's position when there are no command given to the controller.  
+The `joy_velocity.launch` that was included in this launch file starts a `velocity_control` node that enables the UUV to hold it's position when there are no command given to the controller.  The [same controls](https://github.com/Field-Robotics-Lab/dave/wiki/Logitech-F310-Gamepad-Mapping) still apply for controlling the robot and the UUV arm.
 [This video](https://vimeo.com/419861065) talks more about the velocity control teleop mode.  
 ![](https://vimeo.com/419861065)  
 ## Full mission
