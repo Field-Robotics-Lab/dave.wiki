@@ -22,8 +22,8 @@ The plugin must be associated with a Gazebo model.  The following example is exc
     <mass value="8.8"/>
     <origin rpy="0 0 0" xyz="0 0 0"/>
     <inertia ixx="0.071732122" ixy="0" ixz="0"
-			 iyy="0.071732122" iyz="0"
-			 izz="0.055786544"/>
+	     iyy="0.071732122" iyz="0"
+	     izz="0.055786544"/>
   </inertial>
   <visual>
     <geometry>
@@ -50,14 +50,14 @@ The plugin must be associated with a Gazebo model.  The following example is exc
 <!-- Gazebo model plugin specification with Teledyne WHN parameters -->
 <gazebo>
   <plugin filename="libuuv_gazebo_ros_dvl_plugin.so" name="libuuv_gazebo_dvl_plugin">
-    <robot_namespace>dvl</robot_namespace>		<!-- ROS topic & link namespace -->
-    <link_name>robot_link</link_name>			<!-- link to which the IMU sensor is attached  -->
-    <sensor_topic>dvl</sensor_topic> 			<!-- name of the sensor data ROS topic -->
-    <update_rate>7</update_rate>			<!-- Hertz (should match beam plugin specs) -->
-    <noise_sigma>0.005</noise_sigma>			<!-- Only used for coviariance matrix -->
+    <robot_namespace>dvl</robot_namespace>	<!-- ROS topic & link namespace -->
+    <link_name>robot_link</link_name>		<!-- link to which the IMU sensor is attached  -->
+    <sensor_topic>dvl</sensor_topic> 		<!-- name of the sensor data ROS topic -->
+    <update_rate>7</update_rate>		<!-- Hertz (should match beam plugin specs) -->
+    <noise_sigma>0.005</noise_sigma>		<!-- Only used for coviariance matrix -->
     <noise_amplitude>0.005</noise_amplitude>	<!-- Gaussian noise added to velocity vector components -->
     <enable_gazebo_messages>false</enable_gazebo_messages>
-    <enable_local_ned_frame>false</enable_local_ned_frame>  <!-- Can use if a global NED fram is available -->
+    <enable_local_ned_frame>false</enable_local_ned_frame>  <!-- Can use if a global NED frame is available -->
     <static_reference_frame>world</static_reference_frame>
     <!-- Declaring the links associated with individual sonar beams (see below)-->
     <beam_link_name_0>dvl/dvl_sonar0_link</beam_link_name_0>
@@ -81,8 +81,8 @@ In order to function correctly (i.e., at all), the plugin requires access to 4 G
     <mass value="0.001"/>
     <origin rpy="0 0 0" xyz="0 0 0"/>
     <inertia ixx="0.000000017" ixy="0" ixz="0"
-			 iyy="0.000000017" iyz="0"
-			 izz="0.000000017"/>
+	     iyy="0.000000017" iyz="0"
+	     izz="0.000000017"/>
   </inertial>
   <collision>
     <geometry>
@@ -110,13 +110,13 @@ In order to function correctly (i.e., at all), the plugin requires access to 4 G
     <ray>
       <scan>
         <horizontal>
-          <samples>3</samples>			<!-- Number of samples (ray picks) per "slice" -->
+          <samples>3</samples>		<!-- Number of samples (ray picks) per "slice" -->
           <resolution>1</resolution> 	<!-- Angle btwn reported ranges (only 1 for this sensor) --> 
           <min_angle>-0.03</min_angle>	<!-- Beam width (radians) -->
           <max_angle>0.03</max_angle> 	<!-- specified around beam center -->
         </horizontal>
         <vertical>
-          <samples>3</samples>   <!-- Number of horizontal "slices" -->
+          <samples>3</samples>   	<!-- Number of horizontal "slices" -->
           <resolution>1</resolution>
           <min_angle>-0.03</min_angle>
           <max_angle>0.03</max_angle>
@@ -130,10 +130,10 @@ In order to function correctly (i.e., at all), the plugin requires access to 4 G
     </ray>
     <!-- Plugin parameters repeat some of the RaySensor parameters -->
     <plugin filename="libgazebo_ros_range.so" name="dvl_sonar0">
-      <gaussianNoise>0.005</gaussianNoise>	<!-- Standard deviation -->
+      <gaussianNoise>0.005</gaussianNoise>	 <!-- Standard deviation -->
       <alwaysOn>true</alwaysOn>
       <updateRate>7</updateRate>
-      <topicName>dvl/dvl_sonar0</topicName>		 <!-- ROS topic that range info is published to -->
+      <topicName>dvl/dvl_sonar0</topicName>	 <!-- ROS topic that range info is published to -->
       <frameName>dvl/dvl_sonar0_link</frameName> <!-- Ranges relative to this reference frame -->
       <fov>0.06</fov>
       <radiation>ultrasound</radiation>
@@ -180,23 +180,23 @@ The following ROS messages from the `uuv_sensor_ros_plugins_msgs` package are pu
 std_msgs/Header header
   uint32 seq
   time stamp
-  string frame_id				# Link frame in which velocity is reported
+  string frame_id		# Link frame in which velocity is reported
 geometry_msgs/Vector3 velocity	# Computed linear velocity vector (m/sec)
   float64 x
   float64 y
   float64 z
-float64[9] velocity_covariance				# 3x3 linear velocity covariance matrix
-float64 altitude							# Computed altitude above the bottom
+float64[9] velocity_covariance			# 3x3 linear velocity covariance matrix
+float64 altitude				# Computed altitude above the bottom
 uuv_sensor_ros_plugins_msgs/DVLBeam[] beams	# Individual sonar beam values
 ```
 
 #### DVLBeam
 ```python
-float64 range					# Range (meters) of a single sonar beam
-float64 range_covariance		# Variance of the range value
-float64 velocity				# Doppler velocity of the sonar beam
-float64 velocity_covariance		# Variance of the doppler velocity value
-geometry_msgs/PoseStamped pose	# Pose of the sonar transducer on the DVL
+float64 range			  # Range (meters) of a single sonar beam
+float64 range_covariance	  # Variance of the range value
+float64 velocity		  # Doppler velocity of the sonar beam
+float64 velocity_covariance	  # Variance of the doppler velocity value
+geometry_msgs/PoseStamped pose	  # Pose of the sonar transducer on the DVL
   std_msgs/Header header
     uint32 seq
     time stamp
@@ -255,8 +255,8 @@ The sensor with which the plugin is associated must be attached to a model link 
     <mass value="8.8"/>
     <origin rpy="3.14159265359 0 0" xyz="0 0 0"/>
     <inertia ixx="0.071732122" ixy="0" ixz="0"
-			 iyy="0.071732122" iyz="0"
-			 izz="0.055786544"/>
+	     iyy="0.071732122" iyz="0"
+	     izz="0.055786544"/>
   </inertial>
   <visual>
     <geometry>
@@ -293,25 +293,25 @@ The sensor and plugins are specified in a `sensor` element that describes the DV
 
     <!-- This plugin specification--must be this type or sensor won't load -->
     <plugin filename="libdsros_ros_dvl.so" name="dvl_sensor_controller">
-      <robotNamespace>dvl</robotNamespace>			<!-- ROS topic namespace -->
-      <topicName>dvl</topicName>					<!-- Topic name of primary DVL sensor output -->
-      <rangesTopicName>ranges</rangesTopicName>		<!-- ROS topic for individual beam range information -->
-      <frameName>dvl_link</frameName>				<!-- Link frame in which velocity is reported -->
-      <pointcloudFrame>robot_link</pointcloudFrame>	<!-- Link frame in which beam point cloud is computed -->
+      <robotNamespace>dvl</robotNamespace>		    <!-- ROS topic namespace -->
+      <topicName>dvl</topicName>			    <!-- Topic name of primary DVL sensor output -->
+      <rangesTopicName>ranges</rangesTopicName>		    <!-- ROS topic for individual beam range information -->
+      <frameName>dvl_link</frameName>			    <!-- Link frame in which velocity is reported -->
+      <pointcloudFrame>robot_link</pointcloudFrame>	    <!-- Link frame in which beam point cloud is computed -->
  
       <!--  WHN 600 parameters (from vendor data sheet) -->
-      <updateRateHZ>7.0</updateRateHZ>						<!-- Hertz -->
-      <gaussianNoiseBeamVel>0.005</gaussianNoiseBeamVel>	<!-- Individual sonar velocity Gaussian noise (meters) -->
-      <gaussianNoiseBeamRange>0.1</gaussianNoiseBeamRange>	<!-- Individual sonar range Gaussian noise (meters) -->
-      <minRange>0.7</minRange>					<!-- Minimum altitude for bottom tracking -->
+      <updateRateHZ>7.0</updateRateHZ>			    <!-- Hertz -->
+      <gaussianNoiseBeamVel>0.005</gaussianNoiseBeamVel>    <!-- Individual sonar velocity Gaussian noise (meters) -->
+      <gaussianNoiseBeamRange>0.1</gaussianNoiseBeamRange>  <!-- Individual sonar range Gaussian noise (meters) -->
+      <minRange>0.7</minRange>				    <!-- Minimum altitude for bottom tracking -->
       <maxRange>90.0</maxRange>					<!-- Maximum altitude for bottom tracking -->
-      <maxRangeDiff>10</maxRangeDiff>			<!-- Isn't actually used but is required anyway -->
-      <beamAngleDeg>30.0</beamAngleDeg>			<!-- Individual sonar orientation (degrees) from vertical -->
+      <maxRangeDiff>10</maxRangeDiff>			    <!-- Isn't actually used but is required anyway -->
+      <beamAngleDeg>30.0</beamAngleDeg>			    <!-- Individual sonar orientation (degrees) from vertical -->
       <beamWidthDeg>4.0</beamWidthDeg>			<!-- Individual sonar field of view (degrees) -->
-      <beamAzimuthDeg1>-135</beamAzimuthDeg1>	<!-- First sonar azimuth (degrees) -->
-      <beamAzimuthDeg2>135</beamAzimuthDeg2>	<!-- Second sonar azimuth (degrees) -->
-      <beamAzimuthDeg3>45</beamAzimuthDeg3>		<!-- Third sonar azimuth (degrees) -->
-      <beamAzimuthDeg4>-45</beamAzimuthDeg4>	<!-- Fourth sonar azimuth (degrees) -->
+      <beamAzimuthDeg1>-135</beamAzimuthDeg1>		    <!-- First sonar azimuth (degrees) -->
+      <beamAzimuthDeg2>135</beamAzimuthDeg2>		    <!-- Second sonar azimuth (degrees) -->
+      <beamAzimuthDeg3>45</beamAzimuthDeg3>		    <!-- Third sonar azimuth (degrees) -->
+      <beamAzimuthDeg4>-45</beamAzimuthDeg4>		    <!-- Fourth sonar azimuth (degrees) -->
       <pos_z_down>true</pos_z_down>
     </plugin>
   </sensor>
@@ -357,33 +357,33 @@ uint8 DVL_TYPE_PHASED_ARRAY=1
 std_msgs/Header header
   uint32 seq
   time stamp
-  string frame_id				# Link frame in which velocity is reported
+  string frame_id			# Link frame in which velocity is reported
 ds_core_msgs/DsHeader ds_header
   time io_time
   uint8[16] source_uuid
 float64 dvl_time
-geometry_msgs/Vector3 velocity	# Linear velocity in reported frame (m/sec)
+geometry_msgs/Vector3 velocity		# Linear velocity in reported frame (m/sec)
   float64 x
   float64 y
   float64 z
 float64[9] velocity_covar		# Linear velocity covariance matrix
-float64 altitude				# Sensed altitude above the bottom (meters)
-float64 course_gnd				# Course in the reporting frame (degrees) ( atan2(x', y') )
-float64 speed_gnd				# Speed in the reporting frame (meters)
+float64 altitude			# Sensed altitude above the bottom (meters)
+float64 course_gnd			# Course in the reporting frame (degrees) ( atan2(x', y') )
+float64 speed_gnd			# Speed in the reporting frame (meters)
 uint8 num_good_beams			# Number of sonar beams with valid data
-float32 speed_sound				# Speed of sound used in velocity computation
+float32 speed_sound			# Speed of sound used in velocity computation
 geometry_msgs/Vector3[4] beam_unit_vec	# Orientation unit vector of each sonar beam
   float64 x
   float64 y
   float64 z
-float64[4] range				# Raw range reported by each sonar (meters)
+float64[4] range			# Raw range reported by each sonar (meters)
 float32[4] range_covar			# Raw range variance for each sonar
 float32[4] beam_quality			# Beam quality metric for each sonar
 float32[4] raw_velocity			# Raw velocity for each sonar (m/sec)
-float32[4] raw_velocity_covar	# Raw velocity variance for each sonar
-uint8 velocity_mode				# Velocity mode (bottom or water)
+float32[4] raw_velocity_covar		# Raw velocity variance for each sonar
+uint8 velocity_mode			# Velocity mode (bottom or water)
 uint8 coordinate_mode			# Coordinate mode (instrument, earth, etc.)
-uint8 dvl_type					# Type of DVL (piston or phased array)
+uint8 dvl_type				# Type of DVL (piston or phased array)
 ```
 #### Ranges3D
 ```python
@@ -395,12 +395,12 @@ uint8 SOUNDSPEED_CORRECTION_PHASEDARRAYDVL=1
 std_msgs/Header header
   uint32 seq
   time stamp
-  string frame_id					# Link frame in which range is reported
+  string frame_id		  # Link frame in which range is reported
 ds_core_msgs/DsHeader ds_header
   time io_time
   uint8[16] source_uuid
-ds_sensor_msgs/Range3D[] ranges		# Range information for each sonar
-uint8 soundspeed_correction_type	# Sound speed correction type
+ds_sensor_msgs/Range3D[] ranges	  # Range information for each sonar
+uint8 soundspeed_correction_type  # Sound speed correction type
 ```
 
 #### Range3D
@@ -415,7 +415,7 @@ geometry_msgs/PointStamped range
   std_msgs/Header header
     uint32 seq
     time stamp
-    string frame_id			# Link frame in which range collision is reported
+    string frame_id		# Link frame in which range collision is reported
   geometry_msgs/Point point	# Point where beam collides with the world
     float64 x
     float64 y
