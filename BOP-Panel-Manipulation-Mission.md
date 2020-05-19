@@ -17,6 +17,9 @@ The task is to use the front camera's feed to close/open valves by turning the k
 The `joy_velocity.launch` that was included in this launch file starts a `velocity_control` node that enables the UUV to hold it's position when there are no command given to the controller.  The [same controls](https://github.com/Field-Robotics-Lab/dave/wiki/Logitech-F310-Gamepad-Mapping) still apply for controlling the robot and the UUV arm.
 [This video](https://vimeo.com/419861065) talks more about the velocity control teleop mode.  
 ![](https://vimeo.com/419861065)  
+
+* [Manipulation Video](https://vimeo.com/420142173)
+
 ## Full mission
 A full mission associated with setup can be seen in the following video.
 [![bop panel manipulation mission](https://img.youtube.com/vi/vKMR8-7WRF4/0.jpg)](https://www.youtube.com/watch?v=vKMR8-7WRF4&feature=youtu.be)
