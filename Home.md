@@ -16,6 +16,7 @@ Project DAVE provides a "starting point" environment for performing UUV simulati
 Descriptions of how things work: how certain aspects of the project are implemented (descriptions of the methods and techniques used by developer) or results of reverse engineering existing implementations.  May include recommendations for further work and improvements.
 
 * UUV Simulator [Image Sonar](image_sonar_description): Description of foward looking sonar implementation.
+* UUV Simulator [Doppler Velocity Loggers](dvl_description): Description of UUV Simulator and WHOI DSL environment DVL plugin implementations.
 
 
 
