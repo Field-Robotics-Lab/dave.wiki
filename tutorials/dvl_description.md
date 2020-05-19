@@ -304,10 +304,10 @@ The sensor and plugins are specified in a `sensor` element that describes the DV
       <gaussianNoiseBeamVel>0.005</gaussianNoiseBeamVel>    <!-- Individual sonar velocity Gaussian noise (meters) -->
       <gaussianNoiseBeamRange>0.1</gaussianNoiseBeamRange>  <!-- Individual sonar range Gaussian noise (meters) -->
       <minRange>0.7</minRange>				    <!-- Minimum altitude for bottom tracking -->
-      <maxRange>90.0</maxRange>					<!-- Maximum altitude for bottom tracking -->
+      <maxRange>90.0</maxRange>				    <!-- Maximum altitude for bottom tracking -->
       <maxRangeDiff>10</maxRangeDiff>			    <!-- Isn't actually used but is required anyway -->
       <beamAngleDeg>30.0</beamAngleDeg>			    <!-- Individual sonar orientation (degrees) from vertical -->
-      <beamWidthDeg>4.0</beamWidthDeg>			<!-- Individual sonar field of view (degrees) -->
+      <beamWidthDeg>4.0</beamWidthDeg>			    <!-- Individual sonar field of view (degrees) -->
       <beamAzimuthDeg1>-135</beamAzimuthDeg1>		    <!-- First sonar azimuth (degrees) -->
       <beamAzimuthDeg2>135</beamAzimuthDeg2>		    <!-- Second sonar azimuth (degrees) -->
       <beamAzimuthDeg3>45</beamAzimuthDeg3>		    <!-- Third sonar azimuth (degrees) -->
