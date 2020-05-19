@@ -176,7 +176,7 @@ The topic names can be described in the plugin SDF or URDF.  For this example, w
 The following ROS messages from the `uuv_sensor_ros_plugins_msgs` package are published by the DVL plugin:
 
 #### DVL
-```python
+```
 std_msgs/Header header
   uint32 seq
   time stamp
@@ -191,7 +191,7 @@ uuv_sensor_ros_plugins_msgs/DVLBeam[] beams	# Individual sonar beam values
 ```
 
 #### DVLBeam
-```python
+```
 float64 range			  # Range (meters) of a single sonar beam
 float64 range_covariance	  # Variance of the range value
 float64 velocity		  # Doppler velocity of the sonar beam
@@ -342,7 +342,7 @@ The topic names can be described in the plugin SDF or URDF.  For this example, w
 The following ROS messages from the `ds_sensor_msgs` package are published by the DVL plugin:
 
 #### Dvl
-```python
+```
 # Enumerations for tracking modes, coordinate frames,
 # and transducer types for use in applicable data fields
 uint8 DVL_MODE_BOTTOM=1
@@ -386,7 +386,7 @@ uint8 coordinate_mode			# Coordinate mode (instrument, earth, etc.)
 uint8 dvl_type				# Type of DVL (piston or phased array)
 ```
 #### Ranges3D
-```python
+```
 # Enumeration for sound speed corrections types
 # for use in the applicable data field
 uint8 SOUNDSPEED_CORRECTION_NORMAL=0
@@ -404,7 +404,7 @@ uint8 soundspeed_correction_type  # Sound speed correction type
 ```
 
 #### Range3D
-```python
+```
 # Enumerations for sensor value quality
 uint8 RANGE_INDETERMINANT=0
 uint8 RANGE_LOW=1
