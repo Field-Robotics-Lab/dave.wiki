@@ -53,7 +53,7 @@ The plugin must be associated with a Gazebo model.  The following example is exc
     <robot_namespace>dvl</robot_namespace>		<!-- ROS topic & link namespace -->
     <link_name>robot_link</link_name>			<!-- link to which the IMU sensor is attached  -->
     <sensor_topic>dvl</sensor_topic> 			<!-- name of the sensor data ROS topic -->
-    <update_rate>7</update_rate>				<!-- Hertz (should match beam plugin specs) -->
+    <update_rate>7</update_rate>			<!-- Hertz (should match beam plugin specs) -->
     <noise_sigma>0.005</noise_sigma>			<!-- Only used for coviariance matrix -->
     <noise_amplitude>0.005</noise_amplitude>	<!-- Gaussian noise added to velocity vector components -->
     <enable_gazebo_messages>false</enable_gazebo_messages>
