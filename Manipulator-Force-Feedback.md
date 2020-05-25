@@ -31,5 +31,5 @@ Run the following launch command to show an rqt plotter showing the current forc
 <picture of the plotter>  You can see the status of the other joints by writing their topic names and clicking the + button.  
 Here is the format for the topic names for the FT sensors.  
 `/rexrov/ft_sensor_<joint_name>`  
-So if you want to see the x force on the wrist joint, the topic is, `/rexrov/ft_sensor_wrist/wrench/force/x`
+So if you want to see the x force on the wrist joint, the topic is, `/rexrov/ft_sensor_wrist/wrench/force/x`.  
 You can watch [this](https://vimeo.com/422486993) video that demonstrates the feedback functionality in this spring world.
