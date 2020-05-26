@@ -43,3 +43,5 @@ You can watch [this](https://vimeo.com/422486993) video that demonstrates the fe
 ```
 rosrun rqt_plot rqt_plot /rexrov/ftensor_wrist/wrench/torque/x /rexrov/ft_sensor_wrist/wrench/torque/y /rexrov/ft_sensor_wrist/wrench/torque/z
 ```
+
+[Video example for torque sensing](https://vimeo.com/422977387)
