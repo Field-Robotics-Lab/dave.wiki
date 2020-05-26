@@ -25,11 +25,21 @@ Once Gazebo launches, you will see the rexrov UUV in-front of a springy plate.
 
 
 
-  
+## Visualizing the forces and torques using rqt_plot
+
+### Using launch file.  
+
 Run the following launch command to show an rqt plotter showing the current forces on the gripper joint.  
-`plot_manipulator.launch`  
+`roslaunch uuv_dave plot_manipulator.launch`  
 <picture of the plotter>  You can see the status of the other joints by writing their topic names and clicking the + button.  
 Here is the format for the topic names for the FT sensors.  
 `/rexrov/ft_sensor_<joint_name>`  
+
 So if you want to see the x force on the wrist joint, the topic is, `/rexrov/ft_sensor_wrist/wrench/force/x`.  
 You can watch [this](https://vimeo.com/422486993) video that demonstrates the feedback functionality in this spring world.
+
+### Adding command line arguments to `rqt_plot`
+
+```
+rosrun rqt_plot rqt_plot /rexrov/ftensor_wrist/wrench/torque/x /rexrov/ft_sensor_wrist/wrench/torque/y /rexrov/ft_sensor_wrist/wrench/torque/z
+```
