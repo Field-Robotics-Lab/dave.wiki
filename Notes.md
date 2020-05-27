@@ -1,3 +1,4 @@
+**These notes were prepared in pre-version 1 and may no longer be relevant.**
 * Platform versions: ROS Melodic, Ubuntu 18, Gazebo 9
 * Bosch UUV Simulator, https://roscon.ros.org/2018/presentations/ROSCon2018_uuvsimulator.pdf
   * plume tracking
