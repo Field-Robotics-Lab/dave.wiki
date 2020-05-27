@@ -3,7 +3,7 @@ Welcome to the DAVE wiki!
 Project DAVE provides a "starting point" environment for performing UUV simulations using ROS and Gazebo. DAVE wraps UUV, arm, and various sensor capabilities together, offering a starting base for your own UUV models.  We rely on external repositories wherever possible.
 
 # Tutorials
-1. [[Installation]]: Pages for installing the project for the first time, including system requirements and two installation options (host-based vs. installation with Docker).
+1. [[Installation]]: Pages for installing the project for the first time, including system requirements and two installation options ([host-based](Install-Directly-on-Host) vs. [installation with Docker](Dave-with-Docker)).
 
 2. Working Examples: Tutorials designed to improve familiarity with the capabilities of the simulation.
     * [Retrieving a Bar from the Seafloor](Teleop-Bar-Retrieval).
