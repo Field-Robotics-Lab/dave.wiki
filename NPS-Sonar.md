@@ -1,4 +1,5 @@
-**Note: This page is evolving.**
+This page compares Gazebo ray sensor against the Gazebo Sonar sensor and presents a prototype and example of the Gazebo Sonar sensor.  We concluded that the ray sensor could be used to calculate beam intensity while the Sonar sensor, which detects mesh collision, could not.
+
 # Gazebo and ROS
 Gazebo provides more sensors than ROS has Gazebo plugins for.  Here is a list of Gazebo sensors taken from Gazebo's `sensors` source code directory:
 
@@ -16,8 +17,6 @@ Gazebo provides more sensors than ROS has Gazebo plugins for.  Here is a list of
     GpsSensor_TEST          RFIDTag                  WirelessTransmitter
     GpuRaySensor            Sensor                   WirelessTransmitter_TEST
     GpuRaySensor_TEST       SensorFactory
-
-Of significance, Gazebo provides SonarSensor and MagnetometerSensor.
 
 For ROS sensors, see https://github.com/ros-simulation/gazebo_ros_pkgs/tree/kinetic-devel/gazebo_plugins/include/gazebo_plugins.
 
