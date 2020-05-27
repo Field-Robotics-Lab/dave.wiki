@@ -1,3 +1,5 @@
+Summary: The GTRI-based Sonar is similar to the ROS Melodic GPU Ray plugin.  Here we port it to work on ROS Melodic with Gazebo 9 and show usage.
+
 The GTRI-based Sonar model at https://github.com/Field-Robotics-Lab/gtri_based_sonar is based on and is forked from the SyllogismRXS Sonar model at https://github.com/SyllogismRXS/syllo-gazebo, ref. "A Computationally-Efficient 2D Imaging Sonar Model for Underwater Robotics Simulations in Gazebo", Georgia Tech .  This fork has been modified as follows:
 
 * It has been ported to work with ROS Melodic and Gazebo 9.
