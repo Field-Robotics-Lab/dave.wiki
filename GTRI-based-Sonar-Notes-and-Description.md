@@ -106,5 +106,8 @@ Function `publish_cloud_to_image` projects the point cloud onto a camera image a
 * Create the ROS `sensor_msgs/Image` message from the `img_color` image using `cv_bridge::CvImage`.
 * Publish the message.
 
+# IVision
+The https://github.com/IvisionLab/sonar-simulation repository requires Ruby and QT4.  The install fails with a syntax error under bootstrap.sh.
+
 
 
