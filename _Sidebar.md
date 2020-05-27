@@ -7,6 +7,7 @@
 * [[Sonar Models]]
 
 #### Concepts
+* [Creating Gazebo models](carlos_create_models)
 * [UUV Simulator Notes](Notes).
 * [Ray Sensors](Gazebo-ROS-Ray-Sensors)
   * [Image-based Sonar](image_sonar_description)
