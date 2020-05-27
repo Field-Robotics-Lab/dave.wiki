@@ -1,19 +1,47 @@
-Welcome to the DAVE wiki!
+# Welcome to the project `dave` wiki!
 
-Project DAVE provides a "starting point" environment for performing UUV simulations using ROS and Gazebo. DAVE wraps UUV, arm, and various sensor capabilities together, offering a starting base for your own UUV models.  We rely on external repositories wherever possible.
+Dave is a simulation environment to support the rapid testing and evaluation of underwater robotic solutions, specifically autonomous/unmannned underwater vehicles (AUVs/UUVs) operating autonomously.  The environment is built upon existing ROS and Gazebo infrastructure, particularly the [UUV Simulator](https://github.com/uuvsimulator/) and WHOI's [ds_sim](https://bitbucket.org/whoidsl/ds_sim/src/master/).
+
+The objective of the project is to provide the following capabilities:
+
+* Visual, physical and (hydro)dynamic models of common vehicle, manipulator and sensor elements.
+* Simulation of sensing specific to underwater robotics including perception (e.g., sonar, underwater lidar and optical imaging) and navigation (e.g., DVL and USBL). 
+* Parameterized representations of the ocean envrionment including seafloor bathymetry and ocean currents.
+
+
+We exect that these capabilities will enable the simulations to support the development of autonomous sytems capabile of multi-phase underwater missions over large time and space scales.
+
 
 # Tutorials
-1. [[Installation]]: Pages for installing the project for the first time, including system requirements and two installation options (host-based vs. installation with Docker).
+Step-by-step guides to illustrate how-to accomplish certain tasks.
 
-2. Working Examples: Tutorials designed to improve familiarity with the capabilities of the simulation.
-    * [Retrieving a Bar from the Seafloor](Teleop-Bar-Retrieval).
-    * [Examples of Vehicle Descriptions](vehicle_examples) 
-    * [Forward Looking Sonar - Standalone](fls_model_standalone)
-    * [Doppler Velocity Logger Examples](whn_dvl_examples)
-    * [BOP Panel Manipulation Mission](BOP-Panel-Manipulation-Mission) 
+* [[Installation]]: Pages for installing the project for the first time, including system requirements and two installation options (host-based vs. installation with Docker).
+
+# Demonstrations
+Working examples of simulation capabilities intended demonstrate specific elements of the project. These are less verbose than tutorials.
+
+
+## Models
+
+* [Vehicle Models](vehicle_examples): Visual and physical models of existing vehicle platforms.  Independent of the hydrodynamic models.
+* [Sensor Models](tbd):  Illustration of existing sensor models.
+
+## Perception and Sensing
+
+* [Forward Looking Sonar - Standalone](fls_model_standalone)
+* [Doppler Velocity Logger Examples](whn_dvl_examples)
+
+## Manipulation
+
+* [BOP panel manipulation mission](BOP-Panel-Manipulation-Mission): Implementing the blowout preventer panel example from the UUV Simulator.
+* [Manipulation force feedback](Manipulator-Force-Feedback): First implementation of joint-based force feedback to enhance perception. 
+* [Retrieving a bar from the seafloor](Teleop-Bar-Retrieval): Coordinated telecoperation of vehicle and manipulator.
+
+
+## Environmental Modeling 
 
 # Descriptions
-Descriptions of how things work: how certain aspects of the project are implemented (descriptions of the methods and techniques used by developer) or results of reverse engineering existing implementations.  May include recommendations for further work and improvements.
+Descriptions of how things work, how certain aspects of the project are implemented (descriptions of the methods and techniques used by developer) or results of reverse engineering existing implementations.  May include recommendations for further work and improvements.
 
 * UUV Simulator [Image Sonar](image_sonar_description): Description of foward looking sonar implementation.
 * UUV Simulator [Doppler Velocity Loggers](dvl_description): Description of UUV Simulator and WHOI DSL environment DVL plugin implementations.
@@ -21,6 +49,7 @@ Descriptions of how things work: how certain aspects of the project are implemen
 
 
 # Notes and Sandboxes
+
 * [Working notes for UUV Simulator](Notes).
 * [UUV Simulator Reference](uuv_simulator-reference)
 * [Working notes for Sonar sensors](Sonar-Notes).
