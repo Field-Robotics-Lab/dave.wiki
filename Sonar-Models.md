@@ -1,6 +1,6 @@
 We are pulling together several Sonar models:
 # UUV FLS
-Currently this is embedded to run from the base uuv_simulator reference, [[uuv_simulator reference]].
+Currently this is embedded to run from the base uuv_simulator reference, [[uuv_simulator_reference]].
 
 ## Run with UUV
 Run with:

@@ -52,7 +52,7 @@ Descriptions of how things work, how certain aspects of the project are implemen
 # Notes and Sandboxes
 
 * [Working notes for UUV Simulator](Notes).
-* [UUV Simulator Reference](uuv_simulator-reference)
+* [UUV Simulator Reference](uuv_simulator_reference)
 * [Working notes for Sonar sensors](Sonar-Notes).
 
 # Troubleshooting
