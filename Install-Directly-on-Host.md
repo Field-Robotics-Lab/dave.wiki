@@ -120,4 +120,11 @@ Source new setup.bash by typing this:
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
 ## Test your Installation
-You may test your installation by running the reference configuration of Project DAVE discussed at [[uuv_simulator reference]].
+You may test your installation by running the reference configuration 
+
+```bash
+roslaunch uuv_dave uuv_dave.launch
+```
+which should generate a gazebo view similar to this:
+
+More details are discussed at [[uuv_simulator reference]].
