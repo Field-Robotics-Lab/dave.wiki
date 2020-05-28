@@ -127,4 +127,7 @@ roslaunch uuv_dave uuv_dave.launch
 ```
 which should generate a gazebo view similar to this:
 
-More details are discussed at [[uuv_simulator reference]].
+[[screenshots/uuv_reference_view.png]]
+
+
+More details are discussed at [[uuv_simulator_reference]].
