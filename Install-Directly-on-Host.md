@@ -68,26 +68,28 @@ which should yield something like...
       sudo apt-get install ros-melodic-effort-controllers
 
 
-# Install UUV Simulator Packages from Source
+# Install Dave and dependencies from source
 
-[UUV Simulator Setup For DAVE](https://github.com/Field-Robotics-Lab/dave/wiki/UUV-Simulator-Setup)
+## Dave repositories
 
-# Install Project DAVE
-Project DAVE consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.  The cloning instructions below assume you have SSH keys setup with github/bitbucket.  
+Project Dave consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.  The cloning instructions below assume you have SSH keys setup with github/bitbucket.  
 
-* Create your `uuv_ws` workspace:
+Create your `uuv_ws` workspace:
   ```bash
   mkdir -p ~/uuv_ws/src
   ```
-* Clone this repository and other relevant repositories provided under Field-Robotics-Lab:
+
+Clone this repository and other relevant repositories provided under Field-Robotics-Lab:
   ```bash
   cd ~/uuv_ws/src
   git clone git@github.com:Field-Robotics-Lab/dave.git
   git clone git@github.com:Field-Robotics-Lab/gtri_based_sonar.git
   git clone git@github.com:Field-Robotics-Lab/nps_uw_sensors_gazebo.git
   ```
-  Developers that have RSA keys installed may prefer to clone using `git clone git@github.com:Field-Robotics-Lab/dave`.
-* Clone some of the [UUV Simulator repositories](https://github.com/uuvsimulator):
+  
+## UUV Simulator repositories
+
+Clone some of the [UUV Simulator repositories](https://github.com/uuvsimulator):
   ```bash
   cd ~/uuv_ws/src
   git clone git@github.com:uuvsimulator/uuv_simulator.git
@@ -95,22 +97,27 @@ Project DAVE consists of this repository along with other UUV components availab
   git clone git@github.com:uuvsimulator/uuv_manipulators.git
   git clone git@github.com:uuvsimulator/eca_a9.git
   ```
-* Clone repositories from [WHOI DSL](https://www.whoi.edu/groups/DSL/) to use the DVL plugin
+## WHOI DSL repositories 
+
+Clone repositories from [WHOI DSL](https://www.whoi.edu/groups/DSL/) to use the DVL plugin
 ```bash
 cd ~/uuv_ws/src
 git clone git@bitbucket.org:whoidsl/ds_sim.git
 git clone git@bitbucket.org:whoidsl/ds_msgs.git
 ```
-* Build
-  ```bash
+
+## Build
+
+```bash
   cd ~/uuv_ws
   catkin_make
   ```
-* Source new setup.bash by typing this:
+
+Source new setup.bash by typing this:
   ```bash
   source ~/uuv_ws/devel/setup.bash
   ```
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
-# Test your Installation
+## Test your Installation
 You may test your installation by running the reference configuration of Project DAVE discussed at [[uuv_simulator reference]].
