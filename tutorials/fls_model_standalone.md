@@ -39,7 +39,7 @@ Create the model by creating a `fls_gazebo/models/blueview_P900` directory with 
 * model.sdf
 * meshes/p900.dae 
 
-Make sure you have the `<export>` tags completed int he `package.xml` file so that the models are available to Gazebo.
+Make sure you have the `<export>` tags completed in the `package.xml` file so that the models are available to Gazebo.
 
 Run Gazebo with `roslaunch` so that Gazebo is aware of the models in the ROS package. (Just running `gazebo` doesn't add the correct model path.)
 ```bash
