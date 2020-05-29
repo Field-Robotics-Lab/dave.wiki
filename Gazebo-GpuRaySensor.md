@@ -9,7 +9,7 @@ We need this to include the following field:
 
 * normal: The normal angle of the beam.
 
-Because `GpuLaser` is below GpuRaySensor (and because `sensor::visualize` does not recognize custom sensor types for rendering ray lines) I expect we need to build Gazebo from a fork so we can put the `normal` field into `GpuLaserData`.  Then a new ROS plugin can access these fields to calculate Sonar beams from the array of `GpuLaserData
+Because `GpuLaser` is below GpuRaySensor (and because `sensor::visualize` does not recognize custom sensor types for rendering ray lines) I expect we need to build Gazebo from a fork so we can put the `normal` field into `GpuLaserData`.  Then a new ROS plugin can access these fields to calculate Sonar beams from the array of `GpuLaserData`.
 
 Alternatives considered were:
 
