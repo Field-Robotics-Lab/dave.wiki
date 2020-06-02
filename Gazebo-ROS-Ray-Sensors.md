@@ -23,7 +23,7 @@ Links:
 # Simulating Sonar
 The gazebo_ros_block_laser sensor identifies length and retro values along straight lines by performing horizontal and vertical sweeps to produce a point cloud from which shape can be inferred.  Sonar, unlike laser, spreads out in distance and weakens as it spreads.  To model sonar with the gazebo_ros_block_laser plugin, we turn the point cloud into a sonar ray trace sweep.  This drawing (from http://www.ee.columbia.edu/~kinget/EE6350_S14/DM6350_web/files/murata.pdf) shows beam power based on angle:
 
-[[drawings/example_ultrasonic_radiation_spec.png]]
+[[pictures/example_ultrasonic_radiation_spec.png]]
 
 This drawing shows how the point cloud from the gazebo_ros_block_laser plugin can be used to simulate ultrasound:
 
