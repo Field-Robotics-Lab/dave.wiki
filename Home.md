@@ -6,7 +6,7 @@ The objective of the project is to provide the following capabilities:
 
 * Visual, physical and (hydro)dynamic models of common vehicle, manipulator and sensor elements.
 * Simulation of sensing specific to underwater robotics including perception (e.g., sonar, underwater lidar and optical imaging) and navigation (e.g., DVL and USBL). 
-* Parameterized representations of the ocean envrionment including seafloor bathymetry and ocean currents.
+* Parameterized representations of the ocean environment including seafloor bathymetry and ocean currents.
 
 
 We exect that these capabilities will enable the simulations to support the development of autonomous sytems capabile of multi-phase underwater missions over large time and space scales.
