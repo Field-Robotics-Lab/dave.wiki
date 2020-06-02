@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="8.5in"
+   height="11in"
+   viewBox="0 0 215.9 279.4"
+   version="1.1"
+   id="svg8"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"
+   sodipodi:docname="nps_beam_classes.svg">
+  <defs
+     id="defs2">
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker5258"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path5256"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lstart"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         id="path4566"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker5156"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path5154"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:isstock="true"
+       style="overflow:visible;"
+       id="marker4858"
+       refX="0.0"
+       refY="0.0"
+       orient="auto"
+       inkscape:stockid="Arrow1Lend"
+       inkscape:collect="always">
+      <path
+         transform="scale(0.8) rotate(180) translate(12.5,0)"
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         id="path4856" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lend"
+       style="overflow:visible;"
+       inkscape:isstock="true"
+       inkscape:collect="always">
+      <path
+         id="path4569"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1"
+     inkscape:cx="580.97336"
+     inkscape:cy="305.71429"
+     inkscape:document-units="in"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     units="in"
+     inkscape:window-width="1778"
+     inkscape:window-height="999"
+     inkscape:window-x="2040"
+     inkscape:window-y="128"
+     inkscape:window-maximized="0" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title></dc:title>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-17.6)">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="54.239582"
+       y="37.708332"
+       id="text3715"><tspan
+         sodipodi:role="line"
+         id="tspan3713"
+         x="54.239582"
+         y="37.708332"
+         style="stroke-width:0.26458332">GpuBeamSensor</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="68.527084"
+       y="67.07708"
+       id="text3719"><tspan
+         sodipodi:role="line"
+         id="tspan3717"
+         x="68.527084"
+         y="67.07708"
+         style="stroke-width:0.26458332">Sensor</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="11.377083"
+       y="71.574997"
+       id="text3723"><tspan
+         sodipodi:role="line"
+         id="tspan3721"
+         x="11.377083"
+         y="71.574997"
+         style="stroke-width:0.26458332">&quot;gpu_ray&quot;</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="109.27292"
+       y="101.7375"
+       id="text3727"><tspan
+         sodipodi:role="line"
+         id="tspan3725"
+         x="109.27292"
+         y="101.7375"
+         style="stroke-width:0.26458332">Scene</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 66.145832,41.677083 C 33.602083,62.843749 33.602083,62.843749 33.602083,62.843749 v 0"
+       id="path3729"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 76.199999,41.677083 c 1.852083,20.108333 1.852083,20.108333 1.852083,20.108333"
+       id="path3731"
+       inkscape:connector-curvature="0" />
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 89.693749,40.089583 C 113.50625,94.064582 113.50625,94.064582 113.50625,94.064582"
+       id="path3733"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="34.131248"
+       y="53.583332"
+       id="text3737"><tspan
+         sodipodi:role="line"
+         id="tspan3735"
+         x="34.131248"
+         y="53.583332"
+         style="stroke-width:0.26458332">defines</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="67.204163"
+       y="52.260418"
+       id="text3741"><tspan
+         sodipodi:role="line"
+         id="tspan3739"
+         x="67.204163"
+         y="52.260418"
+         style="stroke-width:0.26458332">inherits</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="101.86458"
+       y="60.462498"
+       id="text3745"><tspan
+         sodipodi:role="line"
+         id="tspan3743"
+         x="101.86458"
+         y="60.462498"
+         style="stroke-width:0.26458332">uses</tspan></text>
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot3747"
+       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:16px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
+         id="flowRegion3749"><rect
+           id="rect3751"
+           width="225"
+           height="68"
+           x="162"
+           y="300" /></flowRegion><flowPara
+         id="flowPara3753"></flowPara></flowRoot>    <path
+       style="fill:none;stroke:#000000;stroke-width:0.25400001;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1;marker-end:url(#Arrow1Lend)"
+       d="M 98.424999,97.504166 41.804166,90.095832"
+       id="path3755"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="64.029167"
+       y="91.683334"
+       id="text3759"><tspan
+         sodipodi:role="line"
+         id="tspan3757"
+         x="64.029167"
+         y="91.683334"
+         style="stroke-width:0.26458332">references</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-end:url(#marker4858)"
+       d="m 102.39375,102.26667 c -46.037501,8.73125 -46.037501,8.73125 -46.037501,8.73125"
+       id="path4890"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="64.892166"
+       y="113.10528"
+       id="text3759-3"><tspan
+         sodipodi:role="line"
+         id="tspan3757-6"
+         x="64.892166"
+         y="113.10528"
+         style="stroke-width:0.26458332">references</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="16.225021"
+       y="113.58173"
+       id="text3727-7"><tspan
+         sodipodi:role="line"
+         id="tspan3725-5"
+         x="16.225021"
+         y="113.58173"
+         style="stroke-width:0.26458332">many drawn</tspan><tspan
+         sodipodi:role="line"
+         x="16.225021"
+         y="120.63729"
+         style="stroke-width:0.26458332"
+         id="tspan4940">scene components</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="10.128581"
+       y="90.429321"
+       id="text3723-3"><tspan
+         sodipodi:role="line"
+         id="tspan3721-5"
+         x="10.128581"
+         y="90.429321"
+         style="stroke-width:0.26458332">&quot;gpu_ray&quot;</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1;marker-start:url(#Arrow1Lstart);marker-end:url(#marker5258)"
+       d="M 19.84375,75.014583 C 19.579167,85.068749 19.579167,85.068749 19.579167,85.068749"
+       id="path5146"
+       inkscape:connector-curvature="0" />
+    <g
+       id="g5749"
+       transform="translate(-5.6885417,-1.4552083)">
+      <text
+         id="text5720"
+         y="82.6875"
+         x="31.220833"
+         style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         xml:space="preserve"><tspan
+           style="stroke-width:0.26458332"
+           y="82.6875"
+           x="31.220833"
+           id="tspan5718"
+           sodipodi:role="line">1</tspan></text>
+      <ellipse
+         ry="3.7041667"
+         rx="3.5718749"
+         cy="81.364586"
+         cx="32.543751"
+         id="path5744"
+         style="fill:none;stroke:#000000;stroke-width:0.25399998;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+    <g
+       id="g5749-6"
+       transform="translate(17.859374,45.640622)">
+      <text
+         id="text5720-2"
+         y="82.6875"
+         x="31.220833"
+         style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         xml:space="preserve"><tspan
+           style="stroke-width:0.26458332"
+           y="82.6875"
+           x="31.220833"
+           id="tspan5718-9"
+           sodipodi:role="line">2</tspan></text>
+      <ellipse
+         ry="3.7041667"
+         rx="3.5718749"
+         cy="81.364586"
+         cx="32.543751"
+         id="path5744-1"
+         style="fill:none;stroke:#000000;stroke-width:0.25399998;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="17.991667"
+       y="138.64688"
+       id="text5777"><tspan
+         sodipodi:role="line"
+         id="tspan5775"
+         x="17.991667"
+         y="138.64688"
+         style="stroke-width:0.26458332">1) Tight coupling prevents changing hardcoded sensor name</tspan><tspan
+         sodipodi:role="line"
+         x="17.991667"
+         y="143.93855"
+         style="stroke-width:0.26458332"
+         id="tspan5779">2) Class name Scene is too pervasive to rename</tspan><tspan
+         sodipodi:role="line"
+         x="17.991667"
+         y="149.23021"
+         style="stroke-width:0.26458332"
+         id="tspan5781">3) Class Sensor mixes virtual and non-virtual inheritance</tspan></text>
+    <g
+       id="g5749-6-2"
+       transform="translate(46.566666,-9.392711)">
+      <text
+         id="text5720-2-7"
+         y="82.6875"
+         x="31.220833"
+         style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+         xml:space="preserve"
+         inkscape:transform-center-x="-0.396875"
+         inkscape:transform-center-y="1.0583333"><tspan
+           style="stroke-width:0.26458332"
+           y="82.6875"
+           x="31.220833"
+           id="tspan5718-9-0"
+           sodipodi:role="line">3</tspan></text>
+      <ellipse
+         ry="3.7041667"
+         rx="3.5718749"
+         cy="81.364586"
+         cx="32.543751"
+         id="path5744-1-9"
+         style="fill:none;stroke:#000000;stroke-width:0.25399998;stroke-miterlimit:4;stroke-dasharray:none;stroke-opacity:1" />
+    </g>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 3.4395833,157.43229 H 160.07291"
+       id="path5830"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="82.859032"
+       y="123.04266"
+       id="text5777-3"><tspan
+         sodipodi:role="line"
+         x="82.859032"
+         y="123.04266"
+         style="stroke-width:0.26458332"
+         id="tspan5781-6">Renaming &quot;gpu_ray&quot; breaks Scene</tspan><tspan
+         sodipodi:role="line"
+         x="82.859032"
+         y="128.33432"
+         style="stroke-width:0.26458332"
+         id="tspan5861">Renaming Scene breaks most of Gazebo</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="8.9379559"
+       y="171.20442"
+       id="text3727-7-2"><tspan
+         sodipodi:role="line"
+         x="8.9379559"
+         y="171.20442"
+         style="stroke-width:0.26458332"
+         id="tspan4940-1">Why ds_sim DVL works:</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="41.871693"
+       y="187.08905"
+       id="text3727-7-2-8"><tspan
+         sodipodi:role="line"
+         x="41.871693"
+         y="187.08905"
+         style="stroke-width:0.26458332"
+         id="tspan4940-1-7">DsRosDvlSensor</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="113.57376"
+       y="216.32552"
+       id="text3727-7-2-0"><tspan
+         sodipodi:role="line"
+         x="113.57376"
+         y="216.32552"
+         style="stroke-width:0.26458332"
+         id="tspan4940-1-23">DsrosDvlBeam</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:5.64444447px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="56.137489"
+       y="214.94528"
+       id="text3719-2"><tspan
+         sodipodi:role="line"
+         id="tspan3717-2"
+         x="56.137489"
+         y="214.94528"
+         style="stroke-width:0.26458332">Sensor</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="m 63.810403,189.54527 c 1.852082,20.10834 1.852082,20.10834 1.852082,20.10834"
+       id="path3731-8"
+       inkscape:connector-curvature="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="54.814568"
+       y="200.12862"
+       id="text3741-9"><tspan
+         sodipodi:role="line"
+         id="tspan3739-7"
+         x="54.814568"
+         y="200.12862"
+         style="stroke-width:0.26458332">inherits</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 80.962503,190.37291 119.32708,209.6875"
+       id="path3733-3"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="103.71664"
+       y="198.575"
+       id="text3745-6"><tspan
+         sodipodi:role="line"
+         id="tspan3743-1"
+         x="103.71664"
+         y="198.575"
+         style="stroke-width:0.26458332">uses</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="36.109425"
+       y="235.99081"
+       id="text5777-3-2"><tspan
+         sodipodi:role="line"
+         x="36.109425"
+         y="235.99081"
+         style="stroke-width:0.26458332"
+         id="tspan5781-6-9">Accesses Physics instead of GPU</tspan><tspan
+         sodipodi:role="line"
+         x="36.109425"
+         y="241.28249"
+         style="stroke-width:0.26458332"
+         id="tspan5861-3">Does not use Scene</tspan></text>
+    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 6.6145851,255.19582 H 163.24793"
+       id="path5830-1"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:4.23333311px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="4.0297294"
+       y="268.68024"
+       id="text5777-3-2-9"><tspan
+         sodipodi:role="line"
+         x="4.0297294"
+         y="268.68024"
+         style="stroke-width:0.26458332"
+         id="tspan5781-6-9-4">Can we do without referencing Scene?  Probably.</tspan><tspan
+         sodipodi:role="line"
+         x="4.0297294"
+         y="273.97189"
+         style="stroke-width:0.26458332"
+         id="tspan6050">Are there more gotchas?  Maybe, in particular if we rely on class behavior that we cannot change.</tspan><tspan
+         sodipodi:role="line"
+         x="4.0297294"
+         y="279.26358"
+         style="stroke-width:0.26458332"
+         id="tspan5861-3-7">Possible approach: Build from fork then see if we can cut back.</tspan></text>
+  </g>
+</svg>

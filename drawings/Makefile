@@ -1,6 +1,6 @@
 drawings = \
 	joy_uuv_controller.png joy_arm_controller.png \
-	ray_to_sonar.png
+	ray_to_sonar.png nps_beam_classes.png beam_output.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
