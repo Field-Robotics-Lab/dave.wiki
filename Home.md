@@ -9,7 +9,7 @@ The objective of the project is to provide the following capabilities:
 * Parameterized representations of the ocean environment including seafloor bathymetry and ocean currents.
 
 
-We exect that these capabilities will enable the simulations to support the development of autonomous sytems capabile of multi-phase underwater missions over large time and space scales.
+We expect that these capabilities will enable the simulations to support the development of autonomous systems capable of multi-phase underwater missions over large time and space scales.
 
 
 # Tutorials
