@@ -23,11 +23,14 @@ The package contains two launch files that can be run independently (both covere
 roslaunch nps_uw_sensors_gazebo uuvsim_teledyne_whn_standalone.launch
 ```
 
+[[/tutorials/images/dvl.png | dvl]]
 
 OR
 ```
 roslaunch nps_uw_sensors_gazebo uuvsim_teledyne_whn.launch
 ```
+
+[[/tutorials/images/rov_w_dvl.png | dvl]]
 
 Once Gazebo is up, choosing to "Follow" the `teledyne_whn` model simplifies the visualization.
 
