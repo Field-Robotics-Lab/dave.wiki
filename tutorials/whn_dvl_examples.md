@@ -20,11 +20,13 @@ These templates can be utilized in a manner similar to those associated with the
 The package contains two launch files that can be run independently (both covered in more detail below) to launch DVL models utilizing the UUV Simulator DVL plugin.  These can be executed with the following commands:
 
 ```
-roslaunch dvl_gazebo uuvsim_teledyne_whn_standalone.launch
+roslaunch nps_uw_sensors_gazebo uuvsim_teledyne_whn_standalone.launch
 ```
+
+
 OR
 ```
-roslaunch dvl_gazebo uuvsim_teledyne_whn.launch
+roslaunch nps_uw_sensors_gazebo uuvsim_teledyne_whn.launch
 ```
 
 Once Gazebo is up, choosing to "Follow" the `teledyne_whn` model simplifies the visualization.
