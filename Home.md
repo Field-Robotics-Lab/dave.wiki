@@ -2,14 +2,22 @@
 
 Dave is a simulation environment to support the rapid testing and evaluation of underwater robotic solutions, specifically autonomous/unmannned underwater vehicles (AUVs/UUVs) operating autonomously.  The environment is built upon existing ROS and Gazebo infrastructure, particularly the [UUV Simulator](https://github.com/uuvsimulator/) and WHOI's [ds_sim](https://bitbucket.org/whoidsl/ds_sim/src/master/).
 
+For quick starts we recommend the following options:
+
+* For a high-level overview, see the [Highlight Video, June 2020](https://vimeo.com/426414758).
+* For an overview of what is included in the most recent release, see the [Changelog](https://github.com/Field-Robotics-Lab/dave/blob/master/Changelog.md)
+* To review the project plans and priorities for future development efforts, review the [Dave Roadmap](roadmap) and consider submitting a project issue or contribution..
+* To try the simulation, following the [Installation Tutorial](Intallation).
+
+## Project Objective 
+
 The objective of the project is to provide the following capabilities:
 
 * Visual, physical and (hydro)dynamic models of common vehicle, manipulator and sensor elements.
 * Simulation of sensing specific to underwater robotics including perception (e.g., sonar, underwater lidar and optical imaging) and navigation (e.g., DVL and USBL). 
 * Parameterized representations of the ocean environment including seafloor bathymetry and ocean currents.
 
-
-We expect that these capabilities will enable the simulations to support the development of autonomous systems capable of multi-phase underwater missions over large time and space scales.
+These capabilities will enable support the development of autonomous systems capable of multi-phase underwater missions over large time and space scales.
 
 ## Project Roadmap and Contributing
 
