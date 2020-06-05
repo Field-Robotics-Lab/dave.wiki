@@ -1,4 +1,4 @@
-# Welcome to the project `dave` wiki!
+# Project `dave`
 
 Dave is a simulation environment to support the rapid testing and evaluation of underwater robotic solutions, specifically autonomous/unmannned underwater vehicles (AUVs/UUVs) operating autonomously.  The environment is built upon existing ROS and Gazebo infrastructure, particularly the [UUV Simulator](https://github.com/uuvsimulator/) and WHOI's [ds_sim](https://bitbucket.org/whoidsl/ds_sim/src/master/).
 
