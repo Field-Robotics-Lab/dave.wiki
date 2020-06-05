@@ -11,8 +11,15 @@ The objective of the project is to provide the following capabilities:
 
 We expect that these capabilities will enable the simulations to support the development of autonomous systems capable of multi-phase underwater missions over large time and space scales.
 
+## Project Roadmap and Contributing
 
-# Tutorials
+* Release 1.0 - June 2020. First release to illustrate capabilities, adding critical sensor and manipulation capabilities and demonstrations to collect community feedback.  See [dave repository changelog](https://github.com/Field-Robotics-Lab/dave/blob/master/Changelog.md) for details.
+* Release 2.0 - September 2020. Additional contribution as outlined in the [Dave Roadmap](roadmap), incorporating community feedback on development priorities.
+
+We welcome contributions from the robotics community. We are particularly interested in contributions that address the priorities from the [Dave Roadmap](roadmap).  To contribute, please submit an issue or a pull request.
+
+
+## Tutorials
 
 Step-by-step guides to illustrate how-to accomplish certain tasks.
 
@@ -48,16 +55,14 @@ Descriptions of how things work, how certain aspects of the project are implemen
 * UUV Simulator [Doppler Velocity Loggers](dvl_description): Description of UUV Simulator and WHOI DSL environment DVL plugin implementations.
 
 
-
 # Notes and Sandboxes
 
 * [Working notes for UUV Simulator](Notes).
 * [UUV Simulator Reference](uuv_simulator_reference)
 * [Working notes for Sonar sensors](Sonar-Notes).
 
-# Troubleshooting
 
-# Contributing
+
 
 
 
