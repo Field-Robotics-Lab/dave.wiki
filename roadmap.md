@@ -4,7 +4,7 @@
 The intention of this document is to describe the current development priorities of the Dave project for the purpose of community feedback and discussion.  There are many opportunities to contribute to the goal of creating a 
 
 ## Project Objective
-The goal of the project is to provide simulation features that are specific to the tasks of underwater manipulation by ocean robotic platforms.  The project builds upon existing general-purpose robotics simulation capabilities in Gazebo and domain-specific capacity from projects such as the UUV Simulator and WHOI’s ds_sim.
+The goal of the project is to provide simulation features that are specific to the tasks of underwater manipulation by ocean robotic platforms.  The project builds upon existing general-purpose robotics simulation capabilities in Gazebo and domain-specific capacity from projects such as the [UUV Simulator](https://github.com/uuvsimulator) and WHOI’s [ds_sim](ds_sim).
 
 
 The objective of the project is to provide the following capabilities:
@@ -24,7 +24,7 @@ This is one of many functions within the development process that can be support
 * Domain-specific simulations, such as computational fluid dynamics and naval architecture simulations to assess the physical design of vehicle and propulsion systems or to estimate locomotion energy usage.
 * Detailed environmental models such as 3D ocean current models, acoustic propagation models (e.g., Bellhop or NSPE) or models of granular media for seafloor interaction.
 * Photorealistic computer graphics simulation for underwater environments.
-* Simulations/emulations of proprietary electrical or network communication interfaces such as specific sensor emulators to generate representative serial or Ethernet communication protocols.  (Dave instead simulates this communication at a higher level of abstraction, at the message passing layer.)
+* Simulations/emulations of proprietary electrical or network communication interfaces such as specific sensor emulators to generate representative serial or Ethernet communication protocols. (Dave instead simulates this communication at a higher level of abstraction, at the message passing layer.)
 * Higher level of abstraction methods such as discrete event simulation to rapidly assess scenarios or carry out large Monte Carlo-based evaluation.
 
 ## Feature Priorities
