@@ -7,7 +7,7 @@ For quick starts we recommend the following options:
 * For a high-level overview, see the [Highlight Video, June 2020](https://vimeo.com/426414758).
 * For an overview of what is included in the most recent release, see the [Changelog](https://github.com/Field-Robotics-Lab/dave/blob/master/Changelog.md)
 * To review the project plans and priorities for future development efforts, review the [Dave Roadmap](roadmap) and consider submitting a project issue or contribution..
-* To try the simulation, following the [Installation Tutorial](Intallation).
+* To try the simulation, following the [Installation Tutorial](Installation).
 
 ## Project Objective 
 
