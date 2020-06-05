@@ -63,11 +63,12 @@ ROS message is C++ type `sensor_msgs::LaserScan`, see http://docs.ros.org/melodi
 # Single Beam Sonar
 We created a single-beam Sonar based on the Gazebo ROS `gazebo_ros_gpu_laser` plugin.  Rather than returning an array of rays, the single-beam Sonar calculates one range and intensity value based on range and intensity values in the underlying ray scan.  This calculation happens in the `OnScan` function, see file https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/src/nps_gazebo_ros_gpu_sonar_single_beam.cpp.
 
-To build: Clone this repository under `~/uuv_ws/src` (see https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host) then at `~/uuv_ws` type `catkin_make`:
+To build: Clone this repository under `~/uuv_ws/src` (see https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host), checkout the `sonar_eqns` branch, then at `~/uuv_ws` type `catkin_make`:
 
     cd ~/uuv_ws/src
     git clone https://github.com/uuvsimulator/nps_uw_sensors_gazebo.git
     cd nps_uw_sensors_gazebo
+    git checkout sonar_eqns
     cd ~/uuv_ws
     catkin_make
 
