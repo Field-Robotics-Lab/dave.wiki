@@ -3,11 +3,11 @@ Three FLS models are available.  Each runs stand-alone in a tank.  Here are the 
 
 * BlueView P900: Scan is 90 degrees horizontal by 20 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 20 degrees tall resulting in a 90 degree view.  We model this as a point cloud of axially symmetric points:
 
-[[screenshots_fls_v1/p900_sonar.png]]
+  [[screenshots_fls_v1/p900_sonar.png]]
 
-[[screenshots_fls_v1/p900_tank.png]]
+  [[screenshots_fls_v1/p900_tank.png]]
 
-Video: https://github.com/Field-Robotics-Lab/dave/wiki/fls_model_standalone/screenshots_fls_v1/p900_pointcloud.mp4.
+  Video: https://github.com/Field-Robotics-Lab/dave/wiki/fls_model_standalone/screenshots_fls_v1/p900_pointcloud.mp4.
 
 * BlueView M450: Scan is 90 degrees horizontal by 10 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 10 degrees tall resulting in a 90 degree view.  We model this as a point cloud of axially symmetric points.  Views are similar to above but showing the BlueView part and showing a shorter view, only 10 degrees vertical.
 
