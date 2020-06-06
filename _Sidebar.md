@@ -17,7 +17,6 @@
   * [Image-based Sonar](image_sonar_description)
   * [Gazebo Ray and GPU-Ray sensors](Gazebo-ROS-Ray-Sensors)
   * [GTRI-based Sonar](GTRI-based-Sonar-Notes-and-Description)
-  * [NPS Sonar (old, needs moved)](NPS-Sonar)
   * [NPS Ray-based Sonar](NPS-Ray-based-Sonar)
 
 #### Historic notes
