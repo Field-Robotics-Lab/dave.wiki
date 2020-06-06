@@ -20,7 +20,7 @@ and start the image viewer with:
 
     rqt_image_view
 
-and subscribe to `/depth/image_raw_sonar`.
+and subscribe to `/depth/image_depth_sonar`.
 
 Example view:
 
