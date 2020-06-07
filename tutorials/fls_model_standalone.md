@@ -9,10 +9,21 @@ Three FLS models are available.  Each runs stand-alone in a tank.  Here are the 
 
   Video: https://drive.google.com/file/d/1u5Nix6vD8MxADoiyXhxg3vwYggv_2qJ7/view?usp=sharing
 
+  Run by typing:
+
+      roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch
+
 * BlueView M450: Scan is 90 degrees horizontal by 10 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 10 degrees tall resulting in a 90 degree view.  We model this as a point cloud of axially symmetric points.  Views are similar to above but showing the BlueView part and showing a shorter view, only 10 degrees vertical.
+
+  Run by typing:
+
+      roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_m450.launch
 
 * SeaBat F50: Scan is set to 90 degrees horizontal.  Horizontal scan is 256 points and only one scan across.  In this view, only one row of dots show in the point cloud.
 
+  Run by typing:
+
+      roslaunch nps_uw_sensors_gazebo sonar_tank_seabat_f50.launch
 
 # Tutorial: FLS Standalone Model
 
