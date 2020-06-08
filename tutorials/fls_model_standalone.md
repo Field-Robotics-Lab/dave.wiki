@@ -1,14 +1,18 @@
 # Contents
 
-  * [Foward Looking Sonar](#foward-looking-sonar)
+<!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
+<!--
+ cat fls_model_standalone.md | ./gh-md-toc -
+-->
+
+
       * [Visual Models](#visual-models)
       * [Tutorial: Creating FLS Standalone Example](#tutorial-creating-fls-standalone-example)
-      * [Quickstart](#quickstart)
-      * [Creating a ROS package and a new model](#creating-a-ros-package-and-a-new-model)
-      * [Create a world file with the new model already in place](#create-a-world-file-with-the-new-model-already-in-place)
-      * [Adding and configuring the plugin](#adding-and-configuring-the-plugin)
-      * [Add viewer / visualization](#add-viewer--visualization)
-
+         * [Quickstart](#quickstart)
+         * [Creating a ROS package and a new model](#creating-a-ros-package-and-a-new-model)
+         * [Create a world file with the new model already in place](#create-a-world-file-with-the-new-model-already-in-place)
+         * [Adding and configuring the plugin](#adding-and-configuring-the-plugin)
+         * [Add viewer / visualization](#add-viewer--visualization)
 
 # Foward Looking Sonar
 
@@ -51,7 +55,7 @@ The goal is to great a standalone instance of the forward looking sonar model cu
 
 See [wiki description of the image sonar plugin](image_sonar_description) for details on the plugin.
 
-## Quickstart
+### Quickstart
 
 To run the example, start gazebo with...
 ```
@@ -75,7 +79,7 @@ If everything works, you should see these three windows
 
 Below provides an outline of the steps taken to create this example.
 
-## Creating a ROS package and a new model
+### Creating a ROS package and a new model
 
 Create the model by creating a `fls_gazebo/models/blueview_P900` directory with the following:
 
@@ -94,7 +98,7 @@ You should now be able to graphically insert the model and see it in Gazebo.  Go
 [[/tutorials/images/blueview_insert.png|ALT TEXT]]
 
 
-## Create a world file with the new model already in place
+### Create a world file with the new model already in place
 
 Following basic outline of [Tutorial: Using roslaunch to start Gazebo, world files and URDF models](http://gazebosim.org/tutorials?tut=ros_roslaunch).  Create a launch file and a world file to facilitate loading our `blueview_standalone.world` file with `roslaunch`.
 
@@ -104,13 +108,13 @@ roslaunch fls_gazebo blueview_standalone.launch
 
 Also add a few objects within the field of view of the sonar.
 
-## Adding and configuring the plugin
+### Adding and configuring the plugin
 
 Generally following the [Intermediate: Velodyne](http://gazebosim.org/tutorials?tut=guided_i1) tutorial. In the `model.sdf` description,  add the sensor (of type [DepthCameraSensor](http://gazebosim.org/api/dev/classgazebo_1_1sensors_1_1DepthCameraSensor.html)) within the `forward_sonar_link` link SDF tags.
 
 There is not a lot of documentation on the Gazebo depth camera: [Use a Gazebo Depth Camera with ROS](http://gazebosim.org/tutorials/?tut=ros_depth_camera) and [DepthCameraSensor](http://gazebosim.org/api/dev/classgazebo_1_1sensors_1_1DepthCameraSensor.html).
 
-## Add viewer / visualization
+### Add viewer / visualization
 
 
 ```rosrun rqt_image_view rqt_image_view ```
