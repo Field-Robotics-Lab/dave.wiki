@@ -6,8 +6,8 @@
 -->
 
 
-      * [Visual Models](#visual-models)
-      * [Tutorial: Creating FLS Standalone Example](#tutorial-creating-fls-standalone-example)
+* [Visual Models](#visual-models)
+* [Tutorial: Creating FLS Standalone Example](#tutorial-creating-fls-standalone-example)
          * [Quickstart](#quickstart)
          * [Creating a ROS package and a new model](#creating-a-ros-package-and-a-new-model)
          * [Create a world file with the new model already in place](#create-a-world-file-with-the-new-model-already-in-place)
