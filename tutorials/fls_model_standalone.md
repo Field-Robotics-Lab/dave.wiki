@@ -21,8 +21,11 @@ Demonstration and tutorial for forward looking sonar (FLS) examples to illustrat
 ## Visual Models
 Three FLS models are available.  Each runs stand-alone in a tank.  Here are the views and point clouds for each:
 
-* BlueView P900: Scan is 90 degrees horizontal by 20 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 20 degrees tall resulting in a 90 degree view. See the [blueview_p900/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_p900/model.sdf) for configuration of the image sonar plugin.
-We model this as a point cloud of axially symmetric points:
+* BlueView P900: The physical BlueView P900 device scans horizontally 90 degrees.  There are 256 beams across this horizontal scan.  Each beam is axially asymmetric, a fraction of a degree wide by 20 degrees tall.
+
+  To represent this with the modeler, we configure a grid of rays that span 90 degrees horizontally and 20 degrees vertically.  We tune it with 256 rays horizontally and 256*(20/90) points vertically. See the [blueview_p900/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_p900/model.sdf) for configuration of the image sonar plugin.
+
+  We model this as a point cloud of axially symmetric points:
 
   [[/screenshots_fls_v1/p900_sonar.png]]
 
