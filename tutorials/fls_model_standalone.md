@@ -21,13 +21,22 @@ Demonstration and tutorial for forward looking sonar (FLS) examples to illustrat
 ## Visual Models
 Three FLS models are available.  Each runs stand-alone in a tank.  Here are the views and point clouds for each:
 
-* BlueView P900: The physical BlueView P900 device scans horizontally 90 degrees.  There are 256 beams across this horizontal scan.  Each beam is axially asymmetric, a fraction of a degree wide by 20 degrees tall.
+### BlueView P900
 
-  To represent this with the modeler, we configure a grid of rays that span 90 degrees horizontally and 20 degrees vertically.  We tune it with 256 rays horizontally and 256*(20/90) points vertically. See the [blueview_p900/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_p900/model.sdf) for configuration of the image sonar plugin.
+The physical BlueView P900-90 operates at 900 kHz.  The sensor characteristics are as follows
+  * (Horizontal) field-of-view, 90 degrees.
+  * Beam width, 90 x 1 degrees
+  * Number of beams, 512
+  * Beam spacing 0.18 degrees
+  * Range resolution 2.45 cm
+  
+The parameters of the [UUV Simulator image sonar plugin](image_sonar_description) is configured in the [blueview_p900/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_p900/model.sdf).  The horizontal field of view is set to 90 degrees.  The sonar simulation is based on a depth camera image with a width of 512 points and a height of 114 (corresponding to 20 degree vertical FOV), resulting in 58,368 depth points that are provided as a ROS point cloud. 
 
-  We model this as a point cloud of axially symmetric points:
+[[/tutorials/images/p900_points.png]]
 
-  [[/screenshots_fls_v1/p900_sonar.png]]
+The plugin further processes this depth image to generate a 2D sonargram.
+
+[[/screenshots_fls_v1/p900_sonar.png]]
 
   [[/screenshots_fls_v1/p900_tank.png]]
 
@@ -37,7 +46,9 @@ Three FLS models are available.  Each runs stand-alone in a tank.  Here are the 
 
       roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch
 
-* BlueView M450: Scan is 90 degrees horizontal by 10 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 10 degrees tall resulting in a 90 degree view. See the [blueview_m450/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_m450/model.sdf) for configuration of the image sonar plugin.  We model this as a point cloud of axially symmetric points.  Views are similar to above but showing the BlueView part and showing a shorter view, only 10 degrees vertical.
+### BlueView M450
+
+Scan is 90 degrees horizontal by 10 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 10 degrees tall resulting in a 90 degree view. See the [blueview_m450/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_m450/model.sdf) for configuration of the image sonar plugin.  We model this as a point cloud of axially symmetric points.  Views are similar to above but showing the BlueView part and showing a shorter view, only 10 degrees vertical.
 
   Run by typing:
 
