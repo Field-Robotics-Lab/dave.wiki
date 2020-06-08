@@ -1,7 +1,12 @@
-# FLS Models
+# Foward Looking Sonar
+
+Demonstration and tutorial for forward looking sonar (FLS) examples to illustrate using visual models (meshes and textures) along with configuring the UUV Simulator image sonar plugin (see [Image Sonar Notes and Description](image_sonar_description)).
+
+## Visual Models
 Three FLS models are available.  Each runs stand-alone in a tank.  Here are the views and point clouds for each:
 
-* BlueView P900: Scan is 90 degrees horizontal by 20 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 20 degrees tall resulting in a 90 degree view.  We model this as a point cloud of axially symmetric points:
+* BlueView P900: Scan is 90 degrees horizontal by 20 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 20 degrees tall resulting in a 90 degree view. See the [blueview_p900/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_p900/model.sdf) for configuration of the image sonar plugin.
+We model this as a point cloud of axially symmetric points:
 
   [[/screenshots_fls_v1/p900_sonar.png]]
 
@@ -13,19 +18,19 @@ Three FLS models are available.  Each runs stand-alone in a tank.  Here are the 
 
       roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch
 
-* BlueView M450: Scan is 90 degrees horizontal by 10 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 10 degrees tall resulting in a 90 degree view.  We model this as a point cloud of axially symmetric points.  Views are similar to above but showing the BlueView part and showing a shorter view, only 10 degrees vertical.
+* BlueView M450: Scan is 90 degrees horizontal by 10 degrees vertical.  Horizontal scan is 256 points, each one degree wide and 10 degrees tall resulting in a 90 degree view. See the [blueview_m450/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/blueview_m450/model.sdf) for configuration of the image sonar plugin.  We model this as a point cloud of axially symmetric points.  Views are similar to above but showing the BlueView part and showing a shorter view, only 10 degrees vertical.
 
   Run by typing:
 
       roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_m450.launch
 
-* SeaBat F50: Scan is set to 90 degrees horizontal.  Horizontal scan is 256 points and only one scan across.  In this view, only one row of dots show in the point cloud.
+* SeaBat F50: Scan is set to 90 degrees horizontal.  Horizontal scan is 256 points and only one scan across. See the [seabat_f50/model.sdf](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/master/models/seabat_f50/model.sdf) for configuration of the image sonar plugin.  In this view, only one row of dots show in the point cloud.
 
   Run by typing:
 
       roslaunch nps_uw_sensors_gazebo sonar_tank_seabat_f50.launch
 
-# Tutorial: FLS Standalone Model
+## Tutorial: Creating FLS Standalone Example
 
 In this example we will demonstrate one aspect of the `fls_gazebo` ROS package that includes a Gazebo model of a Blueview P900 forward looking sonar.
 See [creating new models](carlos_create_models) for generic past instructions on creating models.
