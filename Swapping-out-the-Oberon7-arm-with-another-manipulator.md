@@ -1,3 +1,6 @@
+# Quick Start
+To see the predator arm swapped for the oberon7 arm, you can run this command ```roslaunch uuv_dave uuv_predator.launch```. You should expect to see the following.  
+![predator_arm](https://user-images.githubusercontent.com/13877149/85087951-e1dbef80-b1ac-11ea-92bd-ed62c2d86627.png)
 The folks from UUV Simulator made two manipulators, the Oberon7 and the Oberon4 manipulators. The Oberon7 is inspired by the Schilling Robotics Orion 7P.  
 Before you start this tutorial it is best that you have a xacro file with the joints and links of the manipulator you want to integrate with the UUV.  
 # Understanding the call hierarchy  
