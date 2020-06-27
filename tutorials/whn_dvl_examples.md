@@ -145,28 +145,28 @@ The following Xacro files are provided for the generation of URDF UUV Simulator 
 
 ## Woods Hole Oceanographic Institute Deep Submergence Lab Environment Plugin Utilization
 
-The WHOI Deep Submergence Lab (DSL) environment plugins require the `ds_sim` and `ds_msgs` ROS packages, both of which are available at https://bitbucket.org/whoidsl/.  Prior to compiling the packages for ROS Melodic (Gazebo 8 and higher), the `ds_sim` repository must be switched to the `feature/melodic` branch.
+The WHOI Deep Submergence Lab (DSL) environment plugins require the `ds_sim` and `ds_msgs` ROS packages, both of which are available at https://bitbucket.org/whoidsl/. 
 
-The `dvl_gazebo` package contains two launch files that can be run independently to launch DVL models utilizing the WHOI DVL plugin.  These launch files function similarly to those launching the UUV Simulator plugin models and can be executed with the following commands:
+The `nps_uw_sensors_gazebo` package contains two launch files that can be run independently to launch DVL models utilizing the WHOI DVL plugin.  These launch files function similarly to those launching the UUV Simulator plugin models and can be executed with the following commands:
 
 ```
-roslaunch dvl_gazebo whoi_teledyne_whn_standalone.launch
+roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn_standalone.launch
 ```
 OR
 ```
-roslaunch dvl_gazebo whoi_teledyne_whn.launch
+roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn.launch
 ```
 
-As with their UUV Simulator counterparts, choosing to "Follow" `teledyne_whn` model wil simplify the visualization.
+As with their UUV Simulator counterparts, choosing to "Follow" `whoi_teledyne_whn` model will simplify the visualization.
 
 In addition, the package contains an SDF model and Xacro macros for use in implementing DVLs in other Gazebo simulations.
 
 ### whoi\_teledyne\_whn\_standalone.launch
 
 #### Launch and Operation
-The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `dvl_gazebo/uuv_dave_ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
+The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `nps_uw_sensors_gazebo/ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
 
-After approximately 10 seconds, the model will begin a descending left hand circle as with UUV Simulator plugin standalone demonstration.  The simulation will procede as depicted in the figures above except that the individual sonar beams will not be visible.
+After approximately 10 seconds, the model will begin a descending left hand circle as with UUV Simulator plugin standalone demonstration.  The simulation will proceed as depicted in the figures above except that the individual sonar beams will not be visible.
 
 Available launch arguments are the same as described for previous launch files.
 
