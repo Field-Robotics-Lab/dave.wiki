@@ -20,7 +20,11 @@
 
 ## Install Other ROS Dependencies
 
-See https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_ros_extras.sh
+```
+wget 'https://raw.githubusercontent.com/bsb808/linux_setup/master/ubuntu/apt_18_ros_extras.sh'
+chmod +x apt_18_ros_extras.sh
+sudo ./apt_18_ros_extras.sh
+```
 
 ## Install Gazebo 9
 
