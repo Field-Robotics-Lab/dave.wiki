@@ -1,7 +1,7 @@
-# Tutorial:  DVL Examples (dvl_gazebo ROS Package)
+# Tutorial:  DVL Examples ( ROS Package)
 
 ## Overview
-The ROS `dvl_gazebo` package provides SDF, URDF, and Xacro files for utilization, testing, and evaluation of the UUV Simulator  and Woods Hole Oceanographic Institute (WHOI) Deep Submergence Laboratory environment ROS Doppler Velocity Logger (DVL) plugins.  The included exemplar models and plugin parameters utilized by the fully-functional launch files described in this tutorial roughly align with the specifications of the Teledyne Workhorse Navigator 600.  Model and world files can be used as is for testing of the DVL model.  The Xacro files can be used to add a DVL to an existing robot model.
+The ROS `nps_uw_sensors_gazebo` package provides SDF, URDF, and Xacro files for utilization, testing, and evaluation of the UUV Simulator  and Woods Hole Oceanographic Institute (WHOI) Deep Submergence Laboratory environment ROS Doppler Velocity Logger (DVL) plugins.  The included exemplar models and plugin parameters utilized by the fully-functional launch files described in this tutorial roughly align with the specifications of the Teledyne Workhorse Navigator 600.  Model and world files can be used as is for testing of the DVL model.  The Xacro files can be used to add a DVL to an existing robot model.
 
 Xacro files are provided for the following DVLs are provided in addition to the WHN 600 of the executable examples:
 
@@ -65,7 +65,7 @@ The following ROS topics are relevant:
 ##### spawn\_whn (`gazebo_ros/spawn_model)`
 The `spawn_whn` node is used to spawn the standalone WHN600 model in the gazebo world.  Once the model has been spawned, this node will terminate.
 
-##### apply\_velocity (`dvl_gazebo/simple_motion.py`)
+##### apply\_velocity (`nps_uw_sensors_gazebo/simple_motion.py`)
 The `apply_velocity` node publishes periodic `gazebo_msgs/ModelState` messages to the `/gazebo/set_model_state` topic to control the motion of the DVL model (fixed speed forward at 1 meter per second, down at 0.5 meters per second, and left turn at 0.25 radians per second).  The model name and frame to which the new state is relative are provided as ROS parameters (set in the launch file).  The frame of relative motion should be the model's base link to ensure correct motion.
 
 ##### joint\_state\_publisher (`joint_state_publisher/joint_state_publisher`)
@@ -164,7 +164,7 @@ In addition, the package contains an SDF model and Xacro macros for use in imple
 ### whoi\_teledyne\_whn\_standalone.launch
 
 #### Launch and Operation
-The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `nps_uw_sensors_gazebo/ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
+The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `nps_uw_sensors_gazebo/uuv_dave_ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
 
 After approximately 10 seconds, the model will begin a descending left hand circle as with UUV Simulator plugin standalone demonstration.  The simulation will proceed as depicted in the figures above except that the individual sonar beams will not be visible.
 
