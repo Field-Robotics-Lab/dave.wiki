@@ -24,7 +24,7 @@ See https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_ros_extras.s
 
 ## Install Gazebo 9
 
-Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 3/13/2020, Gazebo 9.12).
+Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 7/8/2020, Gazebo 9.13.1).
 
 ### Option 1: Using script
 
