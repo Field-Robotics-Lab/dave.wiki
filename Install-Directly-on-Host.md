@@ -62,7 +62,7 @@ Upgrade ignition-math:
 
 which should yield something like...
 
-`Gazebo multi-robot simulator, version 9.12.0`
+`Gazebo multi-robot simulator, version 9.13.1`
 
 ## Graphics Drivers
 
