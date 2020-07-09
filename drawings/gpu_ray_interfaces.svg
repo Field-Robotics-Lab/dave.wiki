@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   xmlns:dc="http://purl.org/dc/elements/1.1/"
+   xmlns:cc="http://creativecommons.org/ns#"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   width="8.5in"
+   height="11in"
+   viewBox="0 0 215.9 279.4"
+   version="1.1"
+   id="svg8"
+   inkscape:version="0.92.3 (2405546, 2018-03-11)"
+   sodipodi:docname="gpu_ray_interfaces.svg">
+  <defs
+     id="defs2">
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker5258"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path5256"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lstart"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="Arrow1Lstart"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         id="path4566"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0.0"
+       refX="0.0"
+       id="marker5156"
+       style="overflow:visible;"
+       inkscape:isstock="true">
+      <path
+         id="path5154"
+         d="M 0.0,0.0 L 5.0,-5.0 L -12.5,0.0 L 5.0,5.0 L 0.0,0.0 z "
+         style="fill-rule:evenodd;stroke:#000000;stroke-width:1pt;stroke-opacity:1;fill:#000000;fill-opacity:1"
+         transform="scale(0.8) rotate(180) translate(12.5,0)" />
+    </marker>
+    <marker
+       inkscape:stockid="Arrow1Lend"
+       orient="auto"
+       refY="0"
+       refX="0"
+       id="marker5258-3"
+       style="overflow:visible"
+       inkscape:isstock="true">
+      <path
+         inkscape:connector-curvature="0"
+         id="path5256-6"
+         d="M 0,0 5,-5 -12.5,0 5,5 Z"
+         style="fill:#000000;fill-opacity:1;fill-rule:evenodd;stroke:#000000;stroke-width:1.00000003pt;stroke-opacity:1"
+         transform="matrix(-0.8,0,0,-0.8,-10,0)" />
+    </marker>
+  </defs>
+  <sodipodi:namedview
+     id="base"
+     pagecolor="#ffffff"
+     bordercolor="#666666"
+     borderopacity="1.0"
+     inkscape:pageopacity="0.0"
+     inkscape:pageshadow="2"
+     inkscape:zoom="1"
+     inkscape:cx="372.32411"
+     inkscape:cy="562.9523"
+     inkscape:document-units="in"
+     inkscape:current-layer="layer1"
+     showgrid="false"
+     units="in"
+     inkscape:window-width="1354"
+     inkscape:window-height="999"
+     inkscape:window-x="3945"
+     inkscape:window-y="18"
+     inkscape:window-maximized="0" />
+  <metadata
+     id="metadata5">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type
+           rdf:resource="http://purl.org/dc/dcmitype/StillImage" />
+        <dc:title />
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     transform="translate(0,-17.6)">
+    <flowRoot
+       xml:space="preserve"
+       id="flowRoot3747"
+       style="fill:black;fill-opacity:1;stroke:none;font-family:sans-serif;font-style:normal;font-weight:normal;font-size:16px;line-height:1.25;letter-spacing:0px;word-spacing:0px"><flowRegion
+         id="flowRegion3749"><rect
+           id="rect3751"
+           width="225"
+           height="68"
+           x="162"
+           y="300" /></flowRegion><flowPara
+         id="flowPara3753" /></flowRoot>    <path
+       style="fill:none;stroke:#000000;stroke-width:0.26458332px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1"
+       d="M 6.6145851,255.19582 H 163.24793"
+       id="path5830-1"
+       inkscape:connector-curvature="0"
+       sodipodi:nodetypes="cc" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="20.902082"
+       y="37.443748"
+       id="text957"><tspan
+         sodipodi:role="line"
+         id="tspan955"
+         x="20.902082"
+         y="40.565006"
+         style="stroke-width:0.26458332" /></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="77.787498"
+       y="22.362499"
+       id="text961"><tspan
+         sodipodi:role="line"
+         id="tspan959"
+         x="77.787498"
+         y="22.362499"
+         style="stroke-width:0.26458332">gazebo::rendering::GpuLaser extends Camera</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="19.579166"
+       y="38.237499"
+       id="text965"><tspan
+         sodipodi:role="line"
+         id="tspan963"
+         x="19.579166"
+         y="38.237499"
+         style="stroke-width:0.26458332">GpuLaser::GpuLaser initializes variables to NULL or 0</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="19.579166"
+       y="45.116665"
+       id="text969"><tspan
+         sodipodi:role="line"
+         id="tspan967"
+         x="19.579166"
+         y="45.116665"
+         style="stroke-width:0.26458332">GpuLaser::Load calls Camera::Load to initialize from SDF</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="19.84375"
+       y="51.466667"
+       id="text973"><tspan
+         sodipodi:role="line"
+         id="tspan971"
+         x="19.84375"
+         y="51.466667"
+         style="stroke-width:0.26458332">GpuLaser::Init instantiates Gazebo::rendering::VisualPtr visual</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="6.3500004"
+       y="99.091675"
+       id="text977"
+       inkscape:transform-center-x="1.3229167"><tspan
+         sodipodi:role="line"
+         id="tspan975"
+         x="6.3500004"
+         y="99.091675"
+         style="stroke-width:0.26458332">GpuLaser::CreateLaserTexture(textureName):</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="13.531302"
+       y="177.55682"
+       id="text1009-5"><tspan
+         sodipodi:role="line"
+         id="tspan1007-3"
+         x="13.531302"
+         y="177.55682"
+         style="stroke-width:0.26458332">GpuLaser::PostRender()</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="23.076801"
+       y="135.2545"
+       id="text1009-56"><tspan
+         sodipodi:role="line"
+         x="23.076801"
+         y="138.37576"
+         style="stroke-width:0.26458332"
+         id="tspan1110-1" /><tspan
+         sodipodi:role="line"
+         x="23.076801"
+         y="142.78548"
+         style="stroke-width:0.26458332"
+         id="tspan1100-2">then: remove scene node from visual and put it into pitchNodeOrtho,</tspan><tspan
+         sodipodi:role="line"
+         x="23.076801"
+         y="147.19521"
+         style="stroke-width:0.26458332"
+         id="tspan1102-7">create Ogre::MovableObject object by __ENTITY_&lt;meshName&gt;,</tspan><tspan
+         sodipodi:role="line"
+         x="23.076801"
+         y="151.60492"
+         style="stroke-width:0.26458332"
+         id="tspan1104-0">attach visual to movable object, make it visible but not selectable,</tspan><tspan
+         sodipodi:role="line"
+         x="23.076801"
+         y="156.01465"
+         style="stroke-width:0.26458332"
+         id="tspan1106-9">orient pose to (0.01,0,0,0,0,0), add visual to scene.</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="31.75"
+       y="117.08332"
+       id="text1173"><tspan
+         sodipodi:role="line"
+         id="tspan1171"
+         x="31.75"
+         y="117.08332"
+         style="stroke-width:0.26458332">create 3D mesh gazebo::common::Mesh() *mesh named &lt;name&gt;_undistortioin_mesh</tspan><tspan
+         sodipodi:role="line"
+         x="31.75"
+         y="121.49305"
+         style="stroke-width:0.26458332"
+         id="tspan1175">create submesh *submesh of type common::SubMesh::POINTS</tspan><tspan
+         sodipodi:role="line"
+         x="31.75"
+         y="125.90276"
+         style="stroke-width:0.26458332"
+         id="tspan1179">Set dx=0.1 and dy to height? 0.1 else 0</tspan><tspan
+         sodipodi:role="line"
+         x="31.75"
+         y="130.31248"
+         style="stroke-width:0.26458332"
+         id="tspan1181">?? define adjustment constants for each ray point in submesh ??</tspan><tspan
+         sodipodi:role="line"
+         x="31.75"
+         y="134.7222"
+         style="stroke-width:0.26458332"
+         id="tspan1177">Put submesh into undistortion mesh undistMesh and put that into gazebo::common::MeshManager</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="21.504288"
+       y="106.67949"
+       id="text977-3"><tspan
+         sodipodi:role="line"
+         id="tspan975-6"
+         x="21.504288"
+         y="106.67949"
+         style="stroke-width:0.26458332">set 1'st, 2'nd pass target, texture, material</tspan><tspan
+         sodipodi:role="line"
+         x="21.504288"
+         y="111.08921"
+         style="stroke-width:0.26458332"
+         id="tspan1503">Call GpuLaser::CreateCanvas CreateMesh():</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-weight:normal;font-size:3.52777767px;line-height:1.25;font-family:sans-serif;letter-spacing:0px;word-spacing:0px;fill:#000000;fill-opacity:1;stroke:none;stroke-width:0.26458332"
+       x="34.131248"
+       y="183.22917"
+       id="text1521"><tspan
+         sodipodi:role="line"
+         id="tspan1519"
+         x="34.131248"
+         y="183.22917"
+         style="stroke-width:0.26458332">call swapBuffers() on all targets</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="187.6389"
+         style="stroke-width:0.26458332"
+         id="tspan1523">get Oger::HardwarePixelBufferSharedPtr pixelBuffer associated with 2'nd pass texture</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="192.04861"
+         style="stroke-width:0.26458332"
+         id="tspan1525">if not done yet, allocate global memory at laserBuffer.  Clear it to 255.</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="196.45834"
+         style="stroke-width:0.26458332"
+         id="tspan1527">Create Ogre::PixelBox dstBox, setting width, height, PF_FLOAT32_RGB and point it to laserBuffer</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="200.86806"
+         style="stroke-width:0.26458332"
+         id="tspan1533">Have pixelBuffer blit secondPassTexture to laserBuffer via dstBox</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="205.27779"
+         style="stroke-width:0.26458332"
+         id="tspan1535">if not done yet, allocate space for laserScan: w*h*3*4 bytes for float</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="209.6875"
+         style="stroke-width:0.26458332"
+         id="tspan1537">fire gazebo::rendering::event::EventT(frame,w,h,d,format) newLaserFrame</tspan><tspan
+         sodipodi:role="line"
+         x="34.131248"
+         y="214.09723"
+         style="stroke-width:0.26458332"
+         id="tspan1539" /></text>
+  </g>
+</svg>

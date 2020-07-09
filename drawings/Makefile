@@ -3,7 +3,10 @@ drawings = \
 	ray_to_sonar.png nps_beam_classes.png beam_output.png \
 	nps_beam_classes_v2.png \
 	gpu_sonar_ray_theory.png gpu_ray_inheritance.png \
-	ogre_basic.png
+	ogre_basic.png \
+	ray_angle.png ray_vs_raster_angle.png ray_math_steps.png \
+	gpu_ray_raster.png gpu_ray_trace.png \
+	gpu_ray_and_raster.png gpu_raster_alignment.png gpu_ray_code_stack.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
