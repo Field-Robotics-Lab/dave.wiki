@@ -6,7 +6,8 @@ drawings = \
 	ogre_basic.png \
 	ray_angle.png ray_vs_raster_angle.png ray_math_steps.png \
 	gpu_ray_raster.png gpu_ray_trace.png \
-	gpu_ray_and_raster.png gpu_raster_alignment.png gpu_ray_code_stack.png
+	gpu_ray_and_raster.png gpu_raster_alignment.png gpu_ray_code_stack.png \
+	sonar_scan.png sonar_scan_settings.png sonar_scan_reflections.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
