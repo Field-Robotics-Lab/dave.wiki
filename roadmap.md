@@ -6,6 +6,8 @@ The intention of this document is to describe the current development priorities
 ## Project Objective
 The goal of the project is to provide simulation features that are specific to the tasks of underwater manipulation by ocean robotic platforms.  The project builds upon existing general-purpose robotics simulation capabilities in Gazebo and domain-specific capacity from projects such as the [UUV Simulator](https://github.com/uuvsimulator) and WHOI’s [ds_sim](ds_sim).
 
+* If you have a comment, question or suggestion, please start a thread by creating a new [Issue](https://github.com/Field-Robotics-Lab/dave/issues).
+
 
 The objective of the project is to provide the following capabilities:
 
