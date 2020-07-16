@@ -15,7 +15,7 @@ where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\o
 
 ## Implementation in UUV simulator codes
 The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eacfb2d7ed7569f4726881f7f289db/uuv_gazebo_worlds/worlds/ocean_waves.world#L76) consists of the following section to define ocean currents and statistics and it is self-explanatory.
-```
+```xml
     <plugin name="underwater_current_plugin" filename="libuuv_underwater_current_ros_plugin.so">
       <namespace>hydrodynamics</namespace>
       <constant_current>
@@ -52,7 +52,7 @@ The Load function of [UnderwaterCurrentROSPlugin.cc](https://github.com/uuvsimul
 
 The [Load function of UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) invokes current velocity model variables(_currentVelModel_, _currentJorzAngleModel_ and _currentVertAngleModel_ which are defined as _GaussmarkovProcess_ type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)). Also, it reads "mean" values from world SDF and assigns to _var_ of corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). Finally, it connect its update function to world update event to run following:
 
-```
+```c++
 void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
 {
 #if GAZEBO_MAJOR_VERSION >= 8
@@ -82,7 +82,8 @@ void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
 here, at each simulation time, the current velocity model variables(_currentVelModel_,_currentJorzAngleModel_ and _currentVertAngleModel_) are updated and _currentVelocity_ is calculated in the NED frame to be published.
 
 The _GaussmarkovProcess_ type variable is updated with the following code lines which straightforward interpretation of the model. With max/min boundings and noise defined at world SDF.
-```
+
+```c++
 double GaussMarkovProcess::Update(double _time)
 {
   double step = _time - this->lastUpdate;
