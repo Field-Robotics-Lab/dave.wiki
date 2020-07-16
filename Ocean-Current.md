@@ -1,6 +1,12 @@
-Here we examine how ocean current is implemented. The ocean current plugin is inherited from UUV simulator. It is integrated with current velocity update function of vehicles at each frame. The current velocity updates incorporate Gauss-Markov model to include noise disturbances. The Gauss-Markov model is a typical model for ocean currents representations. Which is to say, the UUV simulator already has simple ocean current model implemented if mean velocity and direction is given at world SDF file. 
+Here we examine how ocean current is implemented. The ocean current plugin is inherited from the UUV simulator. It is integrated with the current velocity update function of vehicles at each frame. The current velocity updates incorporate the Gauss-Markov model to include noise disturbances. The Gauss-Markov model is a typical model for ocean currents representations. This is to say, the UUV simulator already has a simple ocean current model implemented if mean velocity and direction are given at the world SDF file. 
 
-This document is to help understand its capabilities, possible further developments and provide tutorials for manipulations.
+This document is to help understand its capabilities and provide tutorials for manipulations.
+
+
+- Current Capability
+Constant Ocean Current (definable with magnitude, horizontal angle, vertical angle, time period)
+
+***
 
 # Background
 ## Gauss-Markov model for ocean current velocity and disturbances [1]
