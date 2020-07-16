@@ -144,7 +144,11 @@ rosservice call /hydrodynamics/set_current_horz_angle_model "{mean: -0.8, min: -
 rosservice call /hydrodynamics/set_current_vert_angle_model "{mean: 0.2, min: 0.0, max: 0.3, noise: 0.0, mu: 0.0}"
 ```
 
+
+***
+
 - Change of ocean current
+
 ```
 From : 
 rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0
@@ -154,6 +158,7 @@ vertical_angle: 0.2"
 To   : rosservice call /hydrodynamics/set_current_velocity "velocity: 2.0"
 ```
 ![VelocityChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672870-9702c700-c7ae-11ea-83c3-0f0bf63aafb1.png)
+
 
 - Adding noise
 ```
