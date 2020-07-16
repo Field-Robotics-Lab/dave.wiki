@@ -14,7 +14,7 @@ The ocean current velocity <img src="https://render.githubusercontent.com/render
 where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega}"> is random noise and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu} \geq 0"> (typically zero) is constant. The constant ocean current refers to a fixed magnitude and incident angles. 
 
 ## Implementation in UUV simulator codes
-The (world SDF)[https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eacfb2d7ed7569f4726881f7f289db/uuv_gazebo_worlds/worlds/ocean_waves.world#L76] consists of the following section to define ocean currents and statistics and it is self-explanatory.
+The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eacfb2d7ed7569f4726881f7f289db/uuv_gazebo_worlds/worlds/ocean_waves.world#L76) consists of the following section to define ocean currents and statistics and it is self-explanatory.
 ```
     <plugin name="underwater_current_plugin" filename="libuuv_underwater_current_ros_plugin.so">
       <namespace>hydrodynamics</namespace>
