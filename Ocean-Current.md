@@ -46,11 +46,11 @@ The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eac
       </constant_current>
     </plugin>
 ```
-here, library file libuuv_underwater_current_ros_plugin.so is loaded with namespace 'hydrodynamic's to apply for every model included in the world with constant_current topic. (The namespace can also be specified to each 'model'. This might be useful if each model requires different noise)
+here, library file ***libuuv_underwater_current_ros_plugin.so*** is loaded with ***namespace 'hydrodynamic'*** to apply for every model included in the world with ***constant_current*** topic. (The namespace can also be specified to each 'model'. This might be useful if each model requires different noise)
 
 The Load function of [UnderwaterCurrentROSPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_ros_plugins/src/UnderwaterCurrentROSPlugin.cc#40) tries to load UnderwaterCurrentPlugin at its start to load [UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc).
 
-The [Load function of UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) invokes current velocity model variables(_currentVelModel_, _currentJorzAngleModel_ and _currentVertAngleModel_ which are defined as _GaussmarkovProcess_ type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)). Also, it reads "mean" values from world SDF and assigns to _var_ of corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). Finally, it connect its update function to world update event to run following:
+The [Load function of UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) invokes current velocity model variables(***currentVelModel, currentJorzAngleModel and currentVertAngleModel*** which are defined as ***GaussmarkovProcess*** type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)). Also, it reads "mean" values from world SDF and assigns to ***_var_*** of corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). Finally, it connect its update function to world update event to run following:
 
 ```c++
 void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
@@ -79,9 +79,9 @@ void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
   this->PublishCurrentVelocity();
 }
 ```
-here, at each simulation time, the current velocity model variables(_currentVelModel_,_currentJorzAngleModel_ and _currentVertAngleModel_) are updated and _currentVelocity_ is calculated in the NED frame to be published.
+here, at each simulation time, the current velocity model variables(***currentVelModel, currentJorzAngleModel and currentVertAngleModel***) are updated and ***currentVelocity*** is calculated in the NED frame to be published.
 
-The _GaussmarkovProcess_ type variable is updated with the following code lines which straightforward interpretation of the model. With max/min boundings and noise defined at world SDF.
+The ***GaussmarkovProcess*** type variable is updated with the following code lines which straightforward interpretation of the model. With max/min boundings and noise defined at world SDF.
 
 ```c++
 double GaussMarkovProcess::Update(double _time)
@@ -98,7 +98,7 @@ double GaussMarkovProcess::Update(double _time)
   return this->var;
 }
 ```
-here, the _var_ decreases according to value of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu}"> and noise is amplified with _noiseAmp_.
+here, the ***var*** decreases according to value of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu}"> and noise is amplified with ****noiseAmp***.
 
 
 
