@@ -144,7 +144,23 @@ rosservice call /hydrodynamics/set_current_horz_angle_model "{mean: -0.8, min: -
 rosservice call /hydrodynamics/set_current_vert_angle_model "{mean: 0.2, min: 0.0, max: 0.3, noise: 0.0, mu: 0.0}"
 ```
 
+- Change of ocean current
+```
+From : 
+rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0
+horizontal_angle: -0.8
+vertical_angle: 0.2"
 
+To   : rosservice call /hydrodynamics/set_current_velocity "velocity: 2.0"
+```
+![VelocityChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672870-9702c700-c7ae-11ea-83c3-0f0bf63aafb1.png)
+
+- Adding noise
+```
+From : rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 0.0, mu: 0.0}"
+To   : rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 10.0, mu: 0.0}"
+```
+![NoiseChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672904-a4b84c80-c7ae-11ea-9bcf-c1ca89c1ae40.png)
 ### References
 
 [1] [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf).
