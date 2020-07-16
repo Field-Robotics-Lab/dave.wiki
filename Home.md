@@ -43,6 +43,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 * [Vehicle Models](vehicle_examples): Visual and physical models of existing vehicle platforms.  Independent of the hydrodynamic models.
 * [Sensor Models](tbd):  Illustration of existing sensor models.
+* [Ocean Current Models](ocean-current):  Illustration of existing ocean current models.
 
 ## Perception and Sensing
 
