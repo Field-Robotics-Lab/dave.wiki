@@ -114,11 +114,19 @@ here, the ***var*** decreases according to value of <img src="https://render.git
 
 
 # Tutorials
+## Quickstart
+- Launch pre-defined constant ocean current world
+  - roslaunch ocean_waves_constant_current.launch
+- Show real-time current velocity 
+  - launch Rviz
 
-
-
-
-
+## Manipulate ocean current on the fly
+- Start standard ocean_world world without ocean current
+  - roslaunch ocean_waves.launch
+- Show real-time current velocity 
+  - launch Rviz
+- Give ocean current on the fly
+  - Observe change in real-time current velocity
 
 
 
