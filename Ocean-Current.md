@@ -3,8 +3,7 @@ Here we examine how ocean current is implemented. The ocean current plugin is in
 This document is to help understand its capabilities and provide tutorials for manipulations.
 
 
-- Current Capability
-Constant Ocean Current (definable with magnitude, horizontal angle, vertical angle, time period)
+- Current Capability: Constant ocean current (definable with magnitude, horizontal angle, vertical angle, time period)
 
 ***
 
