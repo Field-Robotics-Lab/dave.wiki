@@ -110,24 +110,39 @@ double GaussMarkovProcess::Update(double _time)
 }
 ```
 
-here, the ***var*** decreases according to value of <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu}"> and noise is amplified with ***noiseAmp***.
-
-
 # Tutorials
-## Quickstart
-- Launch pre-defined constant ocean current world
-  - roslaunch ocean_waves_constant_current.launch
-- Show real-time current velocity 
-  - launch Rviz
-
-## Manipulate ocean current on the fly
 - Start standard ocean_world world without ocean current
-  - roslaunch ocean_waves.launch
-- Show real-time current velocity 
-  - launch Rviz
-- Give ocean current on the fly
-  - Observe change in real-time current velocity
+```
+roslaunch uuv_dave uuv_dave.launch
+```
+- Manipulate ocean current with /hydrodynamic/current_velocity topic
+  Type following commands in another terminal.
 
+```
+rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0
+horizontal_angle: -0.8
+vertical_angle: 0.2" 
+
+or
+
+rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0"
+rosservice call /hydrodynamics/set_current_horz_angle "angle: -0.8"
+rosservice call /hydrodynamics/set_current_vert_angle "angle: 0.2"
+```
+
+By doing so, rexrov on gazebo will tart to drift. The angles are defined in Gazebo's ENU reference frame taking value between 0 to 3.14. You can plot the value using rqt_plot.
+
+```
+rqt_plot /hydrodynamics/current_velocity/twist/linear
+```
+
+Also, it can be manipulated including noise with Gauss-Markov model.
+
+```
+rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 0.0, mu: 0.0}"
+rosservice call /hydrodynamics/set_current_horz_angle_model "{mean: -0.8, min: -1.0, max: 0.0, noise: 0.0, mu: 0.0}"
+rosservice call /hydrodynamics/set_current_vert_angle_model "{mean: 0.2, min: 0.0, max: 0.3, noise: 0.0, mu: 0.0}"
+```
 
 
 ### References
