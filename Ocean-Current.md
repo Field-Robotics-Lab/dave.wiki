@@ -144,6 +144,14 @@ rosservice call /hydrodynamics/set_current_horz_angle_model "{mean: -0.8, min: -
 rosservice call /hydrodynamics/set_current_vert_angle_model "{mean: 0.2, min: 0.0, max: 0.3, noise: 0.0, mu: 0.0}"
 ```
 
+Also, there are other methods to control ocean currents with specific time period using the following commands.
+```
+roslaunch uuv_control_utils set_timed_current_perturbation.launch starting_time:=0.0 end_time:=10.0 current_vel:=1.0 horizontal_angle:=10.0 vertical_angle:=30
+```
+here, the units of angles are in degrees.
+
+
+
 
 ***
 
