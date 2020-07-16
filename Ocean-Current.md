@@ -1,7 +1,7 @@
 Here we examine how ocean current is implemented. The ocean current plugin is inherited from UUV simulator. It is integrated with current velocity update function of vehicles at each frame. The current velocity updates incorporate Gauss-Markov model to include noise disturbances. The Gauss-Markov model is a typical model for ocean currents representations. Which is to say, the UUV simulator already has simple ocean current model implemented if mean velocity and direction is given at world SDF file. This document is to help understand its capabilities, possible further developments and provide tutorials for manipulations.
 
 # Background
-## Gauss-Markov model for ocean current velocity and disturbances [^Fossen]
+## Gauss-Markov model for ocean current velocity and disturbances [1]
 The ocean current velocity <img src="https://render.githubusercontent.com/render/math?math=\textbf{V}_{oceam}"> is expressed in function of magnitude, horizontal angle and vertical angle. And can be modelled using a first-order Gauss-Markov process:
 
 <p align="center">
@@ -108,4 +108,4 @@ here, the _var_ decreases according to value of <img src="https://render.githubu
 
 
 
-[^Fossen]: [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf).
+[1]: [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf).
