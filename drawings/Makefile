@@ -7,7 +7,10 @@ drawings = \
 	ray_angle.png ray_vs_raster_angle.png ray_math_steps.png \
 	gpu_ray_raster.png gpu_ray_trace.png \
 	gpu_ray_and_raster.png gpu_raster_alignment.png gpu_ray_code_stack.png \
-	sonar_scan.png sonar_scan_settings.png sonar_scan_reflections.png
+	sonar_scan.png sonar_scan_settings.png sonar_scan_reflections.png \
+	sonar_complexity_roadmap1.png sonar_complexity_roadmap2.png \
+	sonar_complexity_roadmap3.png sonar_complexity_roadmap4.png \
+	sonar_complexity_roadmap5.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
