@@ -1,7 +1,7 @@
 # Overview
 Each joint of the manipulator arm has a force-torque (FT) sensor. Each of those sensors provide 6 readings: x,y,z forces and x,y,z torques. The purpose of these sensors is to provide as much feedback as possible to operators when manipulating the arm in a low visibility under-water environment.  
 ## Location of the sensors  
-For the oberon7 manipulator arm, there are <#> FT sensors located at the following joints:
+For the oberon7 manipulator arm, there are 6 FT sensors located at the following joints:
 * azimuth joint
 * shoulder joint
 * elbow joint
