@@ -23,7 +23,9 @@ roslaunch nps_uw_sensors_gazebo uw_lidar_standalone.launch
 [[images/uw_lidar_unpause.png |Standalone lidar launch, unpaused.]]
 
 # Properties
-
+* The lidar sensor covers a 30&deg; $\times$ 30&deg; sector.
+* It uses 145 simulated rays in each horizontal and vertical axis.
+* The resolution is set to 0.1 to produce 10 data points per ray, resulting in a point cloud of $1450 \times 1450$ points.
 
 # Controlling pan and tilt
 
