@@ -8,7 +8,7 @@ The `roslaunch uuv_dave uuv_dave.launch` command runs the main launch file that 
 The figure below shows the different launch and xacro files that pertains to the manipulator functionality.
 ![](https://github.com/Field-Robotics-Lab/dave/blob/predator/tutorial_pictures/oberon_manipulator_launch_xacro_hierarchy.jpg)  
 Following is a list of what each of those files do:
-* **uuv_dave.launch**: The main launch file that is called in terminal.
+* **uuv_dave.launch**: The main launch file that is called in the terminal.
   * launches the ocean world
   * launches the `upload_rexrov_predator.launch`
   * launches `joy_accel.launch` which is launches a node that enables controlling the acceleration of the UUV.
@@ -19,7 +19,7 @@ Following is a list of what each of those files do:
   * loads the params in `robot_config.yaml` into rosparam.
 * **rexrov_oberon7.xacro**: Root of the xacro chain that defines the rexrov and the oberon7.
 * **robot_config.yaml**: A file that contains parameters that are loaded into rosparam. These params include the names of the joints and the initial angles of these joints.
-* **obeorn7_default.xacro**: Root of the xacro chain that defines the oberon7. It includes both the gazebo 
+* **obeorn7_default.xacro**: Root of the xacro chain that defines the oberon7. It includes both the gazebo (TODO)
 * **serial_arm.xacro**: Defines the macro `oberon7_serial_arm` that defines the links and joints of the oberon7 arm. 
 * **serial_arm.gazebo.xacro**: Contains the gazebo elements of the links and joints defined in the serial_arm.xacro.
 * **parameters/serial_arm.xacro**: Contains link parameters that are used in the `serial_arm.xacro` file.
