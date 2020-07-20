@@ -23,13 +23,35 @@ roslaunch nps_uw_sensors_gazebo uw_lidar_standalone.launch
 [[images/uw_lidar_unpause.png |Standalone lidar launch, unpaused.]]
 
 # Properties
-* The lidar sensor covers a 30&deg; $\times$ 30&deg; sector.
+The 3D underwater Lidar sensor has the following properties by default:
+
+* The lidar sensor covers a 30&deg; x 30&deg; sector.
 * It uses 145 simulated rays in each horizontal and vertical axis.
-* The resolution is set to 0.1 to produce 10 data points per ray, resulting in a point cloud of $1450 \times 1450$ points.
+* The resolution is set to 0.1 to produce 10 data points per ray, resulting in a point cloud of 1450 x 1450 points.
+* The default range is set to a maximum of 20 meters
+
+# ROS topics
+The sensor outputs point cloud data to the following ROS topic: 
+```
+/nps_gazebo_ros_uw/pulse_lidar/points
+```
+
+The plugin also publishes the following topics which are used to control the sensor stand (see Controlling pan and tilt, below):
+```
+/nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd
+/nps_gazebo_ros_static_lidar_robot/lidar_tilt_cmd
+```
+
+## Visualizing with rviz
 
 # Controlling pan and tilt
 
-### rviz
+## From sdf
 
-## Visual Model
-
+## With rospub
+```
+rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd std_msgs/Float32 -- 3.14
+```
+```
+rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_tilt_cmd std_msgs/Float32 -- 0.1
+```
