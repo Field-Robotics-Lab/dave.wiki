@@ -59,6 +59,7 @@ A basic rviz configuration for visualizing the plugin point cloud data is saved 
     ```
 If successful, RViz should launch a separate window that looks something like this:
 
+[[images/rviz_uw_lidar.png |Standalone lidar RViz visualization.]]
 
 # Controlling pan and tilt
 
