@@ -62,6 +62,7 @@ If successful, RViz should launch a separate window that looks something like th
 [[images/rviz_uw_lidar.png |Standalone lidar RViz visualization.]]
 
 # Controlling pan and tilt
+The lidar sensor is configured to scan a fixed 30&deg; x 30&deg; 3D field of view. To allow  
 
 ## From sdf
 
