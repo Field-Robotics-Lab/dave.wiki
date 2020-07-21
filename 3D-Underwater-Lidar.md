@@ -43,6 +43,20 @@ The plugin also publishes the following topics which are used to control the sen
 ```
 
 ## Visualizing with rviz
+A basic rviz configuration for visualizing the plugin point cloud data is saved under `nps_uw_sensors_gazebo/rviz/uw_lidar.rviz`. To bring up rviz with this configuration:
+1. Navigate to the root of your catkin workspace. For example:
+    ```
+    cd ~/uuv_ws/
+    ```
+1. Launch the simulation in Gazebo:
+    ```
+    roslaunch nps_uw_sensors_gazebo uw_lidar_standalone.launch
+    ```
+1. In a separate terminal, launch rviz using the uw_lidar.rviz configuration file. If you are running from the root of your catkin workspace, the command is:
+    ```
+    rosrun rviz rviz -d src/nps_uw_sensors_gazebo/rviz/uw_lidar.rviz
+    ```
+
 
 # Controlling pan and tilt
 
