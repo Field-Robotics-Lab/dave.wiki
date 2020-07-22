@@ -65,10 +65,10 @@ If successful, RViz should launch a separate window that looks something like th
 * The lidar sensor is configured to scan a fixed 30&deg; x 30&deg; 3D field of view. 
 * The sensor stand is capable of 350&deg; panning motion and 60&deg; tilt, which extends the total reachable view to 360&deg; x 90&deg;.
 * The sensor stand position is controlled through the GazeboRosPulseLidar plugin, and can be set in two ways:
-    * Statically, from the `uw_lidar_basic.world` file.
-    * Dynamically, by publishing the desired coordinate to the pan or tilt ros topics.
+    * Statically, from the `uw_lidar_basic.world` file. (Useful for setting the initial target position).
+    * Dynamically, by publishing the desired coordinate to the pan or tilt ros topics. (Useful for controlling the motion of the stand.)
 
-## Setting the position from the world file 
+## Setting the initial position from the world file 
 The initial pan and tilt position for the sensor stand, can be set using the `<pan_position>` and `<tilt_position>` elements of the GazeboRosPulseLidar plugin element in `uw_lidar_basic.world`. The relevant lines are:
 ```
 <plugin name="pulse_lidar_control" filename="libgazebo_ros_pulse_lidar_plugin.so" >
@@ -76,12 +76,26 @@ The initial pan and tilt position for the sensor stand, can be set using the `<p
   <tilt_position>0</tilt_position>
 </plugin>
 ```
-By default, the pan position is set to negative $\frac{\pi}{2}$, and the tilt is set to $0$.
+* Both values are given in radians.
+    * The pan range is -35π/36 to 35π/36.
+    * The tilt range is -π/6 to π/6.
+    * By default, the pan position is set to -π/2, and the tilt is set to $0$.
+* The pan and tilt positions are controlled by PIDs, so the specified position is treated as a target position.
+* The sensor stand will move toward the target position as soon as the simulation begins to run.
+* Changing the values in the world file will cause the sensor stand to move toward the target positions indicated by the new values.
 
 ## Setting the position dynamically
+Once the simulation is running, the target pan and tilt positions of the sensor stand can be updated dynamically by publishing the desired target value to their respective ros topics. 
+
+For example, to cause the stand to pan to 60&deg; (π/3), open a new terminal and run:
 ```
-rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd std_msgs/Float32 -- 3.14
+rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd std_msgs/Float32 -- 1.0471975512
 ```
+Similarly, to cause the sensor to tilt up 10&deg; (π/18), run: 
+
 ```
-rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_tilt_cmd std_msgs/Float32 -- 0.1
+rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_tilt_cmd std_msgs/Float32 -- 0.17453292519
 ```
+
+### Note: target position vs actual position
+The basic testing environment provided in this tutorial does not simulate the effect of being submerged in water, and no friction terms have been specified. Since the sensor is relatively massive, PIDs used to control it's position will not achieve their target perfectly for all angles. This holds particularly in the case of angles at the high and low end of the tilt range, since the controller is fighting gravity. Future improvements are planned to resolve this issue and enhance the fidelity of the simulation.
