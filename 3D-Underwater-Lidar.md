@@ -62,11 +62,23 @@ If successful, RViz should launch a separate window that looks something like th
 [[images/rviz_uw_lidar.png |Standalone lidar RViz visualization.]]
 
 # Controlling pan and tilt
-The lidar sensor is configured to scan a fixed 30&deg; x 30&deg; 3D field of view. To allow  
+* The lidar sensor is configured to scan a fixed 30&deg; x 30&deg; 3D field of view. 
+* The sensor stand is capable of 350&deg; panning motion and 60&deg; tilt, which extends the total reachable view to 360&deg; x 90&deg;.
+* The sensor stand position is controlled through the GazeboRosPulseLidar plugin, and can be set in two ways:
+    * Statically, from the `uw_lidar_basic.world` file.
+    * Dynamically, by publishing the desired coordinate to the pan or tilt ros topics.
 
-## From sdf
+## Setting the position from the world file 
+The initial pan and tilt position for the sensor stand, can be set using the `<pan_position>` and `<tilt_position>` elements of the GazeboRosPulseLidar plugin element in `uw_lidar_basic.world`. The relevant lines are:
+```
+<plugin name="pulse_lidar_control" filename="libgazebo_ros_pulse_lidar_plugin.so" >
+  <pan_position>-1.57079632679</pan_position>
+  <tilt_position>0</tilt_position>
+</plugin>
+```
+By default, the pan position is set to negative $\frac{\pi}{2}$, and the tilt is set to $0$.
 
-## With rospub
+## Setting the position dynamically
 ```
 rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd std_msgs/Float32 -- 3.14
 ```
