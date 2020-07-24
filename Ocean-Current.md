@@ -57,7 +57,7 @@ The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eac
     </plugin>
 ```
 
-here, library file ***libuuv_underwater_current_ros_plugin.so*** is loaded with ***namespace 'hydrodynamic'*** to apply for every model included in the world with ***constant_current*** topic. (The namespace can also be specified to each 'model'. This might be useful if each model requires different noise)
+here, library file ***libuuv_underwater_current_ros_plugin.so*** is loaded with ***namespace 'hydrodynamic'*** to apply to every model included in the world with ***constant_current*** topic. (The namespace can also be specified to each 'model'. This might be useful if each model requires different noise.)  All models that are to be affected by current must incorporate the ***libuuv_underwater_object_ros_plugin.so*** [model plugin](#UnderwaterObjectPlugin).
 
 
 The Load function of [UnderwaterCurrentROSPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_ros_plugins/src/UnderwaterCurrentROSPlugin.cc#40) tries to load UnderwaterCurrentPlugin at its start to load [UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc).
@@ -179,6 +179,37 @@ From : rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, mi
 To   : rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 10.0, mu: 0.0}"
 ```
 ![NoiseChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672904-a4b84c80-c7ae-11ea-9bcf-c1ca89c1ae40.png)
+
+# <a name="UnderwaterObjectPlugin"></a>Ocean current reliance on the underwater object plugin
+In order for a model to be affected by current, its SDF description must include the Underwater Object plugin (***libuuv_underwater_object_ros_plugin.so***).  The following SDF snippet corresponds to the [Revrox](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  The ***flow_velocity_topic*** element specifies the ROS topic (including namespace) to which the plugin will subscribe for current information.  Other
+elements describe the model's hydrodynamic characteristics and are documented elsewhere.
+
+
+```xml
+    <plugin name='uuv_plugin' filename='libuuv_underwater_object_ros_plugin.so'>
+      <fluid_density>1028.0</fluid_density>
+      <flow_velocity_topic>hydrodynamics/current_velocity</flow_velocity_topic>
+      <debug>0</debug>
+      <link name='rexrov/base_link'>
+        <neutrally_buoyant>0</neutrally_buoyant>
+        <volume>1.83826</volume>
+        <box>
+          <width>1.5</width>
+          <length>2.6</length>
+          <height>1.6</height>
+        </box>
+        <center_of_buoyancy>0.0 0.0 0.3</center_of_buoyancy>
+        <hydrodynamic_model>
+          <type>fossen</type>
+          <added_mass>779.79 -6.8773 -103.32 8.5426 -165.54 -7.8033 -6.8773 1222 51.29 409.44 -5.8488 62.726 -103.32 51.29 3659.9 6.1112 -386.42 10.774 8.5426 409.44 6.1112 534.9 -10.027 21.019 -165.54 -5.8488 -386.42 -10.027 842.69 -1.1162 -7.8033 62.726 10.775 21.019 -1.1162 224.32</added_mass>
+          <linear_damping>-74.82 -69.48 -728.4 -268.8 -309.77 -105</linear_damping>
+          <quadratic_damping>-748.22 -992.53 -1821.01 -672 -774.44 -523.27</quadratic_damping>
+        </hydrodynamic_model>
+      </link>
+      <robotNamespace>/rexrov/</robotNamespace>
+    </plugin>
+```
+
 ### References
 
 [1] [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf).
