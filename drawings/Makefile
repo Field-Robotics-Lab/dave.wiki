@@ -10,7 +10,8 @@ drawings = \
 	sonar_scan.png sonar_scan_settings.png sonar_scan_reflections.png \
 	sonar_complexity_roadmap1.png sonar_complexity_roadmap2.png \
 	sonar_complexity_roadmap3.png sonar_complexity_roadmap4.png \
-	sonar_complexity_roadmap5.png
+	sonar_complexity_roadmap5.png \
+	ogre_normals.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
