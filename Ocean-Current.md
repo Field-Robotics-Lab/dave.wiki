@@ -158,24 +158,27 @@ double GaussMarkovProcess::Update(double _time)
 
 ***
 
-- Change of ocean current
-
+## Change of ocean current
+Following the tutorial above:
+* set velocity, horizontal and vertical angles to 1.0, -0.8 and 0.2.
+* visualize the current velocity values using rqt_plot
+Now run the command below to alter the mean velocity:
 ```
-From : 
-rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0
-horizontal_angle: -0.8
-vertical_angle: 0.2"
-
-To   : rosservice call /hydrodynamics/set_current_velocity "velocity: 2.0"
+rosservice call /hydrodynamics/set_current_velocity "velocity: 2.0"
 ```
+You should see the change reflected in your `rqt_plot` display:
 ![VelocityChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672870-9702c700-c7ae-11ea-83c3-0f0bf63aafb1.png)
 
-
-- Adding noise
+## Changing noise parameters
+Similarly, you can dynamically alter the parameters used for generating noise. First run
 ```
-From : rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 0.0, mu: 0.0}"
-To   : rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 10.0, mu: 0.0}"
+rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 0.0, mu: 0.0}"
 ```
+to set initial noise parameters. Next, alter these by running:
+```
+rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 10.0, mu: 0.0}"
+```
+The change will register on your `rqt_plot` display. It should looks something like this:
 ![NoiseChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672904-a4b84c80-c7ae-11ea-9bcf-c1ca89c1ae40.png)
 
 # <a name="UnderwaterObjectPlugin"></a>Ocean current reliance on the underwater object plugin
