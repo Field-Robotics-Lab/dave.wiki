@@ -121,30 +121,28 @@ double GaussMarkovProcess::Update(double _time)
 ```
 
 # Tutorials
-- Start standard ocean_world world without ocean current
-```
-roslaunch uuv_dave uuv_dave.launch
-```
-- Manipulate ocean current with /hydrodynamic/current_velocity topic
-  Type following commands in another terminal.
-
-```
-rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0
-horizontal_angle: -0.8
-vertical_angle: 0.2" 
-
-or
-
-rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0"
-rosservice call /hydrodynamics/set_current_horz_angle "angle: -0.8"
-rosservice call /hydrodynamics/set_current_vert_angle "angle: 0.2"
-```
-
-By doing so, rexrov on gazebo will tart to drift. The angles are defined in Gazebo's ENU reference frame taking value between 0 to 3.14. You can plot the value using rqt_plot.
-
-```
-rqt_plot /hydrodynamics/current_velocity/twist/linear
-```
+1. Start standard ocean_world world without ocean current
+    ```
+    roslaunch uuv_dave uuv_dave.launch
+    ```
+1. To set the ocean current using the  `/hydrodynamic/current_velocity` topic, type following commands in another terminal.
+    ```
+    rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0
+    horizontal_angle: -0.8
+    vertical_angle: 0.2" 
+    ```
+    or
+    ```
+    rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0"
+    rosservice call /hydrodynamics/set_current_horz_angle "angle: -0.8"
+    rosservice call /hydrodynamics/set_current_vert_angle "angle: 0.2"
+    ```
+    After entering these commands, the REXROV vehicle will start to drift. 
+    * The angles are defined in Gazebo's ENU reference frame, within a range from 0 to 3.14.
+    * You can plot the value using rqt_plot.
+    ```
+    rqt_plot /hydrodynamics/current_velocity/twist/linear
+    ```
 
 Also, it can be manipulated including noise with Gauss-Markov model.
 
