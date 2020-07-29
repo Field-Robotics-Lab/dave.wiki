@@ -18,7 +18,7 @@ Constant ocean current
 The ocean current velocity <img src="https://render.githubusercontent.com/render/math?math=\textbf{V}_{ocean}"> is expressed as a function of magnitude, horizontal angle and vertical angle. It can be modelled using a first-order Gauss-Markov process:
 
 <p align="center">
-<img src="https://render.githubusercontent.com/render/math?math=\large \textbf{\dot{V}}_{ocean}%2B\mu \textbf{V}_{oceam}= \textbf{\omega}">
+<img src="https://render.githubusercontent.com/render/math?math=\large \textbf{\dot{V}}_{ocean}%2B\mu \textbf{V}_{ocean}= \textbf{\omega}">
 </p>
 
 
