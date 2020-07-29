@@ -6,7 +6,9 @@ This document describes the capabilities of the ocean current plugin and provide
 * The current velocity updates incorporate a Gauss-Markov model to simulate noise disturbances, which is typical for ocean current representations. 
 
 #### Current Capability: 
-Constant ocean current (definable with magnitude, horizontal angle, vertical angle, time period)
+Constant ocean current
+* Definable with magnitude, horizontal angle, vertical angle, time period.
+* "Constant" indicates that magnitude and angles remain fixed.
 
 ***
 
