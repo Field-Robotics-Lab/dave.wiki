@@ -68,7 +68,7 @@ here, library file `libuuv_underwater_current_ros_plugin.so` is loaded with `nam
 The Load function of [UnderwaterCurrentROSPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_ros_plugins/src/UnderwaterCurrentROSPlugin.cc#40) tries to load the UnderwaterCurrentPlugin when it starts ([UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc)).
 
 
-The [Load function of the UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) then invokes current velocity model variables(`currentVelModel`, `currentJorzAngleModel` and `currentVertAngleModel` which are defined as `GaussmarkovProcess` type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)). Also, it reads the "mean" values from the world SDF and assigns them to the `var` attribute of the corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). Finally, it connect its update function to the world update event to run following:
+The [Load function of the UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) then invokes current velocity model variables(`currentVelModel`, `currentHorzAngleModel` and `currentVertAngleModel` which are defined as `GaussmarkovProcess` type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)). Also, it reads the "mean" values from the world SDF and assigns them to the `var` attribute of the corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). Finally, it connect its update function to the world update event and runs the following:
 
 
 ```c++
@@ -99,9 +99,9 @@ void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
 }
 ```
 
-here, at each simulation time, the current velocity model variables(***currentVelModel, currentJorzAngleModel and currentVertAngleModel***) are updated and ***currentVelocity*** is calculated in the NED frame to be published.
+here, at each simulation time, the current velocity model variables(`currentVelModel`, `currentHorzAngleModel` and `currentVertAngleModel`) are updated and `currentVelocity` is calculated in the NED frame to be published.
 
-The ***GaussmarkovProcess*** type variable is updated with the following code lines which straightforward interpretation of the model. With max/min boundings and noise defined at world SDF.
+Lastly, the `GaussmarkovProcess` type variable is updated in the following lines which implement a straightforward interpretation of the model. The max/min bounds and noise are defined in the world SDF.
 
 
 ```c++
