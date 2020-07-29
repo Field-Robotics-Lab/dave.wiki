@@ -22,7 +22,7 @@ The ocean current velocity <img src="https://render.githubusercontent.com/render
 </p>
 
 
-where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega}"> is random noise and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu} \geq 0"> (typically zero) is constant. The constant ocean current refers to a fixed magnitude and incident angles. 
+where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega}"> is random noise and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu} \geq 0"> (typically zero) is constant.
 
 
 ## Implementation in UUV simulator codes
