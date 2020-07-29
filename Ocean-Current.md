@@ -181,9 +181,11 @@ rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0,
 The change will register on your `rqt_plot` display. It should looks something like this:
 ![NoiseChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672904-a4b84c80-c7ae-11ea-9bcf-c1ca89c1ae40.png)
 
-# <a name="UnderwaterObjectPlugin"></a>Ocean current reliance on the underwater object plugin
-In order for a model to be affected by current, its SDF description must include the Underwater Object plugin (***libuuv_underwater_object_ros_plugin.so***).  The following SDF snippet corresponds to the [Revrox](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  The ***flow_velocity_topic*** element specifies the ROS topic (including namespace) to which the plugin will subscribe for current information.  Other
-elements describe the model's hydrodynamic characteristics and are documented elsewhere.
+# <a name="UnderwaterObjectPlugin"></a>Note: Ocean current relies on the underwater object plugin
+* In order for a model to be affected by current, its SDF description must include the Underwater Object plugin (`libuuv_underwater_object_ros_plugin.so`).  
+* The following SDF snippet corresponds to the [Revrox](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  
+* The `flow_velocity_topic` element specifies the ROS topic (including namespace) to which the plugin will subscribe for current information.  
+* Other elements describe the model's hydrodynamic characteristics and are documented elsewhere.
 
 
 ```xml
