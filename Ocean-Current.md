@@ -183,7 +183,7 @@ The change will register on your `rqt_plot` display. It should looks something l
 
 # <a name="UnderwaterObjectPlugin"></a>Note: Ocean current relies on the underwater object plugin
 * In order for a model to be affected by current, its SDF description must include the Underwater Object plugin (`libuuv_underwater_object_ros_plugin.so`).  
-* The following SDF snippet corresponds to the [Revrox](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  
+* The following SDF snippet corresponds to the [Rexrov](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  
 * The `flow_velocity_topic` element specifies the ROS topic (including namespace) to which the plugin will subscribe for current information.  
 * Other elements describe the model's hydrodynamic characteristics and are documented elsewhere.
 
