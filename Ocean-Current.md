@@ -127,7 +127,9 @@ double GaussMarkovProcess::Update(double _time)
     ```
 1. To set the ocean current using the  `/hydrodynamic/current_velocity` topic, type following commands in another terminal.
     ```
-    rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0 horizontal_angle: -0.8 vertical_angle: 0.2" 
+    rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0 
+    horizontal_angle: -0.8 
+    vertical_angle: 0.2" 
     ```
     or
     ```
