@@ -217,4 +217,4 @@ elements describe the model's hydrodynamic characteristics and are documented el
 
 ### References
 
-[1] [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf).
+[1] [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf). (pp. 223-4)
