@@ -62,7 +62,7 @@ The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eac
     </plugin>
 ```
 
-here, library file ***libuuv_underwater_current_ros_plugin.so*** is loaded with ***namespace 'hydrodynamic'*** to apply to every model included in the world with ***constant_current*** topic. (The namespace can also be specified to each 'model'. This might be useful if each model requires different noise.)  All models that are to be affected by current must incorporate the ***libuuv_underwater_object_ros_plugin.so*** [model plugin](#UnderwaterObjectPlugin).
+here, library file ***libuuv_underwater_current_ros_plugin.so*** is loaded with ***namespace 'hydrodynamic'*** to apply to every model included in the world with ***constant_current*** topic. (It is also possible to specify separate namespaces for each 'model'. This might be useful if each model requires different noise.)  All models that are to be affected by current must incorporate the ***libuuv_underwater_object_ros_plugin.so*** [model plugin](#UnderwaterObjectPlugin).
 
 
 The Load function of [UnderwaterCurrentROSPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_ros_plugins/src/UnderwaterCurrentROSPlugin.cc#40) tries to load UnderwaterCurrentPlugin at its start to load [UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc).
