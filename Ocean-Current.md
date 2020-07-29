@@ -1,16 +1,19 @@
-Here we examine how ocean current is implemented. The ocean current plugin is inherited from the UUV simulator. It is integrated with the current velocity update function of vehicles at each frame. The current velocity updates incorporate the Gauss-Markov model to include noise disturbances. The Gauss-Markov model is a typical model for ocean currents representations. This is to say, the UUV simulator already has a simple ocean current model implemented if mean velocity and direction are given at the world SDF file. 
+This document describes the capabilities of the ocean current plugin and provides tutorials showing how to modify its behavior.
 
-This document is to help understand its capabilities and provide tutorials for manipulations.
+* The ocean current plugin is inherited from the UUV simulator. 
+* The user must specify mean velocity and direction in the world SDF file.
+* The plugin is integrated with the current velocity update function of vehicles at each frame. 
+* The current velocity updates incorporate a Gauss-Markov model to simulate noise disturbances, which is typical for ocean current representations. 
 
-
-- Current Capability: Constant ocean current (definable with magnitude, horizontal angle, vertical angle, time period)
+#### Current Capability: 
+Constant ocean current (definable with magnitude, horizontal angle, vertical angle, time period)
 
 ***
 
 # Background
 ## Gauss-Markov model for ocean current velocity and disturbances [1]
 
-The ocean current velocity <img src="https://render.githubusercontent.com/render/math?math=\textbf{V}_{oceam}"> is expressed in function of magnitude, horizontal angle and vertical angle. And can be modelled using a first-order Gauss-Markov process:
+The ocean current velocity <img src="https://render.githubusercontent.com/render/math?math=\textbf{V}_{oceam}"> is expressed as a function of magnitude, horizontal angle and vertical angle. It can be modelled using a first-order Gauss-Markov process:
 
 <p align="center">
 <img src="https://render.githubusercontent.com/render/math?math=\large \textbf{\dot{V}}_{ocean}%2B\mu \textbf{V}_{oceam}= \textbf{\omega}">
