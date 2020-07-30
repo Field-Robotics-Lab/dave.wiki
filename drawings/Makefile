@@ -11,7 +11,8 @@ drawings = \
 	sonar_complexity_roadmap1.png sonar_complexity_roadmap2.png \
 	sonar_complexity_roadmap3.png sonar_complexity_roadmap4.png \
 	sonar_complexity_roadmap5.png \
-	ogre_normals.png
+	ogre_normals.png \
+	sonar_python.png
 
 .SUFFIXES: .svg .pdf
 .SUFFIXES: .svg .png
