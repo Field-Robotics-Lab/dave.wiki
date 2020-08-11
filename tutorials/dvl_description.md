@@ -283,7 +283,8 @@ The sensor with which the plugin is associated must be attached to a model link 
 ```
 
 The sensor and plugins are specified in a `sensor` element that describes the DVL's characteristics.  The sensor implementation requires the plugin from the example---it will not function properly (i.e., at all) if any other plugin filename is specified.
-```xml <a name="whoi_dvl_element"/>
+<a name="whoi_dvl_element"/>
+```xml
 <!-- Gazebo model plugin specification with Teledyne WHN parameters -->
 <gazebo reference="dvl_link">
   <sensor name="dvl_sensor" type="dsros_dvl">
