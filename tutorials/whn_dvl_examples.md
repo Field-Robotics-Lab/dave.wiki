@@ -43,7 +43,7 @@ The `uuvsim_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by
 
 [[/tutorials/images/standalone_whn_startup.png|Standalone WHN600 DVL at simulation startup]]
 
-After approximately 10 seconds, the DVL will begin moving in a descending left-hand square.  It will continue with this pattern until impacting the bottom.  During its descent, the DVL sonar beam visualization will indicate its perceived height above the bottom.
+After approximately 10 seconds, the DVL will begin moving in a descending left-handed octagon pattern.  It will continue with this pattern until impacting the bottom.  During its descent, the DVL sonar beam visualization will indicate its perceived height above the bottom.
 
 [[/tutorials/images/standalone_whn_running.png|Standalone WHN600 DVL during simulation run]]
 
@@ -166,7 +166,7 @@ In addition, the package contains an SDF model and Xacro macros for use in imple
 #### Launch and Operation
 The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `nps_uw_sensors_gazebo/uuv_dave_ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
 
-After approximately 10 seconds, the model will begin a descending left hand square as with UUV Simulator plugin standalone demonstration.  The simulation will proceed as depicted in the figures above except that the individual sonar beams will not be visible.
+After approximately 10 seconds, the model will begin a descending left handed octagon pattern as with UUV Simulator plugin standalone demonstration.  The simulation will proceed as depicted in the figures above except that the individual sonar beams will not be visible.
 
 Available launch arguments are the same as described for previous launch files.
 
@@ -204,7 +204,7 @@ The DVL plugin only provides a water tracking solution when a bottom tracking so
 #### Launch and Operation
 The `whoi_teledyne_whn.launch` file uses macros from a Xacro file to generate a WHN600 DVL model mounted on a simple medium-sized "UUV".  The cylindrical UUV is 4 meters in length, 1 meter in diameter, and has a mass or 200 kilograms.  As with the standalone DVL example, the model is not within the world's camera field of view, but the it is located just below the water's surface near the model's center.
 
-After approximately 10 seconds, the UUVwill begin moving in a descending left-hand turn.  It will continue with this pattern until impacting the bottom.  Individual DVL sonar beams are not visible.
+After approximately 10 seconds, the UUV will begin moving in a descending left-hand turn.  It will continue with this pattern until impacting the bottom.  Individual DVL sonar beams are not visible.
 
 Launch arguments and relevant ROS topics are the same as with the standalone WHN600 example.
 
