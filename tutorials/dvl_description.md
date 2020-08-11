@@ -238,7 +238,7 @@ Each time the model is updated, the DVL velocity is derived by adding Gaussian n
 
 ## Implementation
 
-The WHOI DSL environment DVL plugin is implemented as a Gazebo [sensor plugin](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1SensorPlugin.html) that is associated with a custom Gazebo [sensor](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1sensors_1_1Sensor.html).  Velocity information is derived by calculating a least squares solution (singular value decomposition) to a 4x3 matrix of noisy linear velocities for 4 DVL sonar beams.  The plugin adds noise to noise-free beam-specific velocity values provided by the Gazebo DVL sensor.
+The WHOI DSL environment is externally maintained as a Bitbucket repository and requires both the [ds_sim](https://bitbucket.org/whoidsl/ds_sim/src/master/) and [ds_msgs](https://bitbucket.org/whoidsl/ds_msgs/src/master/) repositories.  NPS-maintained copies of these repositories are provided on the [Field-Robotics-Lab Github site](https://github.com/Field-Robotics-Lab).  The WHOI DSL environment DVL plugin is implemented as a Gazebo [sensor plugin](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1SensorPlugin.html) that is associated with a custom Gazebo [sensor](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1sensors_1_1Sensor.html).  Velocity information is derived by calculating a least squares solution (singular value decomposition) to a 4x3 matrix of noisy linear velocities for 4 DVL sonar beams.  The plugin adds noise to noise-free beam-specific velocity values provided by the Gazebo DVL sensor.
 
 See [whn_dvl_examples](https://github.com/Field-Robotics-Lab/dave/wiki/whn_dvl_examples) for a complete description of the plugin's use including working examples.
 
@@ -283,7 +283,7 @@ The sensor with which the plugin is associated must be attached to a model link 
 ```
 
 The sensor and plugins are specified in a `sensor` element that describes the DVL's characteristics.  The sensor implementation requires the plugin from the example---it will not function properly (i.e., at all) if any other plugin filename is specified.
-```xml
+```xml <a name="whoi_dvl_element"/>
 <!-- Gazebo model plugin specification with Teledyne WHN parameters -->
 <gazebo reference="dvl_link">
   <sensor name="dvl_sensor" type="dsros_dvl">
@@ -341,7 +341,7 @@ The topic names can be described in the plugin SDF or URDF.  For this example, w
 
 The following ROS messages from the `ds_sensor_msgs` package are published by the DVL plugin:
 
-#### Dvl
+#### <a name="whoi_dsl_dvl_message"/>Dvl
 ```
 # Enumerations for tracking modes, coordinate frames,
 # and transducer types for use in applicable data fields
@@ -430,16 +430,31 @@ The WHOI DSL environment DVL plugin relies on a [DsrosDvlSensor](https://bitbuck
 
 Upon load, the `DsrosDvlSensor` checks for the correct plugin specification (the sensor works only with the `dsrosRosDvlSensor` from the `libdsros_ros_dvl.so` library file), sets the minimum range, maximum range, beam angles, beam field of view, bean azimuths, and "pos_z_down" values as specified in the plugin definition.  It also instantiates a `DsrosDvlBeam` object (also provided in the `libdsros_sensors.so` library) for each sonar transducer and orients it to align with the orientation and azimuth values from the plugin definition.
 
-On each update, the `DsrosDvlSensor` computes the velocity of the sensor based on the linear and rotational velocities of the link on which it is mounted and its mounting position on the link.  This value is passed to an update function for each of the individual sonar `DsrosDvlBeam` objects.  The update function uses a Gazebo [RayShape](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1physics_1_1RayShape.html) object corresponding to its beam and the physics engine to compute beam's point of intersection with the world, range to intersection, and the coresponding link.  The linear velocity of the point of intersection is computed from the linear and angular velocities of the link and the point of intersection position on the link.  Finally, the beam-specific velocity is computed as the dot product of the beam's unit vector and the relative linear velocity.  The `DsrosDvlSensor` determines a perceived velocity by computing a least-squares solution of the 4x3 matrix of individual beam linear velocities.  If any beams do not report valid values (i.e., beyond maximum or within minimum range), no overall velocity solution is provided.
+<a name="beam_velocity_calculation"/>On each update, the `DsrosDvlSensor` computes the velocity of the sensor based on the linear and rotational velocities of the link on which it is mounted and its mounting position on the link.  This value is passed to an update function for each of the individual sonar `DsrosDvlBeam` objects.  The update function uses a Gazebo [RayShape](http://osrf-distributions.s3.amazonaws.com/gazebo/api/9.0.0/classgazebo_1_1physics_1_1RayShape.html) object corresponding to its beam and the physics engine to compute beam's point of intersection with the world, range to intersection, and the coresponding link.  The linear velocity of the point of intersection is computed from the linear and angular velocities of the link and the point of intersection position on the link.  Finally, the beam-specific velocity is computed as the dot product of the beam's unit vector and the relative linear velocity.  The `DsrosDvlSensor` determines a perceived velocity by computing a least-squares solution of the 4x3 matrix of individual beam linear velocities.  If any beams do not report valid values (i.e., beyond maximum or within minimum range), no overall velocity solution is provided.
 
 Upon load, the `dsrosRosDvlSensor` plugin advertises for publication to the DVL sensor information, ranges, and point cloud topics.  Upon each update, it obtains the individual sonar beam velocities from the `DsrosDvlSensor` and adds Gaussian noise as specified in the model.  It then computes an "observed" linear velocity vector as a least squares solution of the 4x3 matrix of noise-inclusive individual beam linear velocities.  Sensed altitude is computed as the average of z-component (sensor frame) of the valid individual beam ranges.  If there are subscribers to the DVL sensor ROS topic, the `ds_sensor_msgs/Dvl` message is published.  Similarly, if there are subscribers to the ranges and/or point cloud topics, the `ds_sensor_msgs/Ranges3D` and/or `geometry_msgs/PointCloud` messages are published as well.
 
+### <a name="water_tracking_implementation"/>Water Tracking
+
+DVL water tracking has been implemented in the WHOI DSL Gazebo sensor and plugin and ROS plugin in the `nps_dev` branch of the NPS-maintained [repository](git@github.com:Field-Robotics-Lab/ds_sim.git) (origin repository pull request pending).  Water tracking combines vehicle velocity, ocean current, and water-track-specific noise to provide a realistic water tracking solution when bottom tracking is not available.
+
+Water tracking characteristics are specified in the following elements that are included in the URDF or SDF [DVL plugin element](#whoi_dvl_element).  All elements are optional with default values as specified.
+```xml
+<enableWaterTrack>1</enableWaterTrack>  <!-- Default to false (0) -->
+<ocean_current_topic>hydrodynamics/current_velocity</ocean_current_topic>  <!-- Gazebo topic--default shown -->
+<gaussianNoiseBeamWtrVel>0.0075</gaussianNoiseBeamWtrVel> <!-- Default 2X bottom track noise -->
+```
+
+Water tracking is provided only when a bottom tracking solution is not available due to the sensor's altitude above the bottom.  The use of water tracking is indicated in the ROS [ds_sensor_msgs/Dvl](#whoi_dsl_dvl_message) message `velocity_mode` field where 1 indicates bottom tracking and 2 indicates water tracking.
+
+Current-aware water tracking is compatible with the UUV Simulator [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current) (or any Gazebo plugin that publishes to the ocean current topic).  The plugin subscribes to the specified ocean current topic and interprets received `gazebo::msgs::Vector3d` messages as a current velocity vector in Gazebo's ENU frame.
+
+The Gazebo sensor computes "velocity through the water" by subtracting ocean current velocity from the velocity of the link to which the DVL is attached.  This velocity is used to compute individual velocities for all DVL beams as in the [bottom tracking implementation](#beam_velocity_calculation).  Error-free velocity through the water is computed as a least-squares solution of the 4x3 matrix of individual beam linear water velocities.  Noise as specified in the plugin's SDF element is added to the sensor's water velocity solution by the ROS plugin prior to publication to the DVL ROS topic.
+
 ## Fidelity Gaps and Suggestions for Improvement
 
-* **Bottom Tracking Only**:  DVLs can base their velocity solutions on either bottom tracking or water tracking (or mixed which uses bottom tracking if available and water tracking if not).  The sensor and plugin, however, only provide bottom tracking (implemented as described above), and provides no velocity solution if any sonars are out of range.
 * **Single Ping versus Long Term Velocity Solution**:  The plugin model computes only "single ping" velocities, whereas modeled DVLs provide both single ping and long term velocities.  Implementation of a Kalman filter incorporating published single-ping and long-term solution error values will improve the model's fidelity.
 * **Fixed Noise (Error) Variance**:  The plugin adds Gaussian noise to the noise-free velocity values based on a fixed (model-specified) standard deviation.  Vendor-provide error values for all modeled DVLs specify noise as a percentage of the velocity.
-* **Individual Sonar Beam Velocities Not Reported**:  Beam-specific relative velocities are calculated by the `DsrosDvlSensor` for each sonar beam but are not included in the published ROS message (despite the existence of the appropriate field in the `ds_sensor_msgs/Dvl` message).
 * **Hard Coded Sensed Altitude Calculation**:  The calculated altitude is computed as the average of the valid individual beam-specific altitudes.  Individual beam altitudes are computed as `range * cos(pi/6)` regardless of the actual vertical orientation.  The induced error is fairly small (typical beam orientations range from 25 to 30 degrees from vertical), but the actual orientation is available making this a fairly straight forward fix.
-* **Reported Velocity Orientation**:  The course of the velocity computed velocity vector is calculated as `atan2(x', y')`.  This makes sense for an ENU-oriented frame.  For a NED-oriented frame, it does not.  Further, if the velocity is reported in sensor or robot body-fixed Forward-Right-Down frame it makes even less sense (in the [tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/whn_dvl_examples) examples, foward motion is reported as a course of 90 degrees).
+* **Reported Velocity Orientation**:  The course of the velocity computed velocity vector is calculated as `atan2(x', y')`.  This makes sense for the Gazebo ENU-oriented frame.  For a NED-oriented frame, it does not.  Further, if the velocity is reported in sensor or robot body-fixed Forward-Right-Down frame it makes even less sense (in the [tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/whn_dvl_examples) examples, foward motion is reported as a course of 90 degrees).
 * **No Current Profiling**:  In addition to providing velocity information, DVLs are usually capable of calculating a current profile (i.e., current speed and direction for user-specified layer widths).  The plugin, however, does not have this capability.  This would probably be a difficult capability to add since it would require interaction with a current plugin that may or may not provide for variation with depth.
