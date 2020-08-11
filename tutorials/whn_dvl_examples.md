@@ -43,7 +43,7 @@ The `uuvsim_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by
 
 [[/tutorials/images/standalone_whn_startup.png|Standalone WHN600 DVL at simulation startup]]
 
-After approximately 10 seconds, the DVL will begin moving in a descending left-hand turn.  It will continue with this pattern until impacting the bottom.  During its descent, the DVL sonar beam visualization will indicate its perceived height above the bottom.
+After approximately 10 seconds, the DVL will begin moving in a descending left-hand square.  It will continue with this pattern until impacting the bottom.  During its descent, the DVL sonar beam visualization will indicate its perceived height above the bottom.
 
 [[/tutorials/images/standalone_whn_running.png|Standalone WHN600 DVL during simulation run]]
 
@@ -166,7 +166,7 @@ In addition, the package contains an SDF model and Xacro macros for use in imple
 #### Launch and Operation
 The `whoi_teledyne_whn_standalone.launch` file instantiates a Gazebo world (by default, the `nps_uw_sensors_gazebo/uuv_dave_ocean_waves_watch_whoi_dvl.world`) containing a single Teledyne DVL attached to a dimensionless link (the DVL is not within the world's camera field of view, but the it is located just below the water's surface near the model's center).
 
-After approximately 10 seconds, the model will begin a descending left hand circle as with UUV Simulator plugin standalone demonstration.  The simulation will proceed as depicted in the figures above except that the individual sonar beams will not be visible.
+After approximately 10 seconds, the model will begin a descending left hand square as with UUV Simulator plugin standalone demonstration.  The simulation will proceed as depicted in the figures above except that the individual sonar beams will not be visible.
 
 Available launch arguments are the same as described for previous launch files.
 
@@ -182,6 +182,22 @@ The following ROS topics are relevant:
 Unlike the UUV Simulator plugin, the WHOI model does not rely on externally generated transforms to function properly.  Rather, it relies on a custom Gazebo sensor.  This implementation obviates the requirement for `joint_state_publisher` or `robot_state_publisher` nodes.  Further, this implementation allows the DVL model to be included in the world file as SDF rather than spawned dynamically using URDF, so the `spawn_whn` node is also not required.  An `apply_velocity` node is used to move the model through the world.
 
 See launch file for additional information regarding parameters and arguments (including the Gazebo parameters for inclusion of the `ds_sim` DVL sensor).
+
+#### <a name="whoi_water_tracking"/>Water Tracking
+
+Current-affected water tracking can be tested and observed using this launch file if the `nps_dev` branch of the NPS-maintained [ds_sim repository](https://github.com/Field-Robotics-Lab/ds_sim) is used (origin repository pull request pending).  The water tracking implementation is described in the [DVL description](https://github.com/Field-Robotics-Lab/dave/wiki/dvl_description#water_tracking_implementation) wiki.  The default water tracking characteristics noted in the wiki are utilized here.
+
+Water tracking utilizes `gazebo::msgs::vector3D` messages published to a Gazebo `ocean current topic`.  The Gazebo world utilized by the `whoi_teledyne_whn_standalone.launch` incorporates the UUV Simulator [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current) for this purpose.
+
+After launch `rqt_graph` can be used to plot vehicle velocity, current velocity, and the DVL's water tracking solution:
+```
+rqt_plot /dvl/dvl/velocity/x /dvl/dvl/velocity/y /gazebo/model_states/twist[3]/linear/x /gazebo/model_states/twist[3]/linear/y /hydrodynamics/current_velocity/twist/linear/x /hydrodynamics/current_velocity/twist/linear/y
+```
+The ocean current velocity is set to 0 at launch, so vehicle velocity and the DVL solution will be aligned.  Current can be arbitrarily reset using ROS services as described in [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current).  After changing the current the plotted DVL solution diverge from the vehicle's actual velocity according to the difference between vehicle and current velocities (vehicle velocity is externally controlled for this demonstration and will be unaffected).  The following plot was obtained with a current velocity of 0.5 meters per second at a horizontal angle of 0.8 and vertical angle of 0.0.
+
+[[/tutorials/images/dvl_velocity_plot.png |DVL current-affected water track solution plotted using rqt_graph]]
+
+The DVL plugin only provides a water tracking solution when a bottom tracking solution is unavailable.  With this launch file, the vehicle is near enough to the surface that the bottom is beyond the range of the DVL beams.  When the vehicle's descent brings it close enough to the bottom, the solution will automatically switch from water tracking to bottom tracking.  This will be noted in `rqt_plot` by alignment of the vehicle velocity and DVL solution and in the published `ds_sensor_msgs/Dvl` message `velocity_mode` field (1 indicates bottom tracking, 2 indicates water tracking).
 
 ### whoi\_teledyne\_whn.launch
 
@@ -199,7 +215,9 @@ Launching ROS with the `whoi_teledyne_whn.launch` file invokes all of the ROS no
 [[/tutorials/images/whoi_dvl_rviz.png |RViz visualization of WHOI DSL DVL plugin configuration]]
 
 The RViz visualization does not provide any sensed information, but the displayed point cloud can be used to verify the correct placement and orientation of the DVL on the robot.  See `rviz/whoi_teledyne_dvl.rviz` file for specific configuration.
- 
+
+Water tracking can be tested and observed with this macro as [previously described](#whoi_water_tracking).
+
 ### WHOI DSL Models and Macros
 #### Teledyne WHN (`models/teledyne_whn_whoi/model.sdf`)
 The `teledyne whn_whoi` model is a self-contained implementation of the Teledyne WND600 DVL using the WHOI plugin in SDF format.  This model can be included in any SDF world and connected to a robot in that world through a joint connecting the model's `dvl_base_link` to the robot's base link.  Because the WHOI DSL environment implements a custom Gazebo DVL sensor rather than relying on embedded Ray sensors, this model's plugin does not require access to externally generated transforms and will work as is (this model is loaded into the world file for the `whoi_teledyne_whn_standalone.launch` demo).
