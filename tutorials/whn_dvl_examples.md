@@ -149,7 +149,7 @@ The WHOI Deep Submergence Lab (DSL) environment plugins require the `ds_sim` and
 
 The `nps_uw_sensors_gazebo` package contains two launch files that can be run independently to launch DVL models utilizing the WHOI DVL plugin.  These launch files function similarly to those launching the UUV Simulator plugin models and can be executed with the following commands:
 
-```
+```<a name="whoi_standalone_launch/>
 roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn_standalone.launch
 ```
 OR
@@ -185,9 +185,9 @@ See launch file for additional information regarding parameters and arguments (i
 
 #### <a name="whoi_water_tracking"/>Water Tracking
 
-Current-affected water tracking can be tested and observed using this launch file if the `nps_dev` branch of the NPS-maintained [ds_sim repository](https://github.com/Field-Robotics-Lab/ds_sim) is used (origin repository pull request pending).  The water tracking implementation is described in the [DVL description](https://github.com/Field-Robotics-Lab/dave/wiki/dvl_description#water_tracking_implementation) wiki.  The default water tracking characteristics noted in the wiki are utilized here.
+Current-affected water tracking can be tested and observed using the [`whoi_teledyne_whn_standalone.launch`](#whoi_standalone_launch) file if the `nps_dev` branch of the NPS-maintained [ds_sim repository](https://github.com/Field-Robotics-Lab/ds_sim) is used (origin repository pull request pending).  The water tracking implementation is described in the [DVL description](https://github.com/Field-Robotics-Lab/dave/wiki/dvl_description#water_tracking_implementation) wiki.  The default water tracking characteristics noted in the wiki are utilized here.
 
-Water tracking utilizes `gazebo::msgs::vector3D` messages published to a Gazebo `ocean current topic`.  The Gazebo world utilized by the `whoi_teledyne_whn_standalone.launch` incorporates the UUV Simulator [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current) for this purpose.
+Water tracking utilizes `gazebo::msgs::vector3D` messages published to a Gazebo `ocean current topic`.  The Gazebo world invoked by `whoi_teledyne_whn_standalone.launch` incorporates the UUV Simulator [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current) for this purpose.
 
 After launch `rqt_graph` can be used to plot vehicle velocity, current velocity, and the DVL's water tracking solution:
 ```
