@@ -1,5 +1,6 @@
+The dave repository includes scripts for creating a Docker container that can be used to develop and run the dave simulation software. In this setup, the required functionality is divided between the host and the Docker container as follows:
 
-Notes on running DAVE UUV Simulator in docker.
+This approach has the advantage of providing a clean, isolated and consistent runtime environment for running and testing the simulation. 
 
 ## Host setup
 
