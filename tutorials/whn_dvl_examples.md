@@ -148,7 +148,7 @@ The following Xacro files are provided for the generation of URDF UUV Simulator 
 The WHOI Deep Submergence Lab (DSL) environment plugins require the `ds_sim` and `ds_msgs` ROS packages, both of which are available at https://bitbucket.org/whoidsl/. 
 
 The `nps_uw_sensors_gazebo` package contains two launch files that can be run independently to launch DVL models utilizing the WHOI DVL plugin.  These launch files function similarly to those launching the UUV Simulator plugin models and can be executed with the following commands:
-
+<a name="whoi_standalone_launch"/>
 ```
 roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn_standalone.launch
 ```
