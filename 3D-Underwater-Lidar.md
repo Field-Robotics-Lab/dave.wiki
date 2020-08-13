@@ -53,7 +53,7 @@ A basic rviz configuration for visualizing the plugin point cloud data is saved 
     roslaunch nps_uw_sensors_gazebo uw_lidar_standalone.launch
     ```
 1. Unpause the simulation to begin generating point cloud data.
-1. In a separate terminal, launch RViz using the uw_lidar.rviz configuration file. If you are running from the root of your catkin workspace, the command is:
+1. In a separate terminal, launch RViz using the uw_lidar.rviz configuration file. From the root of your catkin workspace, run:
     ```
     rosrun rviz rviz -d src/nps_uw_sensors_gazebo/rviz/uw_lidar.rviz
     ```
