@@ -79,7 +79,7 @@ The initial pan and tilt position for the sensor stand, can be set using the `<p
 * Both values are given in radians.
     * The pan range is -35π/36 to 35π/36.
     * The tilt range is -π/6 to π/6.
-    * By default, the pan position is set to -π/2, and the tilt is set to $0$.
+    * By default, the pan position is set to -π/2, and the tilt is set to 0.
 * The pan and tilt positions are controlled by PIDs, so the specified position is treated as a target position.
 * The sensor stand will move toward the target position as soon as the simulation begins to run.
 * Changing the values in the world file will cause the sensor stand to move toward the target positions indicated by the new values.
