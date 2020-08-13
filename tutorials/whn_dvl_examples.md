@@ -149,8 +149,8 @@ The WHOI Deep Submergence Lab (DSL) environment plugins require the `ds_sim` and
 
 The `nps_uw_sensors_gazebo` package contains two launch files that can be run independently to launch DVL models utilizing the WHOI DVL plugin.  These launch files function similarly to those launching the UUV Simulator plugin models and can be executed with the following commands:
 
-```<a name="whoi_standalone_launch/>
-roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn_standalone.launch
+```
+<a name="whoi_standalone_launch/>roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn_standalone.launch
 ```
 OR
 ```
