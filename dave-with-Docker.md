@@ -1,6 +1,10 @@
 The dave repository includes scripts for creating a Docker container that can be used to develop and run the dave simulation software. In this setup, the required functionality is divided between the host and the Docker container as follows:
+* All required software dependencies are installed in the container.
+* The simulation is run from inside the container.
+* Source repositories live on the host and are mounted into the container.
+* Source can be edited and version control can be managed from either the container or the host.
 
-This approach has the advantage of providing a clean, isolated and consistent runtime environment for running and testing the simulation. 
+This approach has the advantage of providing a clean, isolated, portable and consistent runtime environment for running and testing the simulation, while remaining compatible with most choices of development tools.  
 
 ## Host setup
 
