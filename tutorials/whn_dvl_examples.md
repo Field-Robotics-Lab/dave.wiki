@@ -213,6 +213,12 @@ vertical_angle: 0.0"
 
 The DVL plugin only provides a water tracking solution when a bottom tracking solution is unavailable.  With this launch file, the vehicle is near enough to the surface that the bottom is beyond the range of the DVL beams.  When the vehicle's descent brings it close enough to the bottom, the solution will automatically switch from water tracking to bottom tracking.  This will be noted in `rqt_plot` by alignment of the vehicle velocity and DVL solution and in the published [`ds_sensor_msgs/Dvl` message `velocity_mode` field](https://github.com/Field-Robotics-Lab/ds_msgs/blob/nps_dev/ds_sensor_msgs/msg/Dvl.msg) (1 indicates bottom tracking, 2 indicates water tracking).
 
+To verify that the transition between water-tracking and bottom-tracking happens, plot the seafloor height, dvl height and velocity_mode.
+```
+rqt_plot /gazebo/model_states/pose[2]/position/z /gazebo/model_states/pose[3]/position/z /dvl/dvl/velocity_mode
+```
+
+
 ### whoi\_teledyne\_whn.launch
 
 #### Launch and Operation
