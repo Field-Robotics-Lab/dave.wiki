@@ -185,19 +185,33 @@ See launch file for additional information regarding parameters and arguments (i
 
 #### <a name="whoi_water_tracking"/>Water Tracking
 
-Current-affected water tracking can be tested and observed using the [`whoi_teledyne_whn_standalone.launch`](#whoi_standalone_launch) file if the `nps_dev` branch of the NPS-maintained [ds_sim repository](https://github.com/Field-Robotics-Lab/ds_sim) is used (origin repository pull request pending).  The water tracking implementation is described in the [DVL description](https://github.com/Field-Robotics-Lab/dave/wiki/dvl_description#water_tracking_implementation) wiki.  The default water tracking characteristics noted in the wiki are utilized here.
+Current-affected water tracking can be tested and observed using the [`whoi_teledyne_whn_standalone.launch`](#whoi_standalone_launch) file if the `nps_dev` branch of the NPS-maintained [ds_sim repository](https://github.com/Field-Robotics-Lab/ds_sim) is used (origin repository pull request pending).  
 
-Water tracking utilizes `gazebo::msgs::vector3D` messages published to a Gazebo `ocean current topic`.  The Gazebo world invoked by `whoi_teledyne_whn_standalone.launch` incorporates the UUV Simulator [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current) for this purpose.
+```
+ roslaunch nps_uw_sensors_gazebo whoi_teledyne_whn_standalone.launch 
+```
+
+The water tracking implementation is described in the [DVL description](https://github.com/Field-Robotics-Lab/dave/wiki/dvl_description#water_tracking_implementation) wiki.  The default water tracking characteristics noted in the wiki are utilized here.
+
+Water tracking utilizes `gazebo::msgs::vector3D` messages published to a Gazebo `ocean current topic`.  This information is also published on the ROS network as on the topic `/hydrodynamics/current_velocity`.  The Gazebo world invoked by `whoi_teledyne_whn_standalone.launch` incorporates the UUV Simulator [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current) for this purpose.
 
 After launch `rqt_graph` can be used to plot vehicle velocity, current velocity, and the DVL's water tracking solution:
 ```
 rqt_plot /dvl/dvl/velocity/x /dvl/dvl/velocity/y /gazebo/model_states/twist[3]/linear/x /gazebo/model_states/twist[3]/linear/y /hydrodynamics/current_velocity/twist/linear/x /hydrodynamics/current_velocity/twist/linear/y
 ```
-The ocean current velocity is set to 0 at launch, so vehicle velocity and the DVL solution will be aligned.  Current can be arbitrarily reset using ROS services as described in [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current).  After changing the current the plotted DVL solution diverge from the vehicle's actual velocity according to the difference between vehicle and current velocities (vehicle velocity is externally controlled for this demonstration and will be unaffected).  The following plot was obtained with a current velocity of 0.5 meters per second at a horizontal angle of 0.8 and vertical angle of 0.0.
+The ocean current velocity is set to 0 at launch, so vehicle velocity and the DVL solution will be aligned.  Current can be arbitrarily reset using ROS services as described in [ocean current plugin](https://github.com/Field-Robotics-Lab/dave/wiki/Ocean-Current).  E.g.,
+
+```
+rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0 
+horizontal_angle: 0.0 
+vertical_angle: 0.0" 
+```
+
+ After changing the current the plotted DVL solution diverge from the vehicle's actual velocity according to the difference between vehicle and current velocities (vehicle velocity is externally controlled for this demonstration and will be unaffected).  The following plot was obtained with a current velocity of 0.5 meters per second at a horizontal angle of 0.8 and vertical angle of 0.0.
 
 [[/tutorials/images/dvl_velocity_plot.png |DVL current-affected water track solution plotted using rqt_graph]]
 
-The DVL plugin only provides a water tracking solution when a bottom tracking solution is unavailable.  With this launch file, the vehicle is near enough to the surface that the bottom is beyond the range of the DVL beams.  When the vehicle's descent brings it close enough to the bottom, the solution will automatically switch from water tracking to bottom tracking.  This will be noted in `rqt_plot` by alignment of the vehicle velocity and DVL solution and in the published `ds_sensor_msgs/Dvl` message `velocity_mode` field (1 indicates bottom tracking, 2 indicates water tracking).
+The DVL plugin only provides a water tracking solution when a bottom tracking solution is unavailable.  With this launch file, the vehicle is near enough to the surface that the bottom is beyond the range of the DVL beams.  When the vehicle's descent brings it close enough to the bottom, the solution will automatically switch from water tracking to bottom tracking.  This will be noted in `rqt_plot` by alignment of the vehicle velocity and DVL solution and in the published [`ds_sensor_msgs/Dvl` message `velocity_mode` field](https://github.com/Field-Robotics-Lab/ds_msgs/blob/nps_dev/ds_sensor_msgs/msg/Dvl.msg) (1 indicates bottom tracking, 2 indicates water tracking).
 
 ### whoi\_teledyne\_whn.launch
 
