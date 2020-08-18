@@ -4,7 +4,7 @@ The dave repository includes scripts for creating a Docker container that can be
 * Source repositories live on the host and are mounted into the container.
 * Source can be edited and version control can be managed from either the container or the host.
 
-This approach has the advantage of providing a clean, isolated, portable and consistent runtime environment for running and testing the simulation, while remaining compatible with most choices of development tools.  
+This approach has the advantage of providing a clean, isolated, portable and consistent runtime environment for running and testing the simulation, while remaining compatible with most choices of development tools.
 
 ## System Requirements
 * Ubuntu 18.04
@@ -19,13 +19,13 @@ To complete this section your system will need to have curl and git installed:
 ```
 sudo apt install -y curl git
 ```
-Follow the official instructions to [install docker](https://docs.docker.com/engine/install/ubuntu/) (
+Follow the official instructions to [install docker](https://docs.docker.com/engine/install/ubuntu/)
     * Verify you have version 19.03 or higher.
     * Make sure to also complete the Linux post-install instructions linked at the bottom of the page.
 * Follow instructions at the link to install [nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-docker). 
 
 ### Clone repositories
-Follow instructions here to clone the source code repositories you will work with.
+Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
 
 The docker container will mount the source directory: `~/uuv_ws/src`
 
@@ -34,8 +34,8 @@ The docker container will mount the source directory: `~/uuv_ws/src`
 This will take a bit 
 
 ```
-cd ~/uuv_ws/src/DAVE/docker/uuvsim
-./build.bash -n .
+cd ~/uuv_ws/src/dave/docker/uuvsim
+./build.bash .
 ```
 
 ## Run the container
