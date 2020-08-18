@@ -6,7 +6,13 @@ The dave repository includes scripts for creating a Docker container that can be
 
 This approach has the advantage of providing a clean, isolated, portable and consistent runtime environment for running and testing the simulation, while remaining compatible with most choices of development tools.  
 
+## System Requirements
+* Ubuntu 18.04
+* Nvidia graphics card
+    * This tutorial assumes you have an Nvidia graphics card configured to use the proprietary driver. There are many tutorials showing how to do this. Here's [one example with graphical and command-line options](linuxbabe.com/ubuntu/install-nvidia-driver-ubuntu-18-04).
+
 ## Host setup
+Before building the Docker image, you will need to install Docker, enable Nvidia support and clone the relevant source code.
 
 ### Install dependencies
 * Follow the official instructions to [install docker](https://docs.docker.com/engine/install/ubuntu/) (
