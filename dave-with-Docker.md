@@ -9,7 +9,7 @@ This approach has the advantage of providing a clean, isolated, portable and con
 ## Host setup
 
 ### Install dependencies
-Make sure you have installed curl and git.
+Make sure you have installed docker (v. 19.03 or higher) curl and git.
 
 ### Install Docker with Nvidia Support
 Follow the instructions [here to install Docker on your system](https://github.com/NVIDIA/nvidia-docker). 
