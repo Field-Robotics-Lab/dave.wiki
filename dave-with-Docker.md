@@ -8,6 +8,9 @@ This approach has the advantage of providing a clean, isolated, portable and con
 
 ## Host setup
 
+### Install Docker with Nvidia Support
+Follow the instructions [here to install Docker on your system](https://github.com/NVIDIA/nvidia-docker). 
+
 On host, clone the source repositories (uuv_simulator, uuv_manipulator, DAVE, etc.) in `~/uuv_ws/src`.  Add link here to setup instructions.
 .
 
