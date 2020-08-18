@@ -9,10 +9,14 @@ This approach has the advantage of providing a clean, isolated, portable and con
 ## Host setup
 
 ### Install dependencies
-Make sure you have [installed docker](https://docs.docker.com/engine/install/ubuntu/) (v. 19.03 or higher) curl and git.
-
-### Install Docker with Nvidia Support
-Follow the instructions [here to install Docker on your system](https://github.com/NVIDIA/nvidia-docker). 
+* Follow the official instructions to [install docker](https://docs.docker.com/engine/install/ubuntu/) (
+    * Verify you have version 19.03 or higher.
+    * Make sure to also complete the Linux post-install instructions linked at the bottom of the page.
+* Install curl and git:
+```
+sudo apt install -y curl git
+```
+* Follow instructions at the link to install [nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-docker). 
 
 On host, clone the source repositories (uuv_simulator, uuv_manipulator, DAVE, etc.) in `~/uuv_ws/src`.  Add link here to setup instructions.
 .
