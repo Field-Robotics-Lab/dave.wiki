@@ -22,30 +22,29 @@ sudo apt install -y curl git
 Follow the official instructions to [install docker](https://docs.docker.com/engine/install/ubuntu/)
     * Verify you have version 19.03 or higher.
     * Make sure to also complete the Linux post-install instructions linked at the bottom of the page.
-* Follow instructions at the link to install [nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-docker). 
+* Follow instructions at the link to install [nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-docker).
 
 ### Clone repositories
-Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
+Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host). At minimum, you will need all the repositories under Field-Robotics-Lab.
 
 The docker container will mount the source directory: `~/uuv_ws/src`
 
 ## Build docker container
 
-This will take a bit 
+Run the `build.bash` script that is located in the dave repository:
 
 ```
-cd ~/uuv_ws/src/dave/docker/uuvsim
+cd ~/uuv_ws/src/dave/docker/
 ./build.bash .
 ```
+The first time this script is run it will take a while to build the image.
 
 ## Run the container
 
 ```
-cd ~/uuv_ws/src/DAVE/docker/uuvsim
+cd ~/uuv_ws/src/dave/docker/
 ./run.bash -n uuvsim_nvidia
 ```
-
-
 
 
 Add a few more terminals
