@@ -35,16 +35,20 @@ The first time this script is run it will take a while to build the image.
 cd ~/uuv_ws/src/dave/docker/
 ./run.bash dave_nvidia
 ```
-If the container runs successfully, you should 
+If the container runs successfully, you should see some configuration messages before being dropped into a prompt as user `developer`. E.g.
+```
+developer@b4929dceab85:~$
+```
 
-Add a few more terminals
-
+## Open Additional Terminals 
+To open additional terminals with this prompt, open a new terminal on the host and run the `join.bash` script in the docker directory:
 ```
 cd ~/uuv_ws/src/dave/docker/
 ./join.bash dave_nvidia
 ```
 
-## Catkin build within the docker container
+## Build the environment
+From one of the `developer` prompts in the container, run the following:
 
 ```
 cd ~/uuv_ws
@@ -58,4 +62,4 @@ E.g.,
 ```
 roslaunch uuv_dave uuv_dave.launch
 ```
-
+Note that this launch file currently requires a controller to be connected (see issue #37).
