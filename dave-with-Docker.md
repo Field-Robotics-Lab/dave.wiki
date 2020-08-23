@@ -14,7 +14,7 @@ This approach has the advantage of providing a clean, isolated, portable and con
     mkdir -p ~/uuv_ws/src
     ```
 1. Clone repositories
-Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories). 
+    * Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories). 
     * At minimum, you will need all the repositories under Field-Robotics-Lab.
     * Repositories should be cloned into: `~/uuv_ws/src`
     * The Docker container will mount this source directory.
