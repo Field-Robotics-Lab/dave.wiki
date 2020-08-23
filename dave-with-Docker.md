@@ -7,22 +7,17 @@ The dave repository includes scripts for creating a Docker container that can be
 This approach has the advantage of providing a clean, isolated, portable and consistent runtime environment for running and testing the simulation, while remaining compatible with most choices of development tools.
 
 ## Host setup
-First, make sure your system meets [the hardware and software requirements](https://github.com/Field-Robotics-Lab/dave/wiki/System-Requirements). In particular, you will need to follow the optional instructions to install Docker and nvidia-container-toolkit.
-
-### Clone repositories
-Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host). At minimum, you will need all the repositories under Field-Robotics-Lab.
-
-### Install docker
-To complete this section your system will need to have curl and git installed:
-```
-sudo apt install -y curl git
-```
-Follow the official instructions to [install docker](https://docs.docker.com/engine/install/ubuntu/)
-    * Verify you have version 19.03 or higher.
-    * -docker).
-
-
-The docker container will mount the source directory: `~/uuv_ws/src`
+1. First, make sure your system meets [the hardware and software requirements](https://github.com/Field-Robotics-Lab/dave/wiki/System-Requirements). 
+    * **Note: You will need to follow the optional instructions to install Docker and nvidia-container-toolkit.**
+1. Create your `uuv_ws` workspace:
+    ```bash
+    mkdir -p ~/uuv_ws/src
+    ```
+1. Clone repositories
+Follow instructions [here to clone the source code repositories you will work with](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories). 
+    * At minimum, you will need all the repositories under Field-Robotics-Lab.
+    * Repositories should be cloned into: `~/uuv_ws/src`
+    * The Docker container will mount this source directory.
 
 ## Build docker container
 
