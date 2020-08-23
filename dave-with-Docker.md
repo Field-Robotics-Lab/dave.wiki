@@ -33,15 +33,15 @@ The first time this script is run it will take a while to build the image.
 
 ```
 cd ~/uuv_ws/src/dave/docker/
-./run.bash -n uuvsim_nvidia
+./run.bash dave_nvidia
 ```
-
+If the container runs successfully, you should 
 
 Add a few more terminals
 
 ```
-cd ~/uuv_ws/src/DAVE/docker/uuvsim
-./join.bash uuvsim_nvidia
+cd ~/uuv_ws/src/dave/docker/
+./join.bash dave_nvidia
 ```
 
 ## Catkin build within the docker container
