@@ -19,8 +19,8 @@ Our tutorials assume you have an Nvidia graphics card configured to use the prop
 
 ### Docker
 Running Docker is optional. If you choose to use the container-based installation instructions, the following are required:
-* [Docker v19.03 or higher](https://docs.docker.com/engine/install/ubuntu/)
-* [nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-docker)
+* Docker v19.03 or higher ([installation instructions](https://docs.docker.com/engine/install/ubuntu/))
+* nvidia-container-toolkit([installation instructions](https://github.com/NVIDIA/nvidia-docker))
 
 ## Peripherals
 We also recommend a gamepad for testing the UUV and its arm and sensor devices. In the examples we use a Logitech F310 ([Walmart](https://www.walmart.com/ip/Logitech-F310-GamePad/16419686)).
