@@ -20,6 +20,7 @@ Our tutorials assume you have an Nvidia graphics card configured to use the prop
 ### Docker
 Running Docker is optional. If you choose to use the container-based installation instructions, the following are required:
 * Docker v19.03 or higher ([installation instructions](https://docs.docker.com/engine/install/ubuntu/))
+    * Make sure to also complete the Linux post-install instructions linked at the bottom of the page.
 * nvidia-container-toolkit ([installation instructions](https://github.com/NVIDIA/nvidia-docker))
 
 ## Peripherals
