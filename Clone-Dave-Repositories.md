@@ -2,11 +2,6 @@
 
 Project Dave consists of this repository along with other UUV components available online.  Although some of the UUV components are available as packages, we recommend that you download them from source and work with them in your own `uuv_ws` ROS workspace so that you can modify your work.
 
-Create your `uuv_ws` workspace:
-  ```bash
-  mkdir -p ~/uuv_ws/src
-  ```
-
 Clone this repository and other relevant repositories provided under Field-Robotics-Lab:
   ```bash
   cd ~/uuv_ws/src
