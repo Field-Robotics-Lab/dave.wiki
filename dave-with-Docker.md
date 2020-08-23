@@ -62,4 +62,4 @@ E.g.,
 ```
 roslaunch uuv_dave uuv_dave.launch
 ```
-Note that this launch file currently requires a controller to be connected (see issue #36).
+Note that this launch file currently requires a controller to be connected (see [issue #36](https://github.com/Field-Robotics-Lab/dave/issues/36)).
