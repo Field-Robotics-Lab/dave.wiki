@@ -5,6 +5,7 @@
 * [Panel-Manipulation](BOP-Panel-Manipulation-Mission)
 * [Vehicle Descriptions](vehicle_examples)
 * [Manipulators](Manipulator-Force-Feedback)
+* [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin)
 * Sonar
   * [WHN DVL Sonar](whn_dvl_examples)
   * [NPS GPU Ray-based FLS](NPS-Ray-based-Sonar)
