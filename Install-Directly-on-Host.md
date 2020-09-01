@@ -1,5 +1,11 @@
 # Install ROS and Gazebo
 
+## Install Dependencies
+```bash
+sudo apt update
+sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler 
+```
+
 ## Install ROS Melodic
 
 * Install ROS Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
@@ -20,10 +26,8 @@
 
 ## Install Other ROS Dependencies
 
-```
-wget 'https://raw.githubusercontent.com/bsb808/linux_setup/master/ubuntu/apt_18_ros_extras.sh'
-chmod +x apt_18_ros_extras.sh
-sudo ./apt_18_ros_extras.sh
+```bash
+sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins
 ```
 
 ## Install Gazebo 9
