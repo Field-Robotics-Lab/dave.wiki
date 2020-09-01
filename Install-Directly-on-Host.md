@@ -3,7 +3,7 @@
 ## Install Dependencies
 ```bash
 sudo apt update
-sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler     qtbase5-dev libgles2-mesa-dev
+sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler qtbase5-dev libgles2-mesa-dev
 ```
 
 ## Install ROS Melodic
