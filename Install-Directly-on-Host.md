@@ -3,7 +3,7 @@
 ## Install Dependencies
 ```bash
 sudo apt update
-sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler 
+sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler     qtbase5-dev libgles2-mesa-dev
 ```
 
 ## Install ROS Melodic
@@ -28,7 +28,9 @@ sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-
 
 ```bash
 sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins
+sudo apt upgrade libignition-math2
 ```
+Note that the manipulator arm requires the `ros-melodic-effort_controllers`
 
 ## Install Gazebo 9
 
@@ -51,31 +53,22 @@ It may be safer to use the step-by-step guidance from http://gazebosim.org/tutor
 After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
 
 ### Gazebo setup
- 
-Upgrade ignition-math:
-
-      sudo apt upgrade libignition-math2
-
-  then run Gazebo to verify that it starts:
-
-      gazebo
-
-  Verify that a supported version of gazebo is installed with
- 
-`gazebo --version`
+Run Gazebo to verify that it starts:
+```
+gazebo
+```
+Verify that a supported version of gazebo is installed with
+``` 
+gazebo --version
+```
 
 which should yield something like...
-
-`Gazebo multi-robot simulator, version 9.13.1`
-
+```
+Gazebo multi-robot simulator, version 9.13.1
+```
 ## Graphics Drivers
 
-  If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxconfig.org/how-to-install-the-nvidia-drivers-on-ubuntu-18-04-bionic-beaver-linux
-
-* Install ROS effort controllers because the manipulator arm requires `effort_controllers/JointEffortController`:
-
-      sudo apt-get install ros-melodic-effort-controllers
-
+If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxconfig.org/how-to-install-the-nvidia-drivers-on-ubuntu-18-04-bionic-beaver-linux
 
 # Install Dave and dependencies from source
 
