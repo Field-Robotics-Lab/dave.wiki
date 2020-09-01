@@ -82,6 +82,7 @@ converted gazebo model files will be saved at bathy_dave_plugin/bathymetry
 ## Video tutorial
 
 [Video tutorial link (2 min 50 sec)](https://www.youtube.com/watch?v=jxifYkoMM3w)
+
 [![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://www.youtube.com/watch?v=jxifYkoMM3w)
 
 ## How-to
