@@ -56,8 +56,10 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 * [Manipulation force feedback](Manipulator-Force-Feedback): First implementation of joint-based force feedback to enhance perception. 
 * [Retrieving a bar from the seafloor](Teleop-Bar-Retrieval): Coordinated telecoperation of vehicle and manipulator.
 
-
 ## Environmental Modeling 
+
+* [Bathymetry generation and auto spawning](Bathymetry-Plugin): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
+
 
 # Descriptions
 Descriptions of how things work, how certain aspects of the project are implemented (descriptions of the methods and techniques used by developer) or results of reverse engineering existing implementations.  May include recommendations for further work and improvements.
