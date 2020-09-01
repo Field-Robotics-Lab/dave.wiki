@@ -11,6 +11,7 @@
   * [NPS GPU Ray-based FLS](NPS-Ray-based-Sonar)
   * [FLS](fls_model_standalone)
 * [Ocean Current](Ocean-Current)
+* [Bathymetry Plugin](Bathymetry-Plugin)
 
 #### Concepts
 * [Creating Gazebo models](carlos_create_models)
