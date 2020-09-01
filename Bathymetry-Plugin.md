@@ -8,7 +8,7 @@
 ### download bathymetry source file
 ```bash
 cd bathy_dave_plugin/mkbathy
-wget 'https://www.dropbox.com/s/x3acdnnpw3ej9b4/bathymetry_source.tar.bz2?dl=1'
+wget -O bathymetry_source.tar.bz2 https://www.dropbox.com/s/x3acdnnpw3ej9b4/bathymetry_source.tar.bz2?dl=1
 tar xvfj bathymetry_source.tar.bz2
 cd ..
 ```
