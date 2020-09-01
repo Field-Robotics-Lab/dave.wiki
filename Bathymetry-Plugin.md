@@ -76,3 +76,30 @@ chmod +x mkbthy.sh
 converted gazebo model files will be saved at bathy_dave_plugin/bathymetry
 
 
+
+# Run test
+
+## Video tutorial
+
+[Video tutorial link (2 min 50 sec)](https://www.youtube.com/watch?v=jxifYkoMM3w)
+[![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://www.youtube.com/watch?v=jxifYkoMM3w)
+
+## How-to
+0. Close all running gazebo
+```bash
+pkill gzserver
+```
+1. Run gazebo with roslaunch command for bathy_dave launch file
+```bash
+roslaunch bathy_dave_plugin bathy_dave.launch
+```
+2. Run pased gazebo by clicking play button at the bottom-left of the window
+3. Wait until initial bathymetry is loaded based on the initial rexrov spawned position
+4. Zoom out to see the edge of the loaded bathymetry grid tile and the rexrov
+5. Give ocean current to move rexrov toward the edge of the grid tile
+* Run this command on new terminal
+```bash
+rosservice call /hydrodynamics/set_current_velocity "velocity: 5.0 
+horizontal_angle: 2.8 
+vertical_angle: 0.0" 
+```
