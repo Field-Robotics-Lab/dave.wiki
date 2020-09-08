@@ -20,6 +20,8 @@ Starts both Gazebo and RVIZ
 roslaunch uuv_dave uuv_gliders_hybrid_whoi.launch paused:=true
 ```
 
+[[/images/hybrid_glider.png|alt=glider]]
+
 
 ## Wave glider
 
@@ -27,5 +29,6 @@ roslaunch uuv_dave uuv_gliders_hybrid_whoi.launch paused:=true
 roslaunch uuv_dave uuv_gliders_wave_liquidrobotics.launch  paused:=true
 ```
 
+[[/images/wave_glider.png|alt=glider]]
 
 
