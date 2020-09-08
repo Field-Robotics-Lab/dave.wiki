@@ -45,6 +45,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
     * [Glider-Models](Glider-Models): Underwater and wave glider model examples.
 * [Sensor Models](tbd):  Illustration of existing sensor models.
 * [Ocean Current Models](ocean-current):  Illustration of existing ocean current models.
+* [Manipulator-Models](Manipulator-Models)
 
 ## Perception and Sensing
 
