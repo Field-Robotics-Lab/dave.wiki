@@ -42,6 +42,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 ## Models
 
 * [Vehicle Models](vehicle_examples): Visual and physical models of existing vehicle platforms.  Independent of the hydrodynamic models.
+    * [Glider-Models](Glider-Models): Underwater and wave glider model examples.
 * [Sensor Models](tbd):  Illustration of existing sensor models.
 * [Ocean Current Models](ocean-current):  Illustration of existing ocean current models.
 
