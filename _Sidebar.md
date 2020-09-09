@@ -3,7 +3,8 @@
 * [[Installation]]
 
 #### Vehicles and Manipulators
-* [Vehicle Descriptions](vehicle_examples)
+* [Vehicle Examples](vehicle_examples)
+* [Glider Models](Glider-Models)
 * [Manipulators](Manipulator-Models)
 * [Manipulator Force Feedback](Manipulator-Force-Feedback)
 
