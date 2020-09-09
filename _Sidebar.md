@@ -8,7 +8,7 @@
 
 ##### Sensors
 * USBL
-* Doppler Velocity Log
+* [Doppler Velocity Log](whn_dvl_examples)
 * [Underwater Lidar](3D-Underwater-Lidar)
 * Sonar
   * [WHN DVL Sonar](whn_dvl_examples)
