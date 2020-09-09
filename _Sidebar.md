@@ -4,7 +4,8 @@
 
 #### Vehicles and Manipulators
 * [Vehicle Descriptions](vehicle_examples)
-* [Manipulators](Manipulator-Force-Feedback)
+* [Manipulators](Manipulator-Models)
+* [Manipulator Force Feedback]((Manipulator-Force-Feedback)
 
 #### Sensors
 * USBL
