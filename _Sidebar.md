@@ -9,7 +9,7 @@
 ##### Sensors
 * USBL
 * Doppler Velocity Log
-* Underwater Lidar
+* [Underwater Lidar](3D-Underwater-Lidar)
 * Sonar
   * [WHN DVL Sonar](whn_dvl_examples)
   * [NPS GPU Ray-based FLS](NPS-Ray-based-Sonar)
