@@ -1,17 +1,30 @@
 #### [[Home]]
 #### Tutorials
 * [[Installation]]
-* [Bar Retrieval](Teleop-Bar-Retrieval)
-* [Panel-Manipulation](BOP-Panel-Manipulation-Mission)
+
+##### Vehicles and Manipulators
 * [Vehicle Descriptions](vehicle_examples)
 * [Manipulators](Manipulator-Force-Feedback)
-* [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin)
+
+##### Sensors
+* USBL
+* Doppler Velocity Log
+* Underwater Lidar
 * Sonar
   * [WHN DVL Sonar](whn_dvl_examples)
   * [NPS GPU Ray-based FLS](NPS-Ray-based-Sonar)
   * [FLS](fls_model_standalone)
-* [Ocean Current](Ocean-Current)
+
+##### Environment
 * [Bathymetry Plugin](Bathymetry-Plugin)
+* [Ocean Current](Ocean-Current)
+* Turbidity
+
+##### Scenarios
+* [Bar Retrieval](Teleop-Bar-Retrieval)
+* [Panel-Manipulation](BOP-Panel-Manipulation-Mission)
+* [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin)
+* Partially occluded objects
 
 #### Concepts
 * [Creating Gazebo models](carlos_create_models)
