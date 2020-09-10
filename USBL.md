@@ -62,8 +62,6 @@ Because the USBL plugin is model plugin, it can be attached to any model. For ex
     </world>
 </gazebo>
 ```
-When the world is launched, one should see something like below.
-
 
 Then, right after the box link end tag, add the USBL transceiver plugin:
 ```
@@ -132,9 +130,7 @@ To verify that both USBL transceiver and transponder function properly, one can 
 rostopic pub --once /USBL/common_interrogation_ping std_msgs/String "data: 'ping'"
 ```
 
-Transceiver then reports the location of the transponder's position in both spherical and Cartesian coordinates base on transceiver's frame of reference:
-
-
+Transceiver then reports the location of the transponder's position in both spherical and Cartesian coordinates base on transceiver's frame of reference.
 
 
 [this]: <https://www.youtube.com/watch?v=ZYTqp2thhZA&ab_channel=Sonardyne>
