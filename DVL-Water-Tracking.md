@@ -15,8 +15,13 @@ Initially the water current is zero.
 
 The DVL publishes the following topics:
 
+[[/images/dvl_msgs.png | dvl]]
+
+
 * The [Dvl.msg](https://github.com/Field-Robotics-Lab/ds_msgs/blob/nps_dev/ds_sensor_msgs/msg/Dvl.msg) for bottom track information.
 * The [Adcp.msg](https://github.com/Field-Robotics-Lab/ds_msgs/blob/nps_dev/ds_sensor_msgs/msg/Adcp.msg) for water track information.
+
+[[/images/dvl_current_msg.png | dvl]]
 
 
 Select the model `whoi_teledyne_wn` in the Gazebo gui, right-click and follow.
@@ -30,5 +35,5 @@ Select the model `whoi_teledyne_wn` in the Gazebo gui, right-click and follow.
 4. Make a step change in water current velocity, e.g., `rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0"`
 5. Wait a few seconds, then change back to zero, `rosservice call /hydrodynamics/set_current_velocity "velocity: 0.0"`
 
-
+[[/images/water_tracking_plot.png | dvl]]
 
