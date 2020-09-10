@@ -51,6 +51,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 * [Forward Looking Sonar - Standalone](fls_model_standalone)
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
+    * [DVL Water Tracking](DVL-Water-Tracking)
 
 ## Manipulation
 
