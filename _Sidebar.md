@@ -9,7 +9,7 @@
 * [Manipulator Force Feedback](Manipulator-Force-Feedback)
 
 #### Sensors
-* [USBL](USBL)
+* USBL
 * [Doppler Velocity Log](whn_dvl_examples)
 * [Underwater Lidar](3D-Underwater-Lidar)
 * Sonar
