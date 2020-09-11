@@ -36,3 +36,4 @@ In `smilodon_gazebo/urdf` create `smilodon_gazebo.xacro` to do the following...
 roslaunch smilodon_gazebo smilodon.launch 
 ```
 
+[[tutorials/images/smilodon1.png|alt=glider]]
