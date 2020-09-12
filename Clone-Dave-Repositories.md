@@ -8,6 +8,7 @@ Clone this repository and other relevant repositories provided under Field-Robot
   git clone https://github.com/Field-Robotics-Lab/dave.git
   git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
   git clone https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo.git
+  git clone https://github.com/Field-Robotics-Lab/frl_msgs.git 
   ```
   
 ## UUV Simulator repositories
