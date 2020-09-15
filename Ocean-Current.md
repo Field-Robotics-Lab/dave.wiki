@@ -9,8 +9,15 @@ This document describes the capabilities of the ocean current plugin and provide
 Constant ocean current
 * Definable with magnitude, horizontal angle, vertical angle, time period.
 * "Constant" indicates that magnitude and angles remain fixed.
-
 ***
+
+## Video clip
+
+[Video link (50 sec)](https://www.youtube.com/watch?v=QrcrnN9_lEo)
+
+[![Video link (50 sec)](https://img.youtube.com/vi/QrcrnN9_lEo/0.jpg)](https://www.youtube.com/watch?v=QrcrnN9_lEo)
+
+
 
 # Background
 ## Gauss-Markov model for ocean current velocity and disturbances [1]
