@@ -2,6 +2,29 @@
 
 USBL is used to assist underwater navigation and positioning. It consists of one transceiver and one or multiple transponders (or beacons). Usually, the transceiver will be attached to either a stationary object or mobile central node, whereas the transponder(s) is attached to objects that are being tracked. For more information, see [this] video (best explanation I have seen so far). 
 
+## Quick Start
+
+The tutorial below describes how to generate this demo, but for convenience the world and launch  files for the demo are included for demonstration and testing purposes.
+
+Launch the tutorial:
+```
+roslaunch usbl_gazebo tutorial.launch
+```
+
+Echo the position of the transponder as reported by the transceiver
+```
+ rostopic echo /USBL/transceiver_manufacturer_168/transponder_location
+```
+OR
+```
+rostopic echo /USBL/transceiver_manufacturer_168/transponder_location_cartesion 
+```
+
+Command the transponder to ping
+```
+rostopic pub --once /USBL/common_interrogation_ping std_msgs/String "data: 'ping'"
+```
+
 ### Build the plugin
 `catkin_make` at workspace root directory is sufficient to build the plugin.
 
