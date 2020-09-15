@@ -2,9 +2,9 @@
 
 ## Video tutorial
 
-[Video tutorial link (2 min 50 sec)](https://www.youtube.com/watch?v=jxifYkoMM3w)
+[Video tutorial link (2 min 50 sec)](https://youtu.be/jxifYkoMM3w?t=135)
 
-[![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://www.youtube.com/watch?v=jxifYkoMM3w)
+[![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://youtu.be/jxifYkoMM3w?t=135)
 
 ## How-to
 0. Close all running gazebo
