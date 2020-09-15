@@ -3,7 +3,6 @@
 # Converting grids from NOAA Data
 * This process takes much time (approx. 2 hours)
 
-
 # Run test
 
 ## Video tutorial
@@ -31,3 +30,8 @@ rosservice call /hydrodynamics/set_current_velocity "velocity: 5.0
 horizontal_angle: 2.8 
 vertical_angle: 0.0" 
 ```
+
+# Importing more bathymetry data
+The bathymetry data need to be converted to be imported using the plugin.
+The converter to obtain bathymetry tiles from raw data downloaded from NOAA can be found at [Bathymetry converter](https://github.com/Field-Robotics-Lab/Bathymetry_Converter).
+Follow [this tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/Bathymetry-Data-Conversion-for-Bathymetry-Plugin).
