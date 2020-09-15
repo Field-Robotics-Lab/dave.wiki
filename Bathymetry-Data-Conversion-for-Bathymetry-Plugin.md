@@ -6,6 +6,11 @@ The Gazebo includes direct uploads of DEM data on the simulator ([Gazebo tutoria
 # Converting grids from NOAA Data
 * This process takes much time (approx. 2 hours)
 
+## Clone the bathymetry converter repository
+```bash
+git clone git@github.com:Field-Robotics-Lab/Bathymetry_Converter.git
+```
+
 ## Install prerequisite packages (approx. 1.5 hours)
 * Installation based on Ubuntu 18.04 LTS
 
