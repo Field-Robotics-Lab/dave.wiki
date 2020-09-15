@@ -16,7 +16,7 @@ git clone git@github.com:Field-Robotics-Lab/Bathymetry_Converter.git
 
 ### download bathymetry source file
 ```bash
-cd Bathymetry_Converter/mkbathy
+cd Bathymetry_Converter
 wget -O bathymetry_source.tar.bz2 https://www.dropbox.com/s/x3acdnnpw3ej9b4/bathymetry_source.tar.bz2?dl=1
 tar xvfj bathymetry_source.tar.bz2
 cd ..
@@ -25,7 +25,7 @@ cd ..
 ### unzip dependency files (meshlab portable)
 from dave project folder
 ```bash
-cd Bathymetry_Converter/mkbathy/mkbathy_dependencies
+cd Bathymetry_Converter/mkbathy_dependencies
 tar xvfj meshlab_linux_portable.tar.bz2
 cd ../../
 ```
@@ -86,7 +86,6 @@ pdal --version
 ## Run mkbathy.sh script to convert data (approx. 0.5 hours)
 
 ```bash
-cd mkbathy
 chmod +x mkbthy.sh
 ./mkbathy.sh
 ```
