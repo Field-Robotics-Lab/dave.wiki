@@ -25,9 +25,8 @@ Command the transponder to ping
 rostopic pub --once /USBL/common_interrogation_ping std_msgs/String "data: 'ping'"
 ```
 
-### Build the plugin
-`catkin_make` at workspace root directory is sufficient to build the plugin.
 
+## Tutorial 
 
 ### Creating world with at least two models
 Because the USBL plugin is model plugin, it can be attached to any model. For example, we can create a empty world with a box model and a sphere model:
