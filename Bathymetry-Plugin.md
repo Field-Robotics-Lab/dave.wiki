@@ -31,7 +31,7 @@ horizontal_angle: 2.8
 vertical_angle: 0.0" 
 ```
 
-# Importing more bathymetry data
+# Importing more bathymetry data (Advanced, approx. 2 hours at initial set-up, approx. 0.5 hours for conversions)
 The bathymetry data need to be converted to be imported using the plugin.
 The converter to obtain bathymetry tiles from raw data downloaded from NOAA can be found at [Bathymetry converter](https://github.com/Field-Robotics-Lab/Bathymetry_Converter).
 Follow [this tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/Bathymetry-Data-Conversion-for-Bathymetry-Plugin).
