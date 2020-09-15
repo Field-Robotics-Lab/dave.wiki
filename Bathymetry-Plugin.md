@@ -19,13 +19,37 @@ roslaunch bathy_dave_plugin bathy_dave.launch
 3. Wait until initial bathymetry is loaded based on the initial Rexrov spawned position
 4. Zoom out to see the edge of the loaded bathymetry grid tile and the Rexrov
 5. Give ocean current to move Rexrov toward the edge of the grid tile
-6. Run this command on a new terminal window
+6. Run this command on a new terminal window (three lines at once)
 ```bash
 rosservice call /hydrodynamics/set_current_velocity "velocity: 5.0 
 horizontal_angle: 2.8 
 vertical_angle: 0.0" 
 ```
 The Rexrov will be drifted away due to input ocean current velocity pushing it to the edge of the loaded grid tile. When the Rexrov meet the edge, the new tile will be loaded considering the overlap region.
+
+Details of settings for the plugins are described at the end of the dave_bathy.world file
+```
+    <plugin name="bathy_dave_plugin" filename="libbathy_dave_plugin.so">
+      <projection epsg="26987" />
+      <bathymetry interval_s="0.1">
+        <grid prefix="ncei19" priority="1" epsg="26987" colmax="5" rowmax="5" anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
+      </bathymetry>
+```
+Also, the update rate for the tiles is described at each robot. 
+dave\uuv_dave\urdf\rexrov_oberon7_with_bathy.xacro
+```
+  <gazebo>
+      <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+        <robotNamespace>/$(arg namespace)</robotNamespace>
+        <robotParam>/$(arg namespace)/robot_description</robotParam>
+
+        <bathymetry>
+          <interval_s>10.0</interval_s>
+        </bathymetry>
+        
+      </plugin>
+  </gazebo>
+```
 
 # Importing more bathymetry data 
 - Advanced, approx. 2 hours at initial set-up, approx. 0.5 hours for conversions
