@@ -1,6 +1,6 @@
 * The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
 
-## Video tutorial
+## Video clip
 
 [Video tutorial link (2 min 50 sec)](https://youtu.be/jxifYkoMM3w?t=135)
 
