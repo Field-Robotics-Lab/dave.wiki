@@ -77,7 +77,7 @@ gdalinfo --version
      * if stopped at log file opened with vi, type ':q' to quit
 
 ```bash
-tar xzfj PDAL-$VERSION-src.tar.bz2 && cd PDAL-$VERSION-src
+tar xvfj PDAL-$VERSION-src.tar.bz2 && cd PDAL-$VERSION-src
 cmake . && sudo checkinstall -y -install
 pdal --version
 ```
