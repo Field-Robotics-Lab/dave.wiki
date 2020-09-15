@@ -1,10 +1,5 @@
 * The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
 
-# Converting grids from NOAA Data
-* This process takes much time (approx. 2 hours)
-
-# Run test
-
 ## Video tutorial
 
 [Video tutorial link (2 min 50 sec)](https://www.youtube.com/watch?v=jxifYkoMM3w)
