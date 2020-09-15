@@ -34,6 +34,8 @@ Step-by-step guides to illustrate how-to accomplish certain tasks.
 * [Dave Simulator Installation](Installation): Pages for installing the project for the first time, including system requirements and two installation options ([host-based](Install-Directly-on-Host) vs. [installation with Docker](Dave-with-Docker)).
 * [[Swapping-out-the-Oberon7-arm-with-another-manipulator]]: Tutorial demonstrating how to swap out the oberon7 arm for another custom made arm.
 * [[New-Underwater-Vehicle]]: Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
+* Sensor Tutorials:
+    * [USBL Tutorial](usbl_tutorial)
 
 # Demonstrations
 Working examples of simulation capabilities intended demonstrate specific elements of the project. These are less verbose than tutorials.
