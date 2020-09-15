@@ -1,12 +1,13 @@
 * The converter script was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
 
 ## Proclaimer
-The Gazebo includes direct uploads of DEM data on the simulator ([Gazebo tutorial for DEM link](http://gazebosim.org/tutorials?tut=dem&cat=build_world)). However, it handles only grids and suggests downsampling to coarse resolutions. The pipeline of this converter constructs simplified triangular meshes that retain detail where it is needed. The pipeline also creates overlap and generates tiles with the special/arbitrary filenames required by the plugin. A major limitation of the bathymetry converter-plugin is the arbitrary file naming convention that has to be followed in order for the tiling to work.
+The Gazebo includes direct uploads of DEM data on the simulator ([Gazebo tutorial for DEM link](http://gazebosim.org/tutorials?tut=dem&cat=build_world)). However, it handles only grids and suggests downsampling to coarse resolutions. The pipeline of this converter constructs simplified triangular meshes that retain detail where it is needed. The pipeline also creates overlap and generates tiles with the special/arbitrary filenames required by the plugin. A major limitation of the bathymetry converter-plugin is the arbitrary file naming convention that has to be followed for the tiling to work.
 
 # Converting grids from NOAA Data
 * This process takes much time (approx. 2 hours)
 
 ## Install prerequisite packages (approx. 1.5 hours)
+* Installation based on Ubuntu 18.04 LTS
 
 ### download bathymetry source file
 ```bash
@@ -24,7 +25,7 @@ tar xvfj meshlab_linux_portable.tar.bz2
 cd ../../
 ```
 
-### Packages for bash script
+### Packages for the bash script
 
 ```bash
 sudo apt-get install gmt gmt-dcw gmt-gshhg apcalc sqlite3 checkinstall libudunits2-dev libgdal-dev libgeos-dev libproj-dev
@@ -34,7 +35,7 @@ sudo apt-get install gmt gmt-dcw gmt-gshhg apcalc sqlite3 checkinstall libudunit
 
 - Install proj version ≥ 6.0
 
-     - Download latest proj release at '[https://github.com/OSGeo/PROJ/releases](https://github.com/OSGeo/PROJ/releases)'
+     - Download latest proj release at '[https://github.com/OSGeo/PROJ/releases](https://github.com/OSGeo/PROJ/releases)' or [version 7.1.1](https://www.dropbox.com/s/4rjx9vutlezt0yx/proj-7.1.1.tar.gz?dl=1)
 
      - unzip and install from downloaded latest source file (here, flag -j4 means using 4 cores)
 
@@ -47,11 +48,9 @@ proj --version
 
 - Install gdal
 
-     - Download latest proj release at '[https://github.com/OSGeo/gdal/releases](https://github.com/OSGeo/gdal/releases)'
+     - Download latest gdalrelease at '[https://github.com/OSGeo/gdal/releases](https://github.com/OSGeo/gdal/releases)' or [version 3.1.3](https://www.dropbox.com/s/uucd3qwee43bhj9/gdal-3.1.3.tar.gz?dl=1)
 
      - unzip and install from downloaded latest source file (here, flag -j4 means using 4 cores)
-
-     * do install padal (down below) while 'make -j4' running to save some time
 
 ```bash
 tar -xzf gdal-$VERSION.tar.gz && cd gdal-$VERSION
@@ -60,19 +59,20 @@ make -j4
 sudo checkinstall -y -install
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib" >> ~/.bashrc
+sudo apt-get install ./gdal_3.1.3-1_amd64.deb
 gdalinfo --version
 ```
 
 - Install pdal
 
-     - Download latest proj release at '[https://github.com/PDAL/PDAL/releases](https://github.com/PDAL/PDAL/releases)'
+     - Download latest PADAL release at '[https://github.com/PDAL/PDAL/releases](https://github.com/PDAL/PDAL/releases)' or [version 2.2.0](https://www.dropbox.com/s/27qt50yh86exo9c/PDAL-2.2.0-src.tar.bz2?dl=1)
 
      - unzip and install from downloaded latest source file (here, flag -j4 means using 4 cores)
 
-     * if stopped at log file opned with vi type ':q' to quit
+     * if stopped at log file opened with vi, type ':q' to quit
 
 ```bash
-tar -xzf PDAL-$VERSION-src.tar.gz && cd PDAL-$VERSION-src
+tar xzfj PDAL-$VERSION-src.tar.bz2 && cd PDAL-$VERSION-src
 cmake . && sudo checkinstall -y -install
 pdal --version
 ```
@@ -84,4 +84,4 @@ cd mkbathy
 chmod +x mkbthy.sh
 ./mkbathy.sh
 ```
-converted gazebo model files will be saved at Bathymetry_Converter/bathymetry
+converted gazebo model files will be saved at Bathymetry_Converter/bathymetry to be called using the bathymetry plugin [bathymetry plugin tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/Bathymetry-Plugin)
