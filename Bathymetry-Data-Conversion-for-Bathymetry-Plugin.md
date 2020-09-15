@@ -67,6 +67,7 @@ echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib" >> ~/.bashrc
 sudo apt-get install ./gdal_3.1.3-1_amd64.deb
 gdalinfo --version
 ```
+add `export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib` at ~/.bashrc
 
 - Install pdal
 
