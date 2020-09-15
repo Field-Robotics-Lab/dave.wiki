@@ -22,7 +22,7 @@ tar xvfj bathymetry_source.tar.bz2
 cd ..
 ```
 
-### unzip dependency files (meshlab portable)
+### unzip dependency files (meshlab portable; included in the repository)
 from dave project folder
 ```bash
 cd Bathymetry_Converter/mkbathy_dependencies
