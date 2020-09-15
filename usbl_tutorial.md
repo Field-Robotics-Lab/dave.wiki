@@ -91,7 +91,7 @@ The following table explains what each tag in USBL transceiver plugin means. Mos
 | transponder_attached_object| Gazebo model that transponder attaches to |
 | interrogation_mode | Determines how transceiver sends ping to transponder | Optional, choose between common (default) or individual 
 
-After the box link end tag, add the USBL transceiver plugin:
+After the sphere link end tag, add the USBL transponder plugin:
 ```
 <plugin name="usbl_transponder" filename="libtransponderPlugin.so">
     <namespace>USBL</namespace>
@@ -124,17 +124,22 @@ When the plugins are placed within the model, the following ROS topic will be ap
 /USBL/tranceiver_manufacturer_168/temperature
 /USBL/tranceiver_manufacturer_168/transponder_location
 /USBL/tranceiver_manufacturer_168/transponder_location_cartesion
-/USBL/trasnponder_manufacturer_1/command_request
-/USBL/trasnponder_manufacturer_1/individual_interrogation_ping
-/USBL/trasnponder_manufacturer_1/temperature
+/USBL/transponder_manufacturer_1/command_request
+/USBL/transponder_manufacturer_1/individual_interrogation_ping
+/USBL/transponder_manufacturer_1/temperature
 ```
 
 To verify that both USBL transceiver and transponder function properly, one can publish ping signal on another terminal window:
 ```
 rostopic pub --once /USBL/common_interrogation_ping std_msgs/String "data: 'ping'"
 ```
+then echo the tracked location
+
+
 
 Transceiver then reports the location of the transponder's position in both spherical and Cartesian coordinates base on transceiver's frame of reference.
-
+```
+rostopic echo /USBL/tranceiver_manufacturer_168/transponder_location
+```
 
 [this]: <https://www.youtube.com/watch?v=ZYTqp2thhZA&ab_channel=Sonardyne>
