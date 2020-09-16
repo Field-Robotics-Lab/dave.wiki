@@ -44,7 +44,7 @@ In this case, the "sand" is implemented as a mesh rather than as a heightmap, bu
 
 Upon launch of the simulation, a large cinderblock is located to the left of the RexRov vehicle.  The cinderblock is occluded by a thin layer of visual "moss".  The following image shows the RexRov's manipulator interacting with the cinderblock.  Of note, the end of the manipulator is partially obscured by the occlusion, and it is pushing the cinderblock by interacting with the model's collision element.
 
-[/images/object_occlusion.png]
+[[/images/object_occlusion.png]]
 
 Unlike terrain, occlusion cannot be implemented on models such as this one with a linear shift of the visual element.  Rather, visual occlusion on all sides is achieved by increasing the scale of the visual model as indicated in the following snippet from the `uuv_dave/mossy_cinder_block` model.
 
