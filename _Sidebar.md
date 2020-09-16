@@ -20,6 +20,7 @@
 #### Environment
 * [Bathymetry Plugin](Bathymetry-Plugin)
 * [Ocean Current](Ocean-Current)
+* [Simple Occlusion](Occlusion)
 * Turbidity
 
 #### Scenarios

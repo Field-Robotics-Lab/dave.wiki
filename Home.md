@@ -53,7 +53,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 * [Forward Looking Sonar - Standalone](fls_model_standalone)
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
-    * [DVL Water Tracking](DVL-Water-Tracking)
+    * [DVL Water Tracking and Current Profiling](DVL-Water-Tracking)
 
 ## Manipulation
 
@@ -64,6 +64,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 ## Environmental Modeling 
 
 * [Bathymetry generation and auto spawning](Bathymetry-Plugin): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
+* [Simple Occlusion](Occlusion): A simple example of bottom occlusion due to silt or object occlusion due to marine growth.
 
 
 # Descriptions
