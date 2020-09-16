@@ -9,7 +9,7 @@
 * [Manipulator Force Feedback](Manipulator-Force-Feedback)
 
 #### Sensors
-* USBL
+* [USBL](usbl_tutorial)
 * [Doppler Velocity Log](whn_dvl_examples)
 * [Underwater Lidar](3D-Underwater-Lidar)
 * Sonar
@@ -27,7 +27,6 @@
 * [Bar Retrieval](Teleop-Bar-Retrieval)
 * [Panel-Manipulation](BOP-Panel-Manipulation-Mission)
 * [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin)
-* Partially occluded objects
 
 ### Concepts
 * [Creating Gazebo models](carlos_create_models)
