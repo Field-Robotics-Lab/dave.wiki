@@ -36,3 +36,4 @@
   * [Gazebo Ray and GPU-Ray sensors](Gazebo-ROS-Ray-Sensors)
   * [GTRI-based Sonar](GTRI-based-Sonar-Notes-and-Description)
   * [NPS Ray-based Sonar](NPS-Ray-based-Sonar)
+  * [Depth camera Sonar with Normals](Depth-camera-Sonar-with-Normals)
