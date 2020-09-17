@@ -27,8 +27,13 @@ This demo may be run by typing the following:
 
     roslaunch nps_uw_sensors_gazebo depth_camera_sonar_basic.launch
 
-The sound pressure level chart may be enabled by uncommenting line `#    show_plots = True` in file `scripts/sonar_equations.py`.
+Outputs:
 
+* The Sonar beam image is output as ROS topic `sonar_beam_image` of type Image.
+* For diagnostics, the incidence of each ray is output as ROS topic `sonar_ray_incidence_image` of type Image.
+* Depth values from Gazebo are output as ROS topic `/depth_camera_sonar_sensor_camera/image_depth`.
+* Normals from Gazebo are output as ROS topic `/depth_camera_sonar_sensor_camera/image_normals` of type Image, but they are not viewable; each normal value is encoded in four floats.
+* The sound pressure level chart is drawn in its own window.  It may be enabled by uncommenting line `#    show_plots = True` in file `scripts/sonar_equations.py`.
 
 # Future work
 We need to cut down the computational burden from 10 seconds to somewhere below 10 ms.  We calculate reflectivity using less iterations per beam, but we get data loss and we need to adjust the equations for correct timing values.  We may need to use look-up tables instead of iterating over frequencies.  We add random noise when iterating over frequencies per beam.  If we use look-up tables, we will need to apply random noise to vector data retrieved from lookup tables.
