@@ -24,5 +24,13 @@ Here is the sound pressure level chart for these 16 beams:
 
 In the tank model, reflections are calculated about once every 10 seconds.
 
+### Demo
+This demo may be run by typing the following:
+
+    roslaunch nps_uw_sensors_gazebo depth_camera_sonar_basic.launch
+
+The sound pressure level chart may be enabled by uncommenting line `#    show_plots = True` in file `scripts/sonar_equations.py`.
+
+
 ### Future work
 We need to cut down the computational burden from 10 seconds to somewhere below 10 ms.  We calculate reflectivity using less iterations per beam, but we get data loss and we need to adjust the equations for correct timing values.  We may need to use look-up tables instead of iterating over frequencies.  We add random noise when iterating over frequencies per beam.  If we use look-up tables, we will need to apply random noise to vector data retrieved from lookup tables.
