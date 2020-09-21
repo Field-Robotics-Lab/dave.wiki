@@ -33,13 +33,13 @@ The 3D underwater Lidar sensor has the following properties by default:
 # ROS topics
 The sensor outputs point cloud data to the following ROS topic: 
 ```
-/nps_gazebo_ros_uw/pulse_lidar/points
+/nps_uwl/points
 ```
 
 The plugin also publishes the following topics which are used to control the sensor stand (see Controlling pan and tilt, below):
 ```
-/nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd
-/nps_gazebo_ros_static_lidar_robot/lidar_tilt_cmd
+/nps_uwl/pan
+/nps_uwl/tilt
 ```
 
 ## Visualizing with rviz
@@ -65,24 +65,27 @@ If successful, RViz should launch a separate window that looks something like th
 * The lidar sensor is configured to scan a fixed 30&deg; x 30&deg; 3D field of view. 
 * The sensor stand is capable of 350&deg; panning motion and 60&deg; tilt, which extends the total reachable view to 360&deg; x 90&deg;.
 * The sensor stand position is controlled through the GazeboRosPulseLidar plugin, and can be set in two ways:
-    * Statically, from the `uw_lidar_basic.world` file. (Useful for setting the initial target position).
+    * Statically, using the `uwl_macro` in a `urdf` file. (Useful for simple testing and setting the initial target position).
     * Dynamically, by publishing the desired coordinate to the pan or tilt ros topics. (Useful for controlling the motion of the stand.)
 
-## Setting the initial position from the world file 
-The initial pan and tilt position for the sensor stand, can be set using the `<pan_position>` and `<tilt_position>` elements of the GazeboRosPulseLidar plugin element in `uw_lidar_basic.world`. The relevant lines are:
+## Setting the initial position from  
+The initial pan and tilt position for the sensor stand, can be set using the `pan` and `tilt` attributes of the `uwl_macro` defined in `urdf/uw_lidar.xacro`. The values of these arguments will be passed to the `<pan_position>` and `<tilt_position>` elements of the pulse lidar control plugin. 
+
+For example, the `uw_lidar_standalone.launch` file used in this demo spawns the `uw_lidar_pedestal_robot`, which contains the following invocation of the `uwl_macro`:
 ```
-<plugin name="pulse_lidar_control" filename="libgazebo_ros_pulse_lidar_plugin.so" >
-  <pan_position>-1.57079632679</pan_position>
-  <tilt_position>0</tilt_position>
-</plugin>
+<xacro:uwl_macro namespace="uwl" parent_link="robot_base_link" pan="-${pi/2}" tilt="0">
+  <origin xyz="0 0 0.25" rpy="0 0 -${pi/2}"/>
+</xacro:uwl_macro>
 ```
+
+The `pan` value causes the stand to swing 90%deg; clockwise at the start of the simulation, and the tilt value indicates that it should remain parallel to the floor.
+
 * Both values are given in radians.
     * The pan range is -35π/36 to 35π/36.
     * The tilt range is -π/6 to π/6.
     * By default, the pan position is set to -π/2, and the tilt is set to 0.
 * The pan and tilt positions are controlled by PIDs, so the specified position is treated as a target position.
 * The sensor stand will move toward the target position as soon as the simulation begins to run.
-* Changing the values in the world file will cause the sensor stand to move toward the target positions indicated by the new values.
 
 ## Setting the position dynamically
 Once the simulation is running, the target pan and tilt positions of the sensor stand can be updated dynamically by publishing the desired target value to their respective ros topics. 
@@ -96,6 +99,3 @@ Similarly, to cause the sensor to tilt up 10&deg; (π/18), run:
 ```
 rostopic pub /nps_uwl/tilt std_msgs/Float32 -- 0.17453292519
 ```
-
-### Note: target position vs actual position
-The basic testing environment provided in this tutorial does not simulate the effect of being submerged in water, and no friction terms have been specified. Since the sensor is relatively massive, PIDs used to control it's position will not achieve their target perfectly for all angles. This holds particularly in the case of angles at the high and low end of the tilt range, since the controller is fighting gravity. Future improvements are planned to resolve this issue and enhance the fidelity of the simulation, but these are currently on hold until we have a working underwater demonstration.
