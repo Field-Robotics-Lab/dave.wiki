@@ -89,12 +89,12 @@ Once the simulation is running, the target pan and tilt positions of the sensor 
 
 For example, to cause the stand to pan to 60&deg; (π/3), open a new terminal and run:
 ```
-rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_pan_cmd std_msgs/Float32 -- 1.0471975512
+rostopic pub /nps_uwl/pan std_msgs/Float32 -- 1.0471975512
 ```
 Similarly, to cause the sensor to tilt up 10&deg; (π/18), run: 
 
 ```
-rostopic pub /nps_gazebo_ros_static_lidar_robot/lidar_tilt_cmd std_msgs/Float32 -- 0.17453292519
+rostopic pub /nps_uwl/tilt std_msgs/Float32 -- 0.17453292519
 ```
 
 ### Note: target position vs actual position
