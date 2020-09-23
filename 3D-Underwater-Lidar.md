@@ -33,7 +33,7 @@ The 3D underwater Lidar sensor has the following properties by default:
 # ROS topics
 The sensor outputs point cloud data to the following ROS topic: 
 ```
-/nps_uwl/points
+/nps_uwl_points
 ```
 
 The plugin also publishes the following topics which are used to control the sensor stand (see Controlling pan and tilt, below):
