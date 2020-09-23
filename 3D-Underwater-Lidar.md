@@ -38,8 +38,8 @@ The sensor outputs point cloud data to the following ROS topic:
 
 The plugin also publishes the following topics which are used to control the sensor stand (see Controlling pan and tilt, below):
 ```
-/nps_uwl/pan
-/nps_uwl/tilt
+/nps_uwl/uwl_cmd/pan
+/nps_uwl/uwl_cmd/tilt
 ```
 
 ## Visualizing with rviz
@@ -92,10 +92,10 @@ Once the simulation is running, the target pan and tilt positions of the sensor 
 
 For example, to cause the stand to pan to 60&deg; (π/3), open a new terminal and run:
 ```
-rostopic pub /nps_uwl/pan std_msgs/Float32 -- 1.0471975512
+rostopic pub /nps_uwl/uwl_cmd/pan std_msgs/Float32 -- 1.0471975512
 ```
 Similarly, to cause the sensor to tilt up 10&deg; (π/18), run: 
 
 ```
-rostopic pub /nps_uwl/tilt std_msgs/Float32 -- 0.17453292519
+rostopic pub /nps_uwl/uwl_cmd/tilt std_msgs/Float32 -- 0.17453292519
 ```
