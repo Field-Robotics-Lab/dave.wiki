@@ -11,6 +11,20 @@ roslaunch smilodon_gazebo smilodon.launch
 roslaunch uuv_dave joy_thrusterop.launch namespace:=smilodon
 ```
 
+### Caracara
+
+```
+roslaunch caracara_gazebo caracara.launch 
+roslaunch uuv_dave joy_thrusterop.launch namespace:=caracara
+```
+
+### Caldus
+
+```
+roslaunch caldus_gazebo caldus.launch 
+roslaunch uuv_dave joy_thrusterop.launch namespace:=caldus
+```
+
 ### Hybrid glider
 
 NOPP prototype: [nopp_gazebo](https://github.com/bsb808/nopp_gazebo)
