@@ -2,6 +2,13 @@
 
 ## Underwater gliders
 
+The following launch file starts the ocean world and adds each of the three gliders: Slocum, hyrid and wave.
+
+```
+roslaunch uuv_dave gliders_demo.launch paused:=true
+```
+
+
 ### Slocum glider
 
 ```
