@@ -25,9 +25,9 @@ rosservice call /hydrodynamics/set_current_velocity "velocity: 5.0
 horizontal_angle: 2.8 
 vertical_angle: 0.0" 
 ```
-The Rexrov will be drifted away due to input ocean current velocity pushing it to the edge of the loaded grid tile. When the Rexrov meet the edge, the new tile will be loaded considering the overlap region.
+The Rexrov wil drift away due to input ocean current velocity pushing it to the edge of the loaded grid tile. When the Rexrov meets the edge, the new tile will be loaded beyond the overlap region.
 
-Details of settings for the plugins are described at the end of the dave_bathy.world file
+The details of the plugin settings are described at the end of the dave_bathy.world file
 ```
     <plugin name="bathy_dave_plugin" filename="libbathy_dave_plugin.so">
       <projection epsg="26987" />
@@ -35,7 +35,7 @@ Details of settings for the plugins are described at the end of the dave_bathy.w
         <grid prefix="ncei19" priority="1" epsg="26987" colmax="5" rowmax="5" anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
       </bathymetry>
 ```
-Also, the update rate for the tiles is described at each robot. 
+Also, the update rate for the tiles is specified in each robot description. 
 dave\uuv_dave\urdf\rexrov_oberon7_with_bathy.xacro
 ```
   <gazebo>
