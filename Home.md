@@ -43,8 +43,10 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 ## Models
 
-* [Vehicle Models](vehicle_examples): Visual and physical models of existing vehicle platforms.  Independent of the hydrodynamic models.
-    * [Glider-Models](Glider-Models): Underwater and wave glider model examples.
+* Vehicle Models: Visual and physical models of existing vehicle platforms.  
+    * [Dave ROV Models](vehicle_examples): Custom ROV's
+    * [Dave Glider Models](Glider-Models): Underwater and wave glider model examples.
+    * [UUV Simulator Models](uuv_sim_vehilces): ROV and AUV models from UUV Simulator project.
 * [Sensor Models](tbd):  Illustration of existing sensor models.
 * [Ocean Current Models](ocean-current):  Illustration of existing ocean current models.
 * [Manipulator-Models](Manipulator-Models)
