@@ -22,6 +22,10 @@ roslaunch uuv_dave uuv_gliders_hybrid_whoi.launch paused:=true
 
 [[/images/hybrid_glider.png|alt=glider]]
 
+[[/images/hybrid_glider2.png|alt=glider]]
+
+[[/images/hybrid_glider_frames.png|alt=glider]]
+
 
 ## Wave glider
 
