@@ -2,6 +2,27 @@
 
 Collection of how to spawn existing models.
 
+## Custom Vehicles
+
+### Smilodon
+
+```
+roslaunch smilodon_gazebo smilodon.launch 
+roslaunch uuv_dave joy_thrusterop.launch namespace:=smilodon
+```
+
+### Hybrid glider
+
+NOPP prototype: [nopp_gazebo](https://github.com/bsb808/nopp_gazebo)
+
+[[/tutorials/images/hybrid_glider.png|ALT TEXT]]
+
+### REMUS
+
+Done by NPS.
+
+
+
 ## From UUV Simulator
 
 ### Rexrov
@@ -34,14 +55,4 @@ Separate package - see [example of usage](https://github.com/uuvsimulator/rexrov
 [[https://github.com/uuvsimulator/lauv_gazebo/blob/master/images/lauv.png|alt=lauv]]
 
 
-## Custom Vehicles
 
-### Hybrid glider
-
-NOPP prototype: [nopp_gazebo](https://github.com/bsb808/nopp_gazebo)
-
-[[/tutorials/images/hybrid_glider.png|ALT TEXT]]
-
-### REMUS
-
-Done by NPS.
