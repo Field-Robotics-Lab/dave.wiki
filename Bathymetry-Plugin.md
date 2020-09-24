@@ -11,13 +11,13 @@
 ```bash
 pkill gzserver
 ```
-1. Run gazebo with roslaunch command for bathy_dave launch file
+1. Run gazebo with roslaunch command for bathy_dave launch file:
 ```bash
 roslaunch bathy_dave_plugin bathy_dave.launch
 ```
-2. Run paused gazebo by clicking the play button at the bottom-left of the window
-3. Wait until initial bathymetry is loaded based on the initial Rexrov spawned position
-4. Zoom out to see the edge of the loaded bathymetry grid tile and the Rexrov
+2. Unpause gazebo by clicking the play button at the bottom-left of the window.
+3. Wait (around 10 seconds) until the initial bathymetry is loaded based on the initial Rexrov spawned position.
+4. Zoom out to see the edge of the loaded bathymetry grid tile and the Rexrov.
 5. Give ocean current to move Rexrov toward the edge of the grid tile
 6. Run this command on a new terminal window (three lines at once)
 ```bash
