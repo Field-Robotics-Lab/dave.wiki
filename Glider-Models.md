@@ -30,7 +30,7 @@ roslaunch uuv_dave uuv_gliders_hybrid_whoi.launch paused:=true
 ## Wave glider
 
 ```
-roslaunch uuv_dave uuv_gliders_wave_liquidrobotics.launch  paused:=true
+roslaunch uuv_dave uuv_glider_wave.launch  paused:=true
 ```
 
 [[/images/wave_glider.png|alt=glider]]
