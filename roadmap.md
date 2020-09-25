@@ -69,8 +69,8 @@ To illustrate the capabilities of the project we will develop a small number of 
   * Release 2.0: Capability to generate DEM models directly from mapping data (e.g., xyz survey products). Inclusion of partially buried objects for manipulation.
   * Release 3.0: Create Gazebo visual plugin to implement parameterized visual occlusion without manual modification of the world or model files. 
 * Ocean current
-  * Release 1.0: Example usage based on existing UUV Simulator ocean current implementation for influence on vehicle control.
-  * Release 2.0: Extension of ocean current models to include authentic stochastic models of current profiles.
+  * Release 2.0: Example usage and tutorials based on existing UUV Simulator ocean current implementation for influence on vehicle control.
+  * Release 3.0: Extension of ocean current models to include authentic stochastic models of current profiles.
 * Seafloor / vehicle interaction. Robots operating very near the seafloor may result in decreased visibility due to interaction between vehicle propulsion and seafloor sediment.
   * Release 3.0: Creation of empirical model where vertical water velocity results in increased turbidity.  Model plugin implementation.
 
