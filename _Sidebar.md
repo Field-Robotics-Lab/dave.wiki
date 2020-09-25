@@ -21,7 +21,6 @@
 * [Bathymetry Plugin](Bathymetry-Plugin)
 * [Ocean Current](Ocean-Current)
 * [Simple Occlusion](Occlusion)
-* Turbidity
 
 #### Scenarios
 * [Bar Retrieval](Teleop-Bar-Retrieval)
