@@ -1,7 +1,7 @@
 # 1. Install WSL2 at Windows 10
 These methods run slow with low refresh rate for the gazebo. But still works fine.
 
-WSL2 is expected to include NVIDIA hardware graphics in later times. Currently only supporting CUDA NVIDIA hardware acceleration for machine learnings.
+WSL2 is expected to include NVIDIA hardware graphics in later times. Currently only supporting CUDA NVIDIA hardware acceleration for machine learnings. Some updates will be made when the official Windows Update reach Build 20145 ([Ref link](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)).
 
 ## Check windows version
 
