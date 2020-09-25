@@ -78,7 +78,7 @@ To illustrate the capabilities of the project we will develop a small number of 
 The existing UUV Simulator includes generic methods for modeling the hydrodynamics of vehicle and propulsion, as well as a small number of specific ROV and AUV physical/visual models.  Custom vehicles can be implemented by changing the rigid body and hydrodynamic coefficients and including a visual mesh.
 
 * Release 1.0: Use of existing UUV Simulator vehicles
-* Release 2.0: Generation of typical COTS ROV and AUV platforms to extend the library of general surrogate vehicles and to illustrate the process of integrating custom vehicle designs.
+* Release 2.0: Generation of typical COTS ROV and AUV platforms to extend the library of general surrogate vehicles and to illustrate the process of integrating custom vehicle designs. Six new vehicles added, including three glider models.
 
 
 
