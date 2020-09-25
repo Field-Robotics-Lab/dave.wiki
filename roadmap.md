@@ -50,10 +50,13 @@ Ocean sensing for navigation, perception and manipulation is distinctively diffe
 
 ### Manipulator Models
 
-* COTS u/w manipulators: Tutorial wiki on how to implement Gazebo model of an existing manipulator with examples of common items such as the Kraft Predator, ECA Electrical Manipulators or HDT Adroit.
+* COTS u/w manipulators:
+  * Release 1.0: Use of existing UUV Simulator vehicles
+  * Release 2.0: Addition of new model based on Kraft Predator. Tutorial explaining how to implement a Gazebo model of an existing manipulator using common examples such as the Kraft Predator, ECA Electrical Manipulators or HDT Adroit.
+  * Release 3.0: Addition of new model based on HDT Adroit.
 * Force feedback
-  * Release 1.0: Prototype of joint-based force feedback ROS interface to aid in perception during manipulation.
-  * Release 2.0: Verification of force feedback interface.
+  * Release 2.0: Prototype of joint-based force feedback ROS interface to aid in perception during manipulation.
+  * Release 3.0: Verification of force feedback interface.
 
 ### Demonstration Scenarios
 To illustrate the capabilities of the project we will develop a small number of demonstration scenarios.
