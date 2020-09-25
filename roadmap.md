@@ -34,14 +34,17 @@ In the discussion below we use the term _model_ inclusively, in reference to the
 Ocean sensing for navigation, perception and manipulation is distinctively different from sensing in other robotic domains where Gazebo has been successfully adopted. The ability to generate real-time measurement data with “authentic sensor pathologies”[^1] provides general support for the community and lowers the barrier for ocean robotic developers to apply the mature Gazebo infrastructure.  The lists below are sensing modalities in approximate order of priority.
 
 * Doppler velocity log.
-  * Release 1.0: Current implementation is an extension of WHOI ds_sim.  Implements core functionality, including water-tracking.  
-  * Release 2.0: Next step is to improve model authenticity  based on experimental analysis.
+  * Release 1.0: Current implementation is an extension of WHOI ds_sim.  Implements core functionality, including water-tracking.
+  * Release 2.0: Upgraded water tracking and defined current profiling message. Homogenous current profile output incorporated into plugin.
+  * Release 3.0: Next step is to improve model authenticity  based on experimental analysis.
 * Forward looking and high-frequency multibeam sonar.  Generate raw sonar information in a common, open format for use in a variety of post-processing and viewer applications.
-  * Release 1.0: Single-beam example, implemented using existing Gazebo gpu_ray elements.
-  *Release 2.0: Extend to multiple beams, e.g., forward-looking and multibeam sonar. Develop custom Gazebo sensor type to implement functionality, perhaps better usage of GPU.
+  * Release 1.0: Develop model and implementation plan for protoype of single-beam sonar.
+  * Release 2.0: Implemented prototype of single-beam sonar in Pythong using existing Gazebo gpu_ray elements.
+  * Release 3.0: Extend to multiple beams, e.g., forward-looking and multibeam sonar. Port to C++ plugin and develop custom Gazebo sensor type to implement functionality. Evaluate performance and improve efficiency to run in real time.
 * Underwater lidar
-  * Release 1.0: Modify existing plugins though exposed parameters to simulate properties of u/w lidar.
-  * Release 2.0: Investigate if it is necessary to add functionality to lidar model to be able to generate synthetic u/w lidar.  
+  * Release 1.0: Modify existing plugins through exposed parameters to simulate properties of u/w lidar.
+  * Release 2.0: Integrate plugin into Dave environment so device can be mounted to available vehicles.
+  * Release 3.0: Improve integration so Lidar output responds to changes in turbidity.  
 * Ultrashort Baseline
   * Release 2.0: USBL sensor plugin with ROS interface with simple noise and failure models.
 
