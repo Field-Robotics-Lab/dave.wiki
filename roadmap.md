@@ -55,7 +55,7 @@ Ocean sensing for navigation, perception and manipulation is distinctively diffe
   * Release 2.0: Addition of new model based on Kraft Predator. Tutorial explaining how to implement a Gazebo model of an existing manipulator using common examples such as the Kraft Predator, ECA Electrical Manipulators or HDT Adroit.
   * Release 3.0: Addition of new model based on HDT Adroit.
 * Force feedback
-  * Release 2.0: Prototype of joint-based force feedback ROS interface to aid in perception during manipulation.
+  * Release 1.0: Prototype of joint-based force feedback ROS interface to aid in perception during manipulation.
   * Release 3.0: Verification of force feedback interface.
 
 ### Demonstration Scenarios
