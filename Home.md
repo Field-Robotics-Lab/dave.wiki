@@ -6,6 +6,7 @@ For quick starts we recommend the following options:
 
 * For a high-level overview, see the release highlight videos:
     * [Release 2.0.0 Highlight Video, September 2020](https://vimeo.com/462024036)
+        * Narrated version of the [Electrical Mating](https://vimeo.com/463124725) demonstration.
     * [Release 1.0.0 Highlight Video, June 2020](https://vimeo.com/426414758).
 * For an overview of what is included in the most recent release, see the [Changelog](https://github.com/Field-Robotics-Lab/dave/blob/master/Changelog.md)
 * To review the project plans and priorities for future development efforts, review the [Dave Roadmap](roadmap) and consider submitting an issue or pull request.
