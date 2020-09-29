@@ -1,3 +1,5 @@
+A plugin that automatically spawns and removes bathymetry DEM grids converted preliminarily from NOAA bathymetry data.
+
 * The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
 
 ## Video clip
