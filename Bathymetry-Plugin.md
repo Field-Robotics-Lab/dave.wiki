@@ -1,14 +1,32 @@
-A plugin that automatically spawns and removes bathymetry DEM grids converted preliminarily from NOAA bathymetry data.
+# Contents
 
-* The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
+<!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
+<!--
+ cat bathymetry_plugin.md | ./gh-md-toc -
+-->
 
-## Video clip
+* [Overview](#overview)
+* [Tutorial: How-to](#tutorial-how-to)
+   * [Quickstart](#quickstart)
+   * [Plugin settings](#plugin-settings)
+   * [Video clip](#video-clip)
+* [For more bathymetry tiles](#importing-more-bathymetry-data)
 
-[Video tutorial link (2 min 50 sec)](https://youtu.be/jxifYkoMM3w?t=135)
+# Overview
 
-[![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://youtu.be/jxifYkoMM3w?t=135)
+A bathymetry integration plugin that automatically spawns and removes bathymetry DEM grids converted preliminarily from NOAA bathymetry data.
+- Features
+   - Automatic spawn/remove with vehicle locations
+   - Overlaps for mission continuity
 
-## How-to
+
+*The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
+
+
+![Bathymetry-Plugin-Highlight](https://user-images.githubusercontent.com/7955120/94642623-9db9c880-031f-11eb-9a9e-d56bd07abe6e.gif)
+
+## Tutorial: How-to
+### Quickstart
 0. Close all running gazebo
 ```bash
 pkill gzserver
@@ -29,6 +47,7 @@ vertical_angle: 0.0"
 ```
 The Rexrov wil drift away due to input ocean current velocity pushing it to the edge of the loaded grid tile. When the Rexrov meets the edge, the new tile will be loaded beyond the overlap region.
 
+### Plugin settings
 The details of the plugin settings are described at the end of the dave_bathy.world file
 ```
     <plugin name="bathy_dave_plugin" filename="libbathy_dave_plugin.so">
@@ -52,6 +71,13 @@ dave\uuv_dave\urdf\rexrov_oberon7_with_bathy.xacro
       </plugin>
   </gazebo>
 ```
+### Video clip
+
+[Video tutorial link (2 min 50 sec)](https://youtu.be/jxifYkoMM3w?t=135)
+
+[![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://youtu.be/jxifYkoMM3w?t=135)
+
+
 
 # Importing more bathymetry data 
 - Advanced, approx. 2 hours at initial set-up, approx. 0.5 hours for conversions
