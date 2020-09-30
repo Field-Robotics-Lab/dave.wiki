@@ -18,7 +18,7 @@
   * [FLS](fls_model_standalone)
 
 #### Environment
-* [Bathymetry Plugin](Bathymetry-Plugin)
+* [Bathymetry Integration](Bathymetry-Integration)
 * [Ocean Current](Ocean-Current)
 * [Simple Occlusion](Occlusion)
 
