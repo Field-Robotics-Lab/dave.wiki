@@ -99,3 +99,9 @@ Similarly, to cause the sensor to tilt up 10&deg; (π/18), run:
 ```
 rostopic pub /nps_uwl/uwl_cmd/tilt std_msgs/Float32 -- 0.17453292519
 ```
+
+## Launch Mounted to ROV
+Run the following to launch a demonstration of the underwater lidar device mounted to a Rexrov vehicle with an Oberon7 arm attached:
+```
+roslaunch uuv_dave uuv_uwl.launch
+```
