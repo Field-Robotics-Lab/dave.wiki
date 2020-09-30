@@ -14,10 +14,12 @@
 
 # Overview
 
-A bathymetry integration plugin that automatically spawns and removes bathymetry DEM grids converted preliminarily from NOAA bathymetry data.
+A bathymetry integration plugin that automatically spawns and removes bathymetry DEM grids converted preliminarily from high-resolution NOAA bathymetry data.
 - Features
    - Automatic spawn/remove with vehicle locations
    - Overlaps for mission continuity
+
+The plugin is defined at `.world` file and would require input settings used for preliminarily converted bathymetry data (prefix, spacings, number of columns/rows, anchored latitude/longitude) and a projection frame (epsg coordinate frame). The bathymetry tile data is located at `dave/bathy_dave_plugin/bathymetry/`.Also, each robot will provide its locations with intervals defined at `urdf`. The plugin is also usable for multiple robots.
 
 
 *The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
