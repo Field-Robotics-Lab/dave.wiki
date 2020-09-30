@@ -69,7 +69,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 ## Environmental Modeling 
 
-* [Bathymetry generation and auto spawning](Bathymetry-Plugin): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
+* [Bathymetry generation and auto spawning](Bathymetry-Integration): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
 * [Simple Occlusion](Occlusion): A simple example of bottom occlusion due to silt or object occlusion due to marine growth.
 
 
