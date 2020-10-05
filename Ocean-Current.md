@@ -10,7 +10,7 @@ Constant ocean current
 * Definable with magnitude, horizontal angle, vertical angle, time period.
 * "Constant" indicates that magnitude and angles remain fixed.
 
-It is important to note that the current velocity is calculated in Gazebo's ENU reference frame since it does not recognize the SNAME convention. If you visualize the simulation output in RViz, you can subscribe to the topic `/<model_name>/current_velocity_marker` to see an arrow indicating the direction of the current velocity. The marker disappears if the current velocity is set to zero. 
+It is important to note that the current velocity is calculated in Gazebo's ENU reference frame since it does not recognize the SNAME convention. If you want to visualize the simulation output in RViz, you can subscribe to the topic `/<model_name>/current_velocity_marker` to see an arrow indicating the direction of the current velocity. The marker disappears if the current velocity is set to zero. 
 ***
 
 ## Video clip
