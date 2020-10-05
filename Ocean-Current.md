@@ -1,6 +1,6 @@
 This document describes the capabilities of the ocean current plugin and provides tutorials showing how to modify its behavior.
 
-* The ocean current plugin is inherited from the UUV simulator. 
+* The ocean current plugin is inherited from the UUV simulator. [link](https://github.com/uuvsimulator/uuv_simulator/wiki/Applying-disturbances-during-the-simulation#current-velocity)
 * The user must specify mean velocity and direction in the world SDF file.
 * The plugin is integrated with the current velocity update function of vehicles at each frame. 
 * The current velocity updates incorporate a Gauss-Markov model to simulate noise disturbances, which is typical for ocean current representations. 
@@ -9,6 +9,8 @@ This document describes the capabilities of the ocean current plugin and provide
 Constant ocean current
 * Definable with magnitude, horizontal angle, vertical angle, time period.
 * "Constant" indicates that magnitude and angles remain fixed.
+
+It is important to note that the current velocity is calculated in Gazebo's ENU reference frame since it does not recognize the SNAME convention. If you visualize the simulation output in RViz, you can subscribe to the topic `/<model_name>/current_velocity_marker` to see an arrow indicating the direction of the current velocity. The marker disappears if the current velocity is set to zero. 
 ***
 
 ## Video clip
