@@ -59,7 +59,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 * [Forward Looking Sonar - Standalone](fls_model_standalone)
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
     * [DVL Water Tracking and Current Profiling](DVL-Water-Tracking)
-
+    * [DVL Seabed Gradient Estimation](DVL-Seabed-Gradient)
 ## Manipulation
 
 * [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin): Youssef's GSoC demo of a custom plugin to implement the subsea mating of an electrical connector.  The plugin implements constraints on alignment and forces necessary to complete the manipulation.
