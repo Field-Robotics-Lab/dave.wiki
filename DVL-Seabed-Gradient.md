@@ -1,7 +1,7 @@
 # Visualize Seabed Gradient with DVL
 
-This example demonstrates a simple method for moving a DVL through a scene in 
-Gazebo and generating a gradient map of the seabed.
+This example demonstrates a simple method for moving a DVL sensor through a 
+scene in Gazebo and generating a gradient map of the seabed.
 
 ## Launching Example
 
