@@ -80,7 +80,7 @@ estimated range combined with the sensor layout described in
 The `/gazebo/model_states` topic is published by gazebo and is required for
 keeping track of the model location within the world.
 
-`/gazebo/model_states/` and `/cmd_vel` from `teleop_twist_keyboard` is used 
+`/gazebo/model_states/` and `/cmd_vel` from `teleop_twist_keyboard` are used 
 to set the twist of the model with the `SetModelState` service.
 
 `dvl_gradient` contains a `geometry_msgs/Point` message which packages the
@@ -95,4 +95,4 @@ gradient measurements. The node subscribes to:
 /dvl_gradient
 ```
 The `scipy.interpolate.griddata` function is used to bin the data gathered
-while traversing the world and is linearly interpolated.
+while traversing the world which is linearly interpolated.
