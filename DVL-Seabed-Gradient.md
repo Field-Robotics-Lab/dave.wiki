@@ -22,7 +22,7 @@ three nodes:
 ```
 ### Generating the Gradient Map
 
-The launch script should spawn a gazebo window and a matplotlib figure 
+The launch script should spawn a gazebo window and a figure 
 containing three empty subplots.
 
 [[/images/dvl_gradient_startup.png]]
