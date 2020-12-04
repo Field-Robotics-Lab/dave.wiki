@@ -10,6 +10,9 @@ Launch the tutorial:
 ```
 roslaunch usbl_gazebo tutorial.launch
 ```
+Gazebo will be launch and one may see the following scene
+
+
 
 Echo the position of the transponder as reported by the transceiver
 ```
