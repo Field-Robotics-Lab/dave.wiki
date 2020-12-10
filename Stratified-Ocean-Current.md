@@ -1,3 +1,16 @@
+# Contents
+
+<!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
+<!--
+ cat fls_model_standalone.md | ./gh-md-toc -
+-->
+
+
+* [Background](#background)
+  * [Basic definitions and implementation](#basic-definitions-and-implementation) 
+* [Constant ocean current quickstart](#Constant-ocean-current-quickstart)
+* [Stratified ocean current quickstart](#Stratified-ocean-current-quickstart)
+
 This document describes the capabilities of the ocean current plugin and provides tutorials showing how to modify its behavior.
 
 * The ground plane for the stratified ocean current plugin is inherited from the UUV simulator's ocean current plugin. [link](https://github.com/uuvsimulator/uuv_simulator/wiki/Applying-disturbances-during-the-simulation#current-velocity)
@@ -30,7 +43,7 @@ The ocean current velocity <img src="https://render.githubusercontent.com/render
 where <img src="https://render.githubusercontent.com/render/math?math=\textbf{\omega}"> is random noise and <img src="https://render.githubusercontent.com/render/math?math=\textbf{\mu} \geq 0"> (typically zero) is constant.
 
 
-## Implementation in UUV simulator codes
+## Basic definitions and implementation
 
 The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eacfb2d7ed7569f4726881f7f289db/uuv_gazebo_worlds/worlds/ocean_waves.world#L76) consists of the following section to define ocean currents and statistics and it is self-explanatory.
 
@@ -125,7 +138,7 @@ double GaussMarkovProcess::Update(double _time)
 }
 ```
 
-# Quickstart (Constant ocean current)
+# Constant ocean current quickstart
 1. Start standard ocean_world world without ocean current
     ```
     roslaunch uuv_dave uuv_dave.launch
@@ -227,7 +240,7 @@ The change will register on your `rqt_plot` display. It should looks something l
 
 ***
 
-# Quickstart (Stratified ocean current)
+# Stratified ocean current quickstart
 **WARNING: fix csv database file path at world file**
 - location : `uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world/<database>` 
 ```bash
