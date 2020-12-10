@@ -66,7 +66,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 * [Retrieving a bar from the seafloor](Teleop-Bar-Retrieval): Coordinated telecoperation of vehicle and manipulator.
 
 ## Environmental Modeling 
-* [Stratified Ocean Current Models](ocean-current):  A plugin for stratified ocean current.
+* [Stratified Ocean Current Models](Stratified-Ocean-Current):  A plugin for stratified ocean current.
 * [Bathymetry generation and auto spawning](Bathymetry-Integration): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
 * [Simple Occlusion](Occlusion): A simple example of bottom occlusion due to silt or object occlusion due to marine growth.
 
