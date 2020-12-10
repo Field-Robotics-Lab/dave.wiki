@@ -259,13 +259,6 @@ if you are familiar with rviz configurations `/<model_name>/current_velocity_mar
    - `uuv_ws/src/dave/uuv_dave/worlds/transientOceanCurrentDatabase.csv`
    - 3 columns, North direction velocity [m/s], East direction velocity [rad], Depth [m]
 
-## Run commands
-```bash
-# fix the csv database file path first !
-roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
-rostopic /hydrodynamics/current_velocity/twist/linear
-```
-
 ## Publishing ROS msgs
 - `/hydrodynamics/current_velocity` 
    - A single 3 dimensional vector of velocities n vehicle body frame (1 body only)
