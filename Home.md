@@ -54,7 +54,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 ## Perception and Sensing
 
-* [Forward Looking Sonar - Standalone](fls_model_standalone)
+* [Multibeam Forward Looking Sonar](mb_fls_plugin)
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
     * [DVL Water Tracking and Current Profiling](DVL-Water-Tracking)
     * [DVL Seabed Gradient Estimation](DVL-Seabed-Gradient)
@@ -74,7 +74,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 # Descriptions
 Descriptions of how things work, how certain aspects of the project are implemented (descriptions of the methods and techniques used by developer) or results of reverse engineering existing implementations.  May include recommendations for further work and improvements.
 
-* UUV Simulator [Image Sonar](image_sonar_description): Description of foward looking sonar implementation.
+* UUV Simulator [Image Sonar](image_sonar_description), [Forward Looking Sonar - Standalone](fls_model_standalone) : Description of foward looking sonar implementation.
 * UUV Simulator [Doppler Velocity Loggers](dvl_description): Description of UUV Simulator and WHOI DSL environment DVL plugin implementations.
 
 
