@@ -1,25 +1,21 @@
 This document describes the capabilities of the ocean current plugin and provides tutorials showing how to modify its behavior.
 
-* The ocean current plugin is inherited from the UUV simulator. [link](https://github.com/uuvsimulator/uuv_simulator/wiki/Applying-disturbances-during-the-simulation#current-velocity)
+* The ground plane for the stratified ocean current plugin is inherited from the UUV simulator's ocean current plugin. [link](https://github.com/uuvsimulator/uuv_simulator/wiki/Applying-disturbances-during-the-simulation#current-velocity)
 * The user must specify mean velocity and direction in the world SDF file.
-* The plugin is integrated with the current velocity update function of vehicles at each frame. 
+* The plugin is integrated with the current velocity update function of vehicles at each frame.
 * The current velocity updates incorporate a Gauss-Markov model to simulate noise disturbances, which is typical for ocean current representations. 
+* CSV Database of stratified ocean current is being read and published.
 
 #### Current Capability: 
 Constant ocean current
 * Definable with magnitude, horizontal angle, vertical angle, time period.
 * "Constant" indicates that magnitude and angles remain fixed.
+Stratified (constant) ocean current
+* Definable with North direction velocity [m/s], East direction velocity [rad], Depth [m]
+* "constant" indicates that time period is fixed to 'always'
 
 It is important to note that the current velocity is calculated in Gazebo's ENU reference frame since it does not recognize the SNAME convention. If you want to visualize the simulation output in RViz, you can subscribe to the topic `/<model_name>/current_velocity_marker` to see an arrow indicating the direction of the current velocity. The marker disappears if the current velocity is set to zero. 
 ***
-
-## Video clip
-
-[Video link (50 sec)](https://www.youtube.com/watch?v=QrcrnN9_lEo)
-
-[![Video link (50 sec)](https://img.youtube.com/vi/QrcrnN9_lEo/0.jpg)](https://www.youtube.com/watch?v=QrcrnN9_lEo)
-
-
 
 # Background
 ## Gauss-Markov model for ocean current velocity and disturbances [1]
@@ -129,7 +125,7 @@ double GaussMarkovProcess::Update(double _time)
 }
 ```
 
-# Tutorials
+# Quickstart (Constant ocean current)
 1. Start standard ocean_world world without ocean current
     ```
     roslaunch uuv_dave uuv_dave.launch
@@ -190,7 +186,7 @@ rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0,
 The change will register on your `rqt_plot` display. It should looks something like this:
 ![NoiseChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672904-a4b84c80-c7ae-11ea-9bcf-c1ca89c1ae40.png)
 
-# <a name="UnderwaterObjectPlugin"></a>Note: Ocean current relies on the underwater object plugin
+### <a name="UnderwaterObjectPlugin"></a>Note: Ocean current relies on the underwater object plugin
 * In order for a model to be affected by current, its SDF description must include the Underwater Object plugin (`libuuv_underwater_object_ros_plugin.so`).  
 * The following SDF snippet corresponds to the [Rexrov](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  
 * The `flow_velocity_topic` element specifies the ROS topic (including namespace) to which the plugin will subscribe for current information.  
@@ -221,6 +217,85 @@ The change will register on your `rqt_plot` display. It should looks something l
       <robotNamespace>/rexrov/</robotNamespace>
     </plugin>
 ```
+
+#### Video clip
+
+[Video link (50 sec)](https://www.youtube.com/watch?v=QrcrnN9_lEo)
+
+[![Video link (50 sec)](https://img.youtube.com/vi/QrcrnN9_lEo/0.jpg)](https://www.youtube.com/watch?v=QrcrnN9_lEo)
+
+
+***
+
+# Quickstart (Stratified ocean current)
+**WARNING: fix csv database file path at world file**
+- location : `uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world/<database>` 
+```bash
+## fix the csv database file path first !
+roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+rostopic /hydrodynamics/current_velocity/twist/linear
+```
+if you are familiar with rviz configurations `/<model_name>/current_velocity_marker` will make an arrow indicating ocean current
+
+## Configuration file locations
+- `world plugin` configuration : 
+   - `uuv_ws/src/dave/uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world`
+```xacro
+<plugin name="underwater_current_plugin" filename="libdave_underwater_current_ros_plugin.so">
+      <namespace>hydrodynamics</namespace>
+      <depth_dependent_current>
+        <topic>current_velocity</topic>        <database>/home/eric/uuv_ws/src/dave/uuv_dave/worlds/transientOceanCurrentDatabase.csv</database> 
+```
+- `model plugin` configuration 
+     - `uuv_ws/src/dave/uuv_dave/urdf/rexrov_oberon7.xacro`
+
+```xacro
+      <plugin name="dave_transient_current_plugin" filename="libdave_transient_current_plugin.so">
+        <base_link_name>$(arg namespace)/base_link</base_link_name>
+      </plugin>
+```
+
+- depth-dependent ocean current database 
+   - `uuv_ws/src/dave/uuv_dave/worlds/transientOceanCurrentDatabase.csv`
+   - 3 columns, North direction velocity [m/s], East direction velocity [rad], Depth [m]
+
+## Run commands
+```bash
+# fix the csv database file path first !
+roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+rostopic /hydrodynamics/current_velocity/twist/linear
+```
+
+## Publishing ROS msgs
+- `/hydrodynamics/current_velocity` 
+   - A single 3 dimensional vector of velocities n vehicle body frame (1 body only)
+   - Generic `geometry_msgs::TwistStamped` format. X, Y, Z velocities saved in twist.linear.x, twist.linear.y, twist.linear.z.
+- `/hydrodynamics/stratified_current_velocity`
+   - Arrays of 3 dimensional vectors and arrays of depths in NED world frame.
+   - Custom `dave_world_ros_plugins_msgs::StratifiedCurrentVelocity` format. Consists of float32[] depths, velocity North, velocityEast, velocityDown
+```
+depths: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
+velocityNorth: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.5, 0.5]
+velocityEast: [1.5, 2.0, 1.5, 1.0, 0.5, 0.0, 0.5, 1.0, 1.5, 1.0, 0.5, 2.0]
+velocityDown: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+---
+depths: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
+velocityNorth: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.5, 0.5]
+velocityEast: [1.5, 2.0, 1.5, 1.0, 0.5, 0.0, 0.5, 1.0, 1.5, 1.0, 0.5, 2.0]
+velocityDown: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+---
+# contd.
+```
+
+## Notes
+- Modified from `uuv_world_plugin` of `uuv_simulator`
+- The original plugins are structured as `world plugin` defined at `.world` file. In order to obtain vehicle depth, new `model plugin` is added to be defined at each model `xacro` file.
+- The database (table, csv file) is located at a directory alongside world files and its path configured at world file for `world plugin`
+- The base_link name is required at `model plugin` which is defined at each model `xacro` file.
+
+## Basic diagram for plugin structures
+![PluginDiagram](https://user-images.githubusercontent.com/7955120/95210955-f826bd80-0826-11eb-8c86-d78143ebfbbe.png)
+
 
 ### References
 
