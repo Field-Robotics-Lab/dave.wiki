@@ -289,7 +289,6 @@ velocityDown: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
 ## Basic diagram for plugin structures
 ![PluginDiagram](https://user-images.githubusercontent.com/7955120/95210955-f826bd80-0826-11eb-8c86-d78143ebfbbe.png)
 
-
 ### References
 
 [1] [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf). (pp. 223-4)
