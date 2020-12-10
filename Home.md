@@ -50,8 +50,6 @@ Working examples of simulation capabilities intended demonstrate specific elemen
     * [Dave ROV Models](vehicle_examples): Custom ROV's
     * [Dave Glider Models](Glider-Models): Underwater and wave glider model examples.
     * [UUV Simulator Models](uuv_sim_vehicles): ROV and AUV models from UUV Simulator project.
-* [Sensor Models](tbd):  Illustration of existing sensor models.
-* [Ocean Current Models](ocean-current):  Illustration of existing ocean current models.
 * [Manipulator-Models](Manipulator-Models)
 
 ## Perception and Sensing
@@ -68,7 +66,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 * [Retrieving a bar from the seafloor](Teleop-Bar-Retrieval): Coordinated telecoperation of vehicle and manipulator.
 
 ## Environmental Modeling 
-
+* [Stratified Ocean Current Models](ocean-current):  A plugin for stratified ocean current.
 * [Bathymetry generation and auto spawning](Bathymetry-Integration): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
 * [Simple Occlusion](Occlusion): A simple example of bottom occlusion due to silt or object occlusion due to marine growth.
 
