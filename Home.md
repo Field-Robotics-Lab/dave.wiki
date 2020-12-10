@@ -54,7 +54,7 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 
 ## Perception and Sensing
 
-* [Multibeam Forward Looking Sonar](mb_fls_plugin)
+* [Multibeam Forward Looking Sonar](Multibeam-Forward-Looking-Sonar)
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
     * [DVL Water Tracking and Current Profiling](DVL-Water-Tracking)
     * [DVL Seabed Gradient Estimation](DVL-Seabed-Gradient)
