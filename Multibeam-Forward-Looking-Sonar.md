@@ -71,4 +71,16 @@ source ~/uuv_ws/devel/setup.bash
 ```bash
 roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch verbose:=true
 ```
+![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
+
 ## Configuration
+### Viewport properties
+Depth camera configuration, FOV, Clip, nBeams, nRays
+
+### Sonar properties
+Sonar Freq, Bandwidth, Soundspeed, Source Level
+
+### Plugin properties
+Ray skips, Max distance, writeLog/intrval, DebugFlag, Publishing topic names
+
+### ROS Interface 
