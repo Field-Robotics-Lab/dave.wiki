@@ -1,5 +1,3 @@
-# vcstool
-
 [vcstool](https://github.com/dirk-thomas/vcstool) makes managing workspaces for a project with multiple repositories much easier (creating, updating, etc).
 It's easy to maintain repos files for past versions of the project. This makes it easier to create a workspace for that specific version of the project.
 
