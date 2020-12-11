@@ -32,3 +32,6 @@ git clone https://bitbucket.org/whoidsl/ds_msgs.git
 
 ## Note: vcstool
 Some users may prefer to use [vcstool](http://wiki.ros.org/vcstool) to clone and manage these repositories. Although this is not officially supported, `vcstool` creates an abstract layer over lower-level version control client tools like `git`, and can be convenient for working with several repositories at the same time. Please refer to the `vcstool` documentation for details and installation instructions.
+
+There are community supported [repos files](https://github.com/Field-Robotics-Lab/dave/blob/master/repos/dave_sim.repos) 
+that can be used with `vcstool` along with [instructions](https://github.com/Field-Robotics-Lab/dave/wiki/vcstool).
