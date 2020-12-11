@@ -3,7 +3,7 @@ It's easy to maintain repos files for past versions of the project. This makes i
 
 ## DAVE workspace creation with vcstool
 
-Create the DAVE workspace from the included [repos file](https://github.com/Field-Robotics-Lab/dave/blob/master/repos/dave_sim.repos)
+Create the DAVE workspace from the included [repos file](https://github.com/Field-Robotics-Lab/dave/blob/master/repos/dave_sim.repos).
 
   ```bash
   sudo apt install python-vcstool
