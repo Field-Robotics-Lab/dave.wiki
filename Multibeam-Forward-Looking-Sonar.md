@@ -22,8 +22,10 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [CUDA Library Installation](#CUDA-Library-Installation)
 * [Quickstart](#Quickstart)
   * [Launch Command](#Launch-command)
+      * [Sonar image](#Sonar-image)
   * [Configuration](#Configuration)
   * [Benchmraks](#benchmarks)
+      * [Computation time benchmark](#Computation-time-benchmark)
 
 
 ***
@@ -115,6 +117,12 @@ source ~/uuv_ws/devel/setup.bash
 ```bash
 roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch verbose:=true
 ```
+[[/screenshots_fls_v1/p900_tank.png]]
+### Sonar image
+#### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
+![image](https://user-images.githubusercontent.com/7955120/102041571-24584f00-3e13-11eb-9370-540f1af71d7b.png)
+#### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/scripts/plotRawData.m)
+![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
 
 ## Configuration
 Parameters for the sonar is configured at each `model.sdf` file.
@@ -175,14 +183,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 ```
 
 ## Benchmarks
-[[/screenshots_fls_v1/p900_tank.png]]
-### Image results
-#### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
-![image](https://user-images.githubusercontent.com/7955120/102041571-24584f00-3e13-11eb-9370-540f1af71d7b.png)
-#### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/scripts/plotRawData.m)
-![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
-
-### Computation time benchmark results
+### Computation time benchmark
 -  at workstation (i9-9900K 3.6GHz, Nvidia GeForce RTX 2080Ti)
 - 10 Hz achievable with Ray and Range reduced
 
