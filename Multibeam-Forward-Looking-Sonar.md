@@ -19,6 +19,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
       * [Beam pattern](#Beam-pattern)
       * [References](#References)
 * [Requirements](#Requirements)
+  * [CUDA Library Installation](#CUDA-Library-Installation)
 * [Quickstart](#Quickstart)
   * [Launch Command](#Launch-command)
   * [Configuration](#Configuration)
@@ -80,7 +81,7 @@ The model is based on a ray-based spatial discretization of the model facets, be
 
 # Requirements
 This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. Discrete NVIDIA Graphics card is required.
-## Install CUDA Library
+## CUDA Library Installation
 **Option 1**. Install CUDA on the host machine (I installed latest version CUDA 11 [download link](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=debnetwork))
 
 **Option 2**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project.
