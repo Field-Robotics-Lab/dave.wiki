@@ -39,7 +39,7 @@ Sonar equations do not consider phase, reverberations between rays
 - **Target strength, Surface/Bottom loss** : Material, incident angle dependent target strength can be used for different objects. Obtainig correct coefficients is difficult requring calculation of reflection/transmission between layers.
 
 ### Plugin diagram
-![image](https://user-images.githubusercontent.com/7955120/98117980-d421cf00-1eed-11eb-90b5-565705c69909.png)
+![image](https://user-images.githubusercontent.com/7955120/102045341-27a40880-3e1c-11eb-86c4-e8aea3fdbf57.png)
 
 
 ***
