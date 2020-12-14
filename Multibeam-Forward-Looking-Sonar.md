@@ -14,8 +14,11 @@ Previous sonar sensor plugins were based on image processing realms by translati
    * [Characteristics/fidelity/Features](#Characteristics/fidelity/Features)
 * [Requirements](#Requirements)
 * [Quickstart](#Quickstart)
+  * [Launch Command](#Launch-command)
   * [Configuration](#Configuration)
 
+
+***
 
 # Background
 ## Characteristics/fidelity/Features
@@ -67,7 +70,12 @@ cd ~/uuv_ws/src/nps_uw_sensors_gazebo/docker/
 source ~/uuv_ws/devel/setup.bash
 ```
 
+
+***
+
+
 # Quickstart
+## Launch command
 ```bash
 roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch verbose:=true
 ```
