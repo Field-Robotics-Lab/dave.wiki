@@ -52,12 +52,12 @@ This plugin demands high computation costs. GPU parallelization is used with Nvi
 **Option 2**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project.
 
 - build the docker image
-```
+```bash
 cd ~/uuv_ws/src/nps_uw_sensors_gazebo/docker/
 ./build.bash .
 ```
 - Run the container
-```
+```bash
 cd ~/uuv_ws/src/nps_uw_sensors_gazebo/docker/
 ./run.bash nps_uw_sensors_nvidia_cuda
 cd ~/uuv_ws
@@ -65,7 +65,7 @@ catkin_make
 source devel/setup.bash
 ```
 - Join the container from another terminal
-```
+```bash
 cd ~/uuv_ws/src/nps_uw_sensors_gazebo/docker/
 ./join.bash nps_uw_sensors_nvidia_cuda
 source ~/uuv_ws/devel/setup.bash
@@ -86,7 +86,7 @@ Parameters for the sonar is configured at each `model.sdf` file.
 ### [Viewport properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L32-L56)
 Viewport of the sonar is defined using depth camera parameters configuration including FOV, Clip(Range), nBeams, nRays
 - Field of view (FOV)
-```
+```xml
 <horizontal_fov>1.57079632679</horizontal_fov>
 ```
 - Range (clip)
@@ -106,7 +106,7 @@ Viewport of the sonar is defined using depth camera parameters configuration inc
 
 ### [Sonar properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L59-L63)
 Parameters for sonar calculation are defined also at the `model.sdf` file including Sonar Freq, Bandwidth, Soundspeed, Source Level.
-```
+```xml
 <sonarFreq>900e3</sonarFreq>
 <bandwidth>29.9e3</bandwidth>
 <soundSpeed>1500</soundSpeed>
@@ -120,7 +120,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 - `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties. 
 - `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval`
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
-```
+```xml
 <maxDistance>10</maxDistance>
 <raySkips>10</raySkips>
 <writeLog>false</writeLog>
