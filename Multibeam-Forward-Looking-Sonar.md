@@ -1,8 +1,8 @@
 # Introduction
-Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous method](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description). Here, we have developed a plugin to consider phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model.
+Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous method](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model.
 
 - Features
-   - Physical sonar beam/ray calculation with point scattering model
+   - Physical sonar beam/ray calculation with the point scattering model
    - NVIDIA CUDA core GPU parallelization
 
 # Contents
@@ -12,6 +12,12 @@ Previous sonar sensor plugins were based on image processing realms by translati
 -->
 * [Background](#background)
    * [Characteristics/fidelity/Features](#Characteristics/fidelity/Features)
+   * [Related Works](#Related-works)
+   * [Approach](#Approach)
+      * Active sonar equation
+      * Ray based beam sonar model
+      * Beam pattern
+      * References
 * [Requirements](#Requirements)
 * [Quickstart](#Quickstart)
   * [Launch Command](#Launch-command)
@@ -41,6 +47,34 @@ Sonar equations do not consider phase, reverberations between rays
 ### Plugin diagram
 ![image](https://user-images.githubusercontent.com/7955120/102045341-27a40880-3e1c-11eb-86c4-e8aea3fdbf57.png)
 
+## Related works
+Work has been published describing the development of a sonar simulation model. Two of these have developed their models into supporting robotics framework.
+
+In [Demarco, 2015](https://ieeexplore.ieee.org/document/7404349)  a Gazebo sonar sensor model is developed using ray tracing. The Gazebo ray-tracing functionality generates a 3D point cloud which is transformed into a sonar image. On inspection, the acoustic properties were either hard-coded or commented out and did not include speckle noise simulation.
+
+In [Cirqueira, 2017](https://www.sciencedirect.com/science/article/abs/pii/S0097849317301371), a GPU-based sonar simulator is developed using rasterization. They model two types of sonar: mechanically scanned imaging sonar (MSIS) and FLS. The acoustics features provided in their model are accurate and representative of sound propagation. The sonar sensor model is modeled using a virtual camera and utilizes the following three parameters to render the camera as sonar: pulse distance, echo intensity, and field-of-view. Physical tests were also conducted to compare the simulation results with the physical imaging sonar.
+
+![image](https://user-images.githubusercontent.com/7955120/102046960-bfefbc80-3e1f-11eb-8308-2c3f5cfc73c9.png)
+
+## Approach
+The model is based on a ray-based spatial discretization of the model facets, beampattern appropriate for a line array, and a point scattering model of the echo level. Referenced from [Rascon, A. (2020). FORWARD-LOOKING SONAR SIMULATION MODEL FOR ROBOTIC APPLICATIONS (Doctoral dissertation, Monterey, CA; Naval Postgraduate School).](https://calhoun.nps.edu/handle/10945/66127)
+### Active sonar equation
+![image](https://user-images.githubusercontent.com/7955120/102047480-a8fd9a00-3e20-11eb-87b1-27bef5d3f42d.png)
+![image](https://user-images.githubusercontent.com/7955120/102047524-bd419700-3e20-11eb-8d28-0831df79112f.png)
+### Ray based beam sonar model
+![image](https://user-images.githubusercontent.com/7955120/102047743-21645b00-3e21-11eb-9244-94ff3bfcf377.png)
+![image](https://user-images.githubusercontent.com/7955120/102047615-e6622780-3e20-11eb-9717-09d0d79d67f6.png)
+![image](https://user-images.githubusercontent.com/7955120/102048109-d8f96d00-3e21-11eb-8cbd-ebea4235dddd.png)
+![image](https://user-images.githubusercontent.com/7955120/102048141-ec0c3d00-3e21-11eb-8ca3-912d97bd6c2c.png)
+![image](https://user-images.githubusercontent.com/7955120/102048163-f8909580-3e21-11eb-960d-a9a402bfa1b3.png)
+![image](https://user-images.githubusercontent.com/7955120/102048181-02b29400-3e22-11eb-8384-bc01dbe65b1b.png)
+![image](https://user-images.githubusercontent.com/7955120/102048209-1100b000-3e22-11eb-8031-cbb5f682257b.png)
+### Beam pattern
+![image](https://user-images.githubusercontent.com/7955120/102048276-2fff4200-3e22-11eb-91c7-4d6e873c4b89.png)
+![image](https://user-images.githubusercontent.com/7955120/102048303-3d1c3100-3e22-11eb-92ad-55299c0eba62.png)
+![image](https://user-images.githubusercontent.com/7955120/102048351-545b1e80-3e22-11eb-879d-7c7706c234e1.png)
+### References
+![image](https://user-images.githubusercontent.com/7955120/102048366-5c1ac300-3e22-11eb-9d3f-7913de1b11d5.png)
 
 ***
 
@@ -90,14 +124,14 @@ Viewport of the sonar is defined using depth camera parameters configuration inc
 <horizontal_fov>1.57079632679</horizontal_fov>
 ```
 - Range (clip)
-```
+```xml
 <clip>
   <near>02</near> <!-- optimal 2m-60m -->
   <far>60</far>
 </clip>
 ```
 - nBeams (width), nRays (height)
-```
+```xml
 <image>
   <width>512</width>
   <height>114</height>
