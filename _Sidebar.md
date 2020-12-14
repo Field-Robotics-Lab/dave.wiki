@@ -14,8 +14,8 @@
 * [Underwater Lidar](3D-Underwater-Lidar)
 * Sonar
   * [WHN DVL Sonar](whn_dvl_examples)
+  * [NPS GPU Multibeam FLS](Multibeam-Forward-Looking-Sonar)
   * [NPS GPU Ray-based FLS](NPS-Ray-based-Sonar)
-  * [FLS](fls_model_standalone)
 
 #### Environment
 * [Bathymetry Integration](Bathymetry-Integration)
@@ -31,6 +31,7 @@
 * [Creating Gazebo models](carlos_create_models)
 * Sonar
   * [DVL](dvl_description)
+  * [Image-based FLS standalone](fls_model_standalone)
   * [Image-based Sonar](image_sonar_description)
   * [Gazebo Ray and GPU-Ray sensors](Gazebo-ROS-Ray-Sensors)
   * [GTRI-based Sonar](GTRI-based-Sonar-Notes-and-Description)
