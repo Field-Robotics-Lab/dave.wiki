@@ -14,10 +14,10 @@ Previous sonar sensor plugins were based on image processing realms by translati
    * [Characteristics/fidelity/Features](#Characteristics/fidelity/Features)
    * [Related Works](#Related-works)
    * [Approach](#Approach)
-      * Active sonar equation
-      * Ray based beam sonar model
-      * Beam pattern
-      * References
+      * [Active sonar equation](#Active-sonar-equation)
+      * [Ray based beam sonar model](#Ray-based-beam-sonar-model)
+      * [Beam pattern](#Beam-pattern)
+      * [References](#References)
 * [Requirements](#Requirements)
 * [Quickstart](#Quickstart)
   * [Launch Command](#Launch-command)
