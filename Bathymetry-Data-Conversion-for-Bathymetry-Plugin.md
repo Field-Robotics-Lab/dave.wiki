@@ -50,6 +50,7 @@ tar -xzf proj-$VERSION.tar.gz && cd proj-$VERSION
 sudo checkinstall -y -install
 proj --version
 ```
+In case if `proj --version` still indicates the old proj versions, check logs of the `sudo checkinstall -y -install` and find path where new proj libraries are installed (e.g. libproj.so.19). And copy them to path of previous proj libraries (you may find path with `locate libproj.so`) with `ln` commands (e.g. `sudo ln -s /usr/local/lib/libproj.so /usr/lib/x86_64-linux-gnu/libproj.so`, `sudo ln -s /usr/local/lib/libproj.so.19 /usr/lib/x86_64-linux-gnu/libproj.so.19`)
 
 - Install gdal
 
