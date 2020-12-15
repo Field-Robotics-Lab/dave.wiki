@@ -48,9 +48,8 @@ sudo apt-get install gmt gmt-dcw gmt-gshhg apcalc sqlite3 checkinstall libudunit
 tar -xzf proj-$VERSION.tar.gz && cd proj-$VERSION
 ./configure && make -j4
 sudo checkinstall -y -install
-proj --version
 ```
-In case if `proj --version` still indicates the old proj versions, check logs of the `sudo checkinstall -y -install` and find path where new proj libraries are installed (e.g. libproj.so.19). And copy them to path of previous proj libraries (you may find path with `locate libproj.so`) with `ln` commands (e.g. `sudo ln -s /usr/local/lib/libproj.so /usr/lib/x86_64-linux-gnu/libproj.so`, `sudo ln -s /usr/local/lib/libproj.so.19 /usr/lib/x86_64-linux-gnu/libproj.so.19`)
+Don't worry if you find new proj version is not called using `proj --version`. gdal installation below links directly with newly install proj libraries.
 
 - Install gdal
 
