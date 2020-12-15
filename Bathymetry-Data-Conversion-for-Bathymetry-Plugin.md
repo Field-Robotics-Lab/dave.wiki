@@ -48,8 +48,9 @@ sudo apt-get install gmt gmt-dcw gmt-gshhg apcalc sqlite3 checkinstall libudunit
 tar -xzf proj-$VERSION.tar.gz && cd proj-$VERSION
 ./configure && make -j4
 sudo checkinstall -y -install
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
+proj --version
 ```
-Don't worry if you find new proj version is not called using `proj --version`. gdal installation below links directly with newly install proj libraries.
 
 - Install gdal
 
@@ -64,7 +65,6 @@ make -j4
 sudo checkinstall -y -install
 export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib
 echo "export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/usr/local/lib" >> ~/.bashrc
-sudo apt-get install ./gdal_3.1.3-1_amd64.deb
 gdalinfo --version
 ```
 
