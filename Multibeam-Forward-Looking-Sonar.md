@@ -24,6 +24,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [Launch Command](#Launch-command)
       * [Sonar image](#Sonar-image)
   * [Configuration](#Configuration)
+  * [Output ROS msg](#Output-ROS-msg)
   * [Benchmraks](#benchmarks)
       * [Computation time benchmark](#Computation-time-benchmark)
 
@@ -161,7 +162,7 @@ Parameters for sonar calculation are defined also at the `model.sdf` file includ
 Calculation settings including Ray skips, Max distance, writeLog/interval, DebugFlag, Publishing topic names can be changed.
 - `maxDistance`: Defines max distance of the targets which also defines the length of the signal for each beam. Ideally, it should match with the `clip` parameter of the depth camera properties. 
 - `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties. 
-- 'plot scaler': Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
+- `plot scaler`: Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
 - `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval`
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
 ```xml
@@ -183,6 +184,15 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 <sonarImageTopicName>sonar_image</sonarImageTopicName>
 <frameName>forward_sonar_optical_link</frameName>
 ```
+
+### Output ROS msg
+The final output of the sonar image is sent in two types.
+- Topic name `sonar_image`
+  - This is a msg used internally to plot using with `rqt_image_view` package of ROS. 
+  - The data is generated using OpenCV's `CV_16UC1` format and changed into msg format using `MONO16` format
+- Topic name `sonar_image_raw`
+  - This is a msg matched with [UW APL's SonarImage.msg](https://gitlab.com/apl-ocean-engineering/imaging_sonar_msgs).
+  - The data is in `uint8`
 
 ## Benchmarks
 ### Computation time benchmark
