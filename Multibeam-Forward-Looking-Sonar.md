@@ -3,7 +3,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
 
 - Features
    - Physical sonar beam/ray calculation with the point scattering model
-   - NVIDIA CUDA core GPU parallelization
+   - NVIDIA CUDA core GPU parallelization (10Hz refresh rate with 10m range)
 
 ![ezgif com-video-to-gif(3)](https://user-images.githubusercontent.com/7955120/102456028-e9a91d80-4083-11eb-9775-adfcbc7342a5.gif)
 
