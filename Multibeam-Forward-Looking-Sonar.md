@@ -5,6 +5,8 @@ Previous sonar sensor plugins were based on image processing realms by translati
    - Physical sonar beam/ray calculation with the point scattering model
    - NVIDIA CUDA core GPU parallelization
 
+![ezgif com-video-to-gif(1)](https://user-images.githubusercontent.com/7955120/102455337-c9c52a00-4082-11eb-9da0-53a749d5cfa3.gif)
+
 # Contents
 <!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
 <!--
