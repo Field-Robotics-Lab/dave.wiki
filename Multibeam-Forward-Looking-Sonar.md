@@ -23,8 +23,8 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [CUDA Library Installation](#CUDA-Library-Installation)
 * [Quickstart](#Quickstart)
   * [Launch Command](#Launch-command)
-      * [Sonar image](#Sonar-image)
       * [Video clip](#Video-clip)
+      * [Sonar image](#Sonar-image)
   * [Configuration](#Configuration)
   * [Output ROS msg](#Output-ROS-msg)
   * [Benchmraks](#benchmarks)
@@ -126,14 +126,15 @@ source ~/uuv_ws/devel/setup.bash
 ```bash
 roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch verbose:=true
 ```
-[[/screenshots_fls_v1/p900_tank.png]]
+### Video clip 
+- [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
+![ezgif com-video-to-gif(1)](https://user-images.githubusercontent.com/7955120/102455337-c9c52a00-4082-11eb-9da0-53a749d5cfa3.gif)
+
 ### Sonar image
 #### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
 ![image](https://user-images.githubusercontent.com/7955120/102305129-885d4d80-3fa2-11eb-88bc-33952636fd64.png)
 #### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/scripts/plotRawData.m)
 ![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
-### Video clip ([youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk))
-![ezgif com-video-to-gif](https://user-images.githubusercontent.com/7955120/102455012-33910400-4082-11eb-8fd5-2c683b01045f.gif)
 
 ## Configuration
 Parameters for the sonar is configured at each `model.sdf` file.
