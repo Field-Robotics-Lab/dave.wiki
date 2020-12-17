@@ -5,7 +5,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
    - Physical sonar beam/ray calculation with the point scattering model
    - NVIDIA CUDA core GPU parallelization
 
-![ezgif com-video-to-gif(1)](https://user-images.githubusercontent.com/7955120/102455337-c9c52a00-4082-11eb-9da0-53a749d5cfa3.gif)
+![ezgif com-video-to-gif(2)](https://user-images.githubusercontent.com/7955120/102455693-5ec82300-4083-11eb-8715-a3798604ec94.gif)
 
 # Contents
 <!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
@@ -130,7 +130,7 @@ roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch verbose:=true
 ```
 ### Video clip 
 - [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
-![ezgif com-video-to-gif(1)](https://user-images.githubusercontent.com/7955120/102455337-c9c52a00-4082-11eb-9da0-53a749d5cfa3.gif)
+![ezgif com-video-to-gif(2)](https://user-images.githubusercontent.com/7955120/102455693-5ec82300-4083-11eb-8715-a3798604ec94.gif)
 
 ### Sonar image
 #### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
