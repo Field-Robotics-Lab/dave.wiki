@@ -228,4 +228,3 @@ The final output of the sonar image is sent in two types.
 - Derek Olsen
 - Carson Vogt
 - Lauran Lindzey
-- 
