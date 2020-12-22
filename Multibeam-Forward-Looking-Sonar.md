@@ -33,6 +33,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [Output ROS msg](#Output-ROS-msg)
   * [Benchmraks](#benchmarks)
       * [Computation time benchmark](#Computation-time-benchmark)
+* [Acknowledge](#Acknowledge)
 
 
 ***
@@ -219,3 +220,12 @@ The final output of the sonar image is sent in two types.
 | **Full Calculation** <br> 60 m Range <br> 114 Rays      | **0.5 Hz** | 1.7 s | 0.3 | 1.26 | 0.05 | 0.03 |
 | **Ray Reduced**  <br> 60 m Range <br> 11 Rays          | **3.0 Hz** | 0.27 s | 0.02 | 0.16 | 0.05 | 0.03 |
 | **Ray/Range Reduced**  <br> 10 m Range <br> 11 Rays | **10 Hz** | 0.06 s | 0.00 | 0.04 | 0.01 | 0.00 |
+
+# Acknowledge
+- Woensug Choi
+- Brian Bingham
+- Duane Davis
+- Derek Olsen
+- Carson Vogt
+- Lauran Lindzey
+- 
