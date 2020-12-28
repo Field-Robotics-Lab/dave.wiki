@@ -226,5 +226,6 @@ The final output of the sonar image is sent in two types.
 - Brian Bingham
 - Duane Davis
 - Derek Olsen
+- Bruce Allen
 - Carson Vogt
 - Lauran Lindzey
