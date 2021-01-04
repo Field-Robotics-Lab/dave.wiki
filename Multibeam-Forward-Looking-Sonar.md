@@ -98,7 +98,9 @@ git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
 
 ## CUDA Library Installation
 This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
+
 **Option 1**. Install CUDA on the host machine (I installed the latest version CUDA 11 [download link](https://developer.nvidia.com/cuda-downloads?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=debnetwork))
+Make sure you installed `nvidia-cuda-toolkit` too with `sudo apt install nvidia-cuda-toolkit`. Check installation with `nvcc --version`
 
 **Option 2**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project.
 
