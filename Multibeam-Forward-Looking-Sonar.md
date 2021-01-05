@@ -116,7 +116,7 @@ sudo reboot
 sudo sh cuda_11.1.1_455.32.00_linux.run
 ```
 
-**Docker**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project.
+**Docker**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project. The docker file includes Cuda installation from their [dockerfile](https://gitlab.com/nvidia/container-images/cuda/-/tree/master/dist/11.1/ubuntu18.04-x86_64). If you need to use other versions of Cuda distribution, edit it accordingly.
 
 - build the docker image
 ```bash
