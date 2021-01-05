@@ -99,7 +99,7 @@ git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
 ## CUDA Library Installation
 This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
 
-**Option 1**. Install CUDA 11.1 (on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
+**Install Cuda**. Install CUDA 11.1 (on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
 If you find conflicting nvidia driver, remove previous driver and reinstall using downloaded run file
 ```bash
 # Remove nvidia drivers
@@ -116,7 +116,7 @@ sudo reboot
 sudo sh cuda_11.1.1_455.32.00_linux.run
 ```
 
-**Option 2**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project.
+**Docker**. Use docker file located at `nps_uw_sensor_gazebo/docker` which includes CUDA installation ([reference](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)). The docker file at this PR builds `nps_uw_sensors_nvidia_cuda` docker image instead of `dave_nvidia` from dave project.
 
 - build the docker image
 ```bash
