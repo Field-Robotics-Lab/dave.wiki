@@ -172,7 +172,7 @@ Viewport of the sonar is defined using depth camera parameters configuration inc
   <far>60</far>
 </clip>
 ```
-- nBeams (width), nRays (height)
+- nBeams (width), nRays (height, also act as vertical field of view)
 ```xml
 <image>
   <width>512</width>
