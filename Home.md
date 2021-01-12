@@ -30,7 +30,7 @@ These capabilities will enable support the development of autonomous systems cap
 We welcome contributions from the robotics community. We are particularly interested in contributions that address the priorities from the [Dave Roadmap](roadmap).  To contribute, please submit an issue or a pull request.
 
 ### Community Supported Features
-In addition to our officially supported, core features, Dave also includes a number of features that are supported exclusively by community members. Click here for the current list of [community supported features](community-supported). Community supported features are distinguished from core features as follows:
+In addition to our officially supported, core features, Dave also includes a number of features that are supported exclusively by community members. Click here for the current list of [community supported features](Community-Supported-Features). Community supported features are distinguished from core features as follows:
 * We do not test the functionality of community supported features, except to verify that they do not break officially supported components.
 * Bugs and feature requests relevant to community supported features will also be addressed by community contributors.
 * When possible, pull requests pertaining to community supported features should be reviewed by the original contributors. (The Dave Team will still review to ensure that the PR does not break any core features).
