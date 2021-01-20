@@ -71,10 +71,10 @@ Gazebo multi-robot simulator, version 11.3.0
 
 * If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxize.com/post/how-to-nvidia-drivers-on-ubuntu-20-04/
 * The `nps_uw_sensors` repository requires CUDA support to compile. The simplest way to install CUDA support on Ubuntu 20 is:
-```
-sudo apt update
-sudo apt install nvidia-cuda-toolkit
-```
+    ```
+    sudo apt update
+    sudo apt install nvidia-cuda-toolkit
+    ```
     * This installs the Nvidia CUDA toolkit from the Ubuntu repository.
     * If you prefer to install the latest version directly from the CUDA repository, instructions are available here: https://linuxconfig.org/how-to-install-cuda-on-ubuntu-20-04-focal-fossa-linux 
 
