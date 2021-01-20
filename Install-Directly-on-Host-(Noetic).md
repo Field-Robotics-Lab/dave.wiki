@@ -65,7 +65,7 @@ gazebo --version
 
 which should yield something like...
 ```
-Gazebo multi-robot simulator, version 9.13.1
+Gazebo multi-robot simulator, version 11.3.0
 ```
 ## Graphics Drivers
 
