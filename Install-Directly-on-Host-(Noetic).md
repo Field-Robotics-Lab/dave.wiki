@@ -1,0 +1,103 @@
+# DRAFT
+# Install ROS and Gazebo
+
+## Install Dependencies
+```bash
+sudo apt update
+sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler qtbase5-dev libgles2-mesa-dev
+```
+
+## Install ROS Melodic
+
+* Install ROS Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
+
+  Install sources list, keys, ROS Melodic, initialize rosdep:
+
+      sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+      sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+      sudo apt update
+      sudo apt install ros-melodic-desktop-full
+      sudo apt install ros-melodic-velodyne-gazebo-plugins python-rosdep
+      sudo rosdep init
+      rosdep update
+
+  and set up `.bashrc` for working with ROS Melodic:
+
+      source /opt/ros/melodic/setup.bash
+
+## Install Other ROS Dependencies
+
+```bash
+sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins
+sudo apt upgrade libignition-math2
+```
+Note that the manipulator arm requires the `ros-melodic-effort_controllers`
+
+## Install Gazebo 9
+
+Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 7/8/2020, Gazebo 9.13.1).
+
+### Option 1: Using script
+
+Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
+
+```bash
+curl -sSL http://get.gazebosim.org | sh
+```
+
+Without reviewing this script, be careful that you are getting the appropriate version of Gazebo.
+
+### Option 2: Step-by-step
+
+It may be safer to use the step-by-step guidance from http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
+
+After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
+
+### Gazebo setup
+Run Gazebo to verify that it starts:
+```
+gazebo
+```
+Verify that a supported version of gazebo is installed with
+``` 
+gazebo --version
+```
+
+which should yield something like...
+```
+Gazebo multi-robot simulator, version 9.13.1
+```
+## Graphics Drivers
+
+If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxconfig.org/how-to-install-the-nvidia-drivers-on-ubuntu-18-04-bionic-beaver-linux
+
+# Install Dave and dependencies from source
+
+## Clone the source repositories.
+* Follow [instructions at this link](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories) to clone the source repositories you will work with.
+
+## Build
+
+```bash
+  cd ~/uuv_ws
+  catkin_make
+  ```
+
+Source new setup.bash by typing this:
+  ```bash
+  source ~/uuv_ws/devel/setup.bash
+  ```
+  Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
+
+## Test your Installation
+You may test your installation by running the reference configuration 
+
+```bash
+roslaunch uuv_dave uuv_dave.launch
+```
+which should generate a gazebo view similar to this:
+
+[[screenshots/uuv_reference_view.png]]
+
+
+More details are discussed at [[uuv_simulator_reference]].
