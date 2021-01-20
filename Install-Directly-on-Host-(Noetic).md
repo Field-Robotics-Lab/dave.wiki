@@ -7,33 +7,34 @@ sudo apt update
 sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-dbg python3-pip python3-venv ruby software-properties-common wget libeigen3-dev pkg-config protobuf-compiler qtbase5-dev libgles2-mesa-dev
 ```
 
-## Install ROS Melodic
+## Install ROS Noetic
 
-* Install ROS Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
+* Install ROS Noetic per https://wiki.ros.org/noetic/Installation/Ubuntu.  Specifically:
 
-  Install sources list, keys, ROS Melodic, initialize rosdep:
+  Install sources list, keys, ROS Noetic, initialize rosdep:
 
       sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
       sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
       sudo apt update
-      sudo apt install ros-melodic-desktop-full
-      sudo apt install ros-melodic-velodyne-gazebo-plugins python-rosdep
+      sudo apt install ros-noetic-desktop-full
+      sudo apt install ros-noetic-velodyne-gazebo-plugins python3-rosdep
       sudo rosdep init
       rosdep update
 
-  and set up `.bashrc` for working with ROS Melodic:
+  and set up `.bashrc` for working with ROS Noetic:
 
-      source /opt/ros/melodic/setup.bash
+      source /opt/ros/noetic/setup.bash
 
 ## Install Other ROS Dependencies
 
 ```bash
-sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins
+DIST=noetic
+sudo apt install ros-${DIST}-rqt-robot-plugins ros-${DIST}-effort-controllers ros-${DIST}-joy ros-${DIST}-teleop-twist-joy ros-${DIST}-teleop-twist-keyboard ros-${DIST}-teleop-tools ros-${DIST}-joy-teleop ros-${DIST}-key-teleop ros-${DIST}-geographic-info ros-${DIST}-move-base ros-${DIST}-robot-localization ros-${DIST}-robot-state-publisher ros-${DIST}-xacro ros-${DIST}-rqt ros-${DIST}-rqt-common-plugins
 sudo apt upgrade libignition-math2
 ```
-Note that the manipulator arm requires the `ros-melodic-effort_controllers`
+Note that the manipulator arm requires the `ros-noetic-effort_controllers`
 
-## Install Gazebo 9
+## Install Gazebo 11
 
 Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 7/8/2020, Gazebo 9.13.1).
 
