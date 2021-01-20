@@ -36,11 +36,9 @@ Note that the manipulator arm requires the `ros-noetic-effort_controllers`
 
 ## Install Gazebo 11
 
-Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 7/8/2020, Gazebo 9.13.1).
-
 ### Option 1: Using script
 
-Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
+Install Gazebo 11 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
 
 ```bash
 curl -sSL http://get.gazebosim.org | sh
@@ -51,6 +49,7 @@ Without reviewing this script, be careful that you are getting the appropriate v
 ### Option 2: Step-by-step
 
 It may be safer to use the step-by-step guidance from http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
+*Note*: These instructions are for installing Gazebo 11 on Ubuntu 18 (bionic). They should still work on Ubuntu 20 but some of the output will be slightly different to reflect the fact that you are running on focal.
 
 After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
 
