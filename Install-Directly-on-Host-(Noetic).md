@@ -69,7 +69,7 @@ Gazebo multi-robot simulator, version 11.3.0
 ```
 ## Graphics Drivers
 
-If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxconfig.org/how-to-install-the-nvidia-drivers-on-ubuntu-18-04-bionic-beaver-linux
+If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxize.com/post/how-to-nvidia-drivers-on-ubuntu-20-04/
 
 # Install Dave and dependencies from source
 
