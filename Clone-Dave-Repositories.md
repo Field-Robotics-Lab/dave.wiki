@@ -43,7 +43,7 @@ git clone https://bitbucket.org/whoidsl/ds_msgs.git
 
 ## UW APL repositories 
 
-Clone repositories from [APL Ocean Engineering Acoustic msg](https://github.com/apl-ocean-engineering/acoustic_msgs) to use the Multibeam Sonar Plugin
+Clone repositories from [APL Ocean Engineering Acoustic msg](https://github.com/apl-ocean-engineering/acoustic_msgs) to use the Multibeam Sonar Plugin. This is required for the example Dave environment.
 ```bash
 cd ~/uuv_ws/src
 git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
