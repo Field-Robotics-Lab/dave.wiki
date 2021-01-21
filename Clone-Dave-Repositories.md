@@ -6,16 +6,15 @@ Clone this repository and other relevant repositories provided under Field-Robot
   ```bash
   cd ~/uuv_ws/src
   git clone https://github.com/Field-Robotics-Lab/dave.git
-  git clone https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo.git
   ```
 
-Optionally, to enable the sonar plugin based on work from the Georgia Tech Research Institute, clone:
+Optionally, you may also wish to clone the following to enable additional functionality:
 
 ```bash
+  git clone https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo.git
   git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
+  git clone https://github.com/Field-Robotics-Lab/frl_msgs.git 
 ```
-
-
 
 ## UUV Simulator repositories
 
@@ -30,11 +29,6 @@ Optionally, to enable the [ECA A9 AUV](https://github.com/uuvsimulator/eca_a9.gi
 
 ```bash
   git clone https://github.com/uuvsimulator/eca_a9.git
-```
-
-To support custom messages, clone:
-```bash
-  git clone https://github.com/Field-Robotics-Lab/frl_msgs.git 
 ```
 
 ## WHOI DSL repositories 
