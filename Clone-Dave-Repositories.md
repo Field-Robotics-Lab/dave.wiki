@@ -24,8 +24,14 @@ Clone some of the [UUV Simulator repositories](https://github.com/uuvsimulator):
   git clone https://github.com/uuvsimulator/uuv_simulator.git
   git clone https://github.com/uuvsimulator/rexrov2.git
   git clone https://github.com/uuvsimulator/uuv_manipulators.git
-  git clone https://github.com/uuvsimulator/eca_a9.git
   ```
+Optionally, to enable the [ECA A9 AUV](https://github.com/uuvsimulator/eca_a9.git), clone:
+
+```bash
+  git clone https://github.com/uuvsimulator/eca_a9.git
+```
+
+
 ## WHOI DSL repositories 
 
 Clone repositories from [WHOI DSL](https://www.whoi.edu/groups/DSL/) to use the DVL plugin
