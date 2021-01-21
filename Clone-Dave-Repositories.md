@@ -22,14 +22,16 @@ Clone some of the [UUV Simulator repositories](https://github.com/uuvsimulator):
   ```bash
   cd ~/uuv_ws/src
   git clone https://github.com/uuvsimulator/uuv_simulator.git
-  git clone https://github.com/uuvsimulator/rexrov2.git
   git clone https://github.com/uuvsimulator/uuv_manipulators.git
   ```
-Optionally, to enable the [ECA A9 AUV](https://github.com/uuvsimulator/eca_a9.git) model, clone:
+Optionally, to enable the [ECA A9 AUV](https://github.com/uuvsimulator/eca_a9.git) and RexRov models, clone:
 
 ```bash
   git clone https://github.com/uuvsimulator/eca_a9.git
+  git clone https://github.com/uuvsimulator/rexrov2.git
+
 ```
+
 
 ## WHOI DSL repositories 
 
