@@ -187,12 +187,14 @@ Parameters for sonar calculation are defined also at the `model.sdf` file includ
 Calculation settings including Ray skips, Max distance, writeLog/interval, DebugFlag, Publishing topic names can be changed.
 - `maxDistance`: Defines max distance of the targets which also defines the length of the signal for each beam. Ideally, it should match with the `clip` parameter of the depth camera properties. 
 - `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties. 
+- `sensor gain`: Used to specify sensor gain for better visualization.
 - `plot scaler`: Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
 - `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval`
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
 ```xml
 <maxDistance>10</maxDistance>
 <raySkips>10</raySkips>
+<sensorGain>0.02</sensorGain>
 <plotScaler>1</plotScaler>
 <writeLog>false</writeLog>
 <debugFlag>false</debugFlag>
