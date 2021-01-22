@@ -10,10 +10,28 @@ Clone this repository and other relevant repositories provided under Field-Robot
 
 Optionally, you may also wish to clone the following to enable additional functionality:
 
+#### Underwater sensor models and plugins
 ```bash
   git clone https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo.git
-  git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
-  git clone https://github.com/Field-Robotics-Lab/frl_msgs.git 
+```
+
+#### GTRI sonar plugin
+Descriptions : [GTRI based Sonar Notes and Description](https://github.com/Field-Robotics-Lab/dave/wiki/GTRI-based-Sonar-Notes-and-Description)
+```bash
+git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
+```
+
+#### GPU Multibeam sonar (Requires NVIDIA graphics card with CUDA support. You may exclude this if not.)
+For instructions and plugin details : [Multibeam Forward Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
+```bash
+git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
+git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
+```
+
+#### Underwater glider kinematics plugins
+```bash
+git clone https://github.com/Field-Robotics-Lab/glider_hybrid_whoi.git
+git clone https://github.com/Field-Robotics-Lab/frl_msgs.git 
 ```
 
 ## UUV Simulator repositories
@@ -40,14 +58,6 @@ Clone repositories from [WHOI DSL](https://www.whoi.edu/groups/DSL/) to use the 
 cd ~/uuv_ws/src
 git clone https://bitbucket.org/whoidsl/ds_sim.git
 git clone https://bitbucket.org/whoidsl/ds_msgs.git
-```
-
-## UW APL repositories 
-
-Clone repositories from [APL Ocean Engineering Acoustic msg](https://github.com/apl-ocean-engineering/acoustic_msgs) to use the Multibeam Sonar Plugin. This is required for the example Dave environment.
-```bash
-cd ~/uuv_ws/src
-git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
 ```
 
 ## Note: vcstool
