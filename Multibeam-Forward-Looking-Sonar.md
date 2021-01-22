@@ -4,6 +4,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
 - Features
    - Physical sonar beam/ray calculation with the point scattering model
      - Generating intensity-range (A-plot) raw sonar data
+     - Publishes the data with UW APL's sonar image msg format
    - NVIDIA CUDA core GPU parallelization
      - 10Hz refresh rate with 10m range
 
@@ -22,8 +23,8 @@ Previous sonar sensor plugins were based on image processing realms by translati
       * [Ray based beam sonar model](#Ray-based-beam-sonar-model)
       * [Beam pattern](#Beam-pattern)
       * [References](#References)
-* [Requirements](#Requirements)
-  * [Acoustic msg repository](#Acosutic-msg-repository)
+* [Installation](#Installation)
+  * [Clone Repositories](#Clone-Repositories)
   * [CUDA Library Installation](#CUDA-Library-Installation)
 * [Quickstart](#Quickstart)
   * [Launch Command](#Launch-command)
@@ -89,8 +90,16 @@ The model is based on a ray-based spatial discretization of the model facets, be
 
 ***
 
-# Requirements
-## Acoustic msg repository
+# Installation
+## Clone Repositories
+### Multibeam sonar plugin repository
+The multibeam sonar sensor plugin is at [nps_uw_multibeam_sonar repository](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar)
+Make sure to include the repository on the workspace before compiling.
+```
+git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
+```
+
+### Acoustic message repository
 Final results are exported as a [SonarImage.msg](https://github.com/apl-ocean-engineering/acoustic_msgs/blob/main/msg/SonarImage.msg) of UW APL's sonar image msg format. Make sure to include the repository on the workspace before compiling.
 ```
 git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
@@ -122,12 +131,17 @@ sudo sh cuda_11.1.1_455.32.00_linux.run
 
 
 # Quickstart
-## Launch command
+## Launch commands
+The repository includes three sonar models (Blueview P900, Blueview M450, Seabat F50)
 ```bash
-roslaunch nps_uw_sensors_gazebo sonar_tank_blueview_p900.launch verbose:=true
+roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam.launch
+roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_m450_nps_multibeam.launch
+roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
 ```
+
 ### Video clip 
 - [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
+
 ![ezgif com-video-to-gif(2)](https://user-images.githubusercontent.com/7955120/102455693-5ec82300-4083-11eb-8715-a3798604ec94.gif)
 
 ### Sonar image
