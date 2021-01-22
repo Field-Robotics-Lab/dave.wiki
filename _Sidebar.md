@@ -15,7 +15,6 @@
 * Sonar
   * [WHN DVL Sonar](whn_dvl_examples)
   * [NPS GPU Multibeam FLS](Multibeam-Forward-Looking-Sonar)
-  * [NPS GPU Ray-based FLS](NPS-Ray-based-Sonar)
 
 #### Environment
 * [Bathymetry Integration](Bathymetry-Integration)
