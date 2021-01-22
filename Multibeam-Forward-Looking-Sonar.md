@@ -239,4 +239,4 @@ The final output of the sonar image is sent in two types.
 - Derek Olsen
 - Bruce Allen
 - Carson Vogt
-- Lauran Lindzey
+- Laura Lindzey
