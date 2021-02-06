@@ -241,8 +241,7 @@ The change will register on your `rqt_plot` display. It should looks something l
 ***
 
 # Stratified ocean current quickstart
-**WARNING: fix csv database file path at world file**
-- location : `uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world/<database>` 
+- Parameter for database file path location : `uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world/<database>` 
 ```bash
 ## fix the csv database file path first !
 roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
@@ -268,9 +267,9 @@ if you are familiar with rviz configurations `/<model_name>/current_velocity_mar
       </plugin>
 ```
 
-- depth-dependent ocean current database 
-   - `uuv_ws/src/dave/uuv_dave/worlds/transientOceanCurrentDatabase.csv`
-   - 3 columns, North direction velocity [m/s], East direction velocity [rad], Depth [m]
+- Stratified ocean current database 
+   - 3 columns, North direction velocity [m/s], East direction velocity [m/z], Depth [m]
+   - Database tag can accept full path or filename for .csv within the uuv_dave/worlds folder
 
 ## Publishing ROS msgs
 - `/hydrodynamics/current_velocity` 
