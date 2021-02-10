@@ -256,7 +256,9 @@ if you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 <plugin name="underwater_current_plugin" filename="libdave_underwater_current_ros_plugin.so">
       <namespace>hydrodynamics</namespace>
       <depth_dependent_current>
-        <topic>current_velocity</topic>        <database>/home/eric/uuv_ws/src/dave/uuv_dave/worlds/transientOceanCurrentDatabase.csv</database> 
+        <topic_stratified>stratified_current_velocity</topic_stratified>
+        <!-- Database tag can accept full path or filename for .csv within the uuv_dave/worlds folder -->
+        <database>ocean_current_avg_dive_a_mean.csv</database>
 ```
 - `model plugin` configuration 
      - `uuv_ws/src/dave/uuv_dave/urdf/rexrov_oberon7.xacro`
