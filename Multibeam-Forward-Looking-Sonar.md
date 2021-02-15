@@ -212,6 +212,20 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 <frameName>forward_sonar_optical_link</frameName>
 ```
 
+### Variational Reflectivity
+Although high fidelity target strength is beyond reach for simple implementation, a user can give different surface reflectivity on the scene's objects.
+
+#### How it works
+  - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`
+    - https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/65a8ed35f0f09b7c9bd94c6764d7dca33f86e1af/models/blueview_p900_nps_multibeam/model.sdf#L64-L66
+  - Values are defined for each model object in the world. The values are defined using the CSV file in the worlds folder. The default value is 0.001
+    - https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/65a8ed35f0f09b7c9bd94c6764d7dca33f86e1af/worlds/variationalReflectivityDatabase.csv#L4-L5
+  - `cv::Mat this->reflectivityImage` is calculated if the scene is changed (it detects the change by comparing the maximum depth value of the depth camera with the previous scene. If the value is stabled (if equal for 3 consecutive frames, the calculation is performed once)
+  - The `reflectivityImage` OpenCV matrix is then transferred to GPU memory and used for sonar calculation
+
+#### Results
+![image](https://user-images.githubusercontent.com/7955120/107112875-baa36280-680f-11eb-863f-df3e6acda0c6.png)
+
 ### Output ROS msg
 The final output of the sonar image is sent in two types.
 - Topic name `sonar_image`
