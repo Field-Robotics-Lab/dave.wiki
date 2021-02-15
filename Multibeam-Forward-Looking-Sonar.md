@@ -217,9 +217,17 @@ Although high fidelity target strength is beyond reach for simple implementation
 
 #### How it works
   - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`
-    - https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/65a8ed35f0f09b7c9bd94c6764d7dca33f86e1af/models/blueview_p900_nps_multibeam/model.sdf#L64-L66
+    - ```xml
+      <constantReflectivity>true</constantReflectivity>
+      <!-- The CSV databsefile is located at the worlds folder -->
+      <reflectivityDatabaseFile>variationalReflectivityDatabase.csv</reflectivityDatabaseFile>
+      ```
   - Values are defined for each model object in the world. The values are defined using the CSV file in the worlds folder. The default value is 0.001
-    - https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/65a8ed35f0f09b7c9bd94c6764d7dca33f86e1af/worlds/variationalReflectivityDatabase.csv#L4-L5
+    - ```
+      basement_tank_model,0.0001
+      cylinder_target1,0.005
+      cylinder_target2,0.001
+      ```
   - `cv::Mat this->reflectivityImage` is calculated if the scene is changed (it detects the change by comparing the maximum depth value of the depth camera with the previous scene. If the value is stabled (if equal for 3 consecutive frames, the calculation is performed once)
   - The `reflectivityImage` OpenCV matrix is then transferred to GPU memory and used for sonar calculation
 
