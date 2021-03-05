@@ -78,3 +78,4 @@ You can observe the depth-dependent variation on the ROS current topics via:
 rostopic echo /hydrodynamics/current_velocity/smilodon
 rostopic echo /hydrodynamics/current_velocity/rexrov
 ```
+![image](https://github.com/Field-Robotics-Lab/dave/blob/files_for_woensug/tutorial_pictures/multi-uuv.png)
