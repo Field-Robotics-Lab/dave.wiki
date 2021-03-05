@@ -57,6 +57,19 @@ The vehicle-specific topic is published using the dave_model_plugins (dave_trans
 ```
 Here, the `<flow_velocity_topic>` should match with the topic that the hydrodynamics plugin is subscribing to. Also, `<topic_stratified_database>` should match with the ROS database topic at dave_world_ros_plugins which is defined in the world file.
 
+## Running the demonstration
 
+Two new files were created to demonstrate this functionality (currently only available in the branch files_for_woensug, pending review and incorporation): 
 
+uuv_dave/urdf/smilodon_gazebo_transient_current.xacro
 
+uuv_dave/launch/smilodon_standalone.launch
+
+To demonstrate the functionality of the stratified current capability with multiple vehicles, launch the transient current demo:
+roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+Once the simulation launches successfully, add the second vehicle:
+roslaunch uuv_dave smilodon_standalone.launch
+
+You can observe the depth-dependent variation on the ROS current topics via:
+rostopic echo /hydrodynamics/current_velocity/smilodon
+rostopic echo /hydrodynamics/current_velocity/rexrov
