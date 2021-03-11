@@ -254,6 +254,14 @@ The final output of the sonar image is sent in two types.
 | **Ray Reduced**  <br> 60 m Range <br> 11 Rays          | **3.0 Hz** | 0.27 s | 0.02 | 0.16 | 0.05 | 0.03 |
 | **Ray/Range Reduced**  <br> 10 m Range <br> 11 Rays | **10 Hz** | 0.06 s | 0.00 | 0.04 | 0.01 | 0.00 |
 
+# Examples
+## Circular sonar tank, cylinder rod, plate, oculus sonar
+- Launch/world files
+  - sonar_tank_oculus_m1200d_nps_multibeam.launch
+  - sonar_tank_oculus_m1200d_nps_multibeam.world
+
+![image](https://user-images.githubusercontent.com/7955120/107201739-405d1480-69ae-11eb-8803-91519678b0fe.png)
+
 # Acknowledge
 - Woensug Choi
 - Brian Bingham
