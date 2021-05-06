@@ -27,10 +27,10 @@ sudo apt install -y build-essential cppcheck curl cmake lsb-release git python3-
 ## Install Other ROS Dependencies
 
 ```bash
-sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins
+sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins ros-melodic-hector-gazebo-plugins
 sudo apt upgrade libignition-math2
 ```
-Note that the manipulator arm requires the `ros-melodic-effort_controllers`
+Note that the manipulator arm requires the `ros-melodic-effort_controllers` and glider_hybrid_whoi repository requires the 'ros-melodic-hector-gazebo-plugins'
 
 ## Install Gazebo 9
 
