@@ -34,25 +34,22 @@ Note that the manipulator arm requires the `ros-melodic-effort_controllers`
 
 ## Install Gazebo 9
 
-Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 7/8/2020, Gazebo 9.13.1).
+Currently Project DAVE is specific to the latest Gazebo 9 release from the OSRF repositories (as of 5/6/2021, Gazebo 9.17.0).
 
-### Option 1: Using script
+### Ste-by-step
 
-Install Gazebo 9 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
-
-```bash
-curl -sSL http://get.gazebosim.org | sh
-```
-
-Without reviewing this script, be careful that you are getting the appropriate version of Gazebo.
-
-### Option 2: Step-by-step
-
-It may be safer to use the step-by-step guidance from http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
+Following steps are extracted from a guidance at http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
 
 After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
 
-If following error is seen after Option 2 installation,
+```
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+sudo apt-get update
+sudo apt-get install gazebo9
+```
+
+If following error is seen after installation,
 ```
 gazebo: symbol lookup error: /usr/lib/x86_64-linux-gnu/libgazebo_common.so.9: undefined symbol: _ZN8ignition10fuel_tools12ClientConfig12SetUserAgentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
 ```
