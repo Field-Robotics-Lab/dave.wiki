@@ -52,6 +52,15 @@ It may be safer to use the step-by-step guidance from http://gazebosim.org/tutor
 
 After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
 
+If following error is seen after Option 2 installation,
+```
+gazebo: symbol lookup error: /usr/lib/x86_64-linux-gnu/libgazebo_common.so.9: undefined symbol: _ZN8ignition10fuel_tools12ClientConfig12SetUserAgentERKNSt7__cxx1112basic_stringIcSt11char_traitsIcESaIcEEE
+```
+Try this again,
+```
+sudo apt upgrade libignition-math2
+```
+
 ### Gazebo setup
 Run Gazebo to verify that it starts:
 ```
