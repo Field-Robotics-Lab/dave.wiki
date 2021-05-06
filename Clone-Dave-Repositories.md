@@ -4,6 +4,7 @@ Project Dave consists of this repository along with other UUV components availab
 
 Clone this repository and other relevant repositories provided under Field-Robotics-Lab:
   ```bash
+  mkdir -p ~/uuv_ws/src
   cd ~/uuv_ws/src
   git clone https://github.com/Field-Robotics-Lab/dave.git
   ```
