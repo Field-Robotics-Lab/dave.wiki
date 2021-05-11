@@ -174,6 +174,8 @@ roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
 
 if you see some errors, after CUDA and NVIDIA driver installation, try running `catkin_make` several times. 
 
+When closing the simulation with `ctrl+c` command, it often hangs waiting for the Gazebo window to terminate. You can force close it using `pkill gzclient && pkill gzserver` command at the another terminal window.
+
 ### Video clip 
 - [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
 
