@@ -172,6 +172,8 @@ roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_m450_nps_multibeam.launch
 roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
 ```
 
+if you see some errors, after CUDA and NVIDIA driver installation, try running `catkin_make` several times. 
+
 ### Video clip 
 - [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
 
