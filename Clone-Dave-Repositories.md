@@ -22,8 +22,11 @@ Descriptions : [GTRI based Sonar Notes and Description](https://github.com/Field
 git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
 ```
 
-#### GPU Multibeam sonar (Requires NVIDIA graphics card with CUDA support. You may exclude this if not.)
-For instructions and plugin details : [Multibeam Forward Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
+#### GPU Multibeam sonar
+```diff
+- DO NOT INCLUDE THIS if you are not using multibeam sonar. It requires a specific CUDA Library and NVIDIA driver along with the NVIDIA graphics card that supports CUDA feature.
+```
+For instructions and plugin details : [Multibeam Forward-Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
 ```bash
 git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
 git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
