@@ -100,9 +100,9 @@ git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
 ```
 
 ### Acoustic message repository
-Final results are exported as a [SonarImage.msg](https://github.com/apl-ocean-engineering/acoustic_msgs/blob/main/msg/SonarImage.msg) of UW APL's sonar image msg format. Make sure to include the repository on the workspace before compiling.
+Final results are exported as a [SonarImage.msg](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) of UW APL's sonar image msg format. Make sure to include the repository on the workspace before compiling.
 ```
-git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
+git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 ```
 
 ## CUDA Library Installation
