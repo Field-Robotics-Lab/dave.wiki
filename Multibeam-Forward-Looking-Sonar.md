@@ -108,8 +108,12 @@ git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 ## CUDA Library Installation
 This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
 
-**Install Cuda**. Install CUDA 11.1 (on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
-If you find conflicting nvidia driver, remove previous driver and reinstall using downloaded run file
+**Install Cuda**. Install CUDA 11.1 on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
+If you find conflicting nvidia driver, remove previous driver and reinstall using downloaded run file)
+This installation file will install both CUDA 11.1 and the NVIDIA graphics driver 455.32 which is best compatible with CUDA 11.1
+
+If you have already dealt with NVIDIA graphics driver at Ubuntu Software&Updates/Additional drivers  to use prepriotary drivers, revert it back to use 'Using X.Org X server' to avoid 'The driver already installed, remove beforehand' kind of msg when you run the installation file.
+
 ```bash
 # Remove nvidia drivers
 sudo apt remove nvidia-*
