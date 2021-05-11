@@ -24,7 +24,8 @@ git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
 
 #### GPU Multibeam sonar
 ```diff
-- DO NOT INCLUDE THIS if you are not using multibeam sonar. It requires a specific CUDA Library and NVIDIA driver along with the NVIDIA graphics card that supports CUDA feature.
+- DO NOT INCLUDE THIS if you are not using multibeam sonar.
+- It requires a specific CUDA Library and NVIDIA driver along with the NVIDIA graphics card that supports CUDA feature.
 ```
 For instructions and plugin details : [Multibeam Forward-Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
 ```bash
