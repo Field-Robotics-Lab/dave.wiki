@@ -26,7 +26,7 @@ git clone https://github.com/Field-Robotics-Lab/gtri_based_sonar.git
 For instructions and plugin details : [Multibeam Forward Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
 ```bash
 git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
-git clone https://github.com/apl-ocean-engineering/acoustic_msgs.git
+git clone https://github.com/apl-ocean-engineering/hydrographic_msgs
 ```
 
 #### Underwater glider kinematics plugins
