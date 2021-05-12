@@ -11,6 +11,7 @@ run Win Logo + R and type 'winver' to check if windows version is above Build 21
 ## Install WSL 2 with Ubuntu 18.04 LTS
 
 [https://docs.microsoft.com/en-us/windows/wsl/install-win10](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
+
 If you already have WSL installed, all you need to do is run wsl --update and you’ll be set to use GUI apps.
 
 # 2. Install ROS Melodic - Gazebo 9
