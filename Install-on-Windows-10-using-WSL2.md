@@ -1,13 +1,12 @@
 # 1. Install WSL2 at Windows 10
-These methods run slow with low refresh rate for the gazebo. But still works fine.
-
-WSL2 is expected to include NVIDIA hardware graphics in later times. Currently only supporting CUDA NVIDIA hardware acceleration for machine learnings. Some updates will be made when the official Windows Update reach Build 20145 ([Ref link](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)).
-
-Update May 13,2021, MS develop team has finally released a GUI support for WSL2!! They even demostrated it using ROS-GZAEBO. Will pdate installation procedure later. https://devblogs.microsoft.com/commandline/the-initial-preview-of-gui-app-support-is-now-available-for-the-windows-subsystem-for-linux-2/
 
 ## Check windows version
 
-run Win Logo + R and type 'winver' to check if windows version is above Build 18917. Otherwise, run windows update.
+MS Developers are working to integrate Linux into Windows day by day. The milestone release to run the Dave project at Windows platform using WSL2 is at Windows 10 build 21364 which finally includes GUI support for Linux applications along with GPU accelerations. 
+
+In order to install Windows 10 build 21364 or higher, you have to enroll in Windows Insider Program and do windows update to obtain the right version of windows. Currently (May 15, 2021), The windows 10 build 21364 is only available for those who enrolled in the Dev Channel of the Windows Insider Program. It's not a stable version but as time goes, it will come down to an official update in order. Dev Channel (edge) -> Beta Channel (More stable) -> Pre-release Channel -> Public release.
+
+run Win Logo + R and type 'winver' to check if windows version is above Build 21364. Otherwise, enroll Windows Insider Program and run windows update.
 
 ## Install WSL 2 with Ubuntu 18.04 LTS
 
