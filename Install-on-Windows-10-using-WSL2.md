@@ -3,6 +3,8 @@ These methods run slow with low refresh rate for the gazebo. But still works fin
 
 WSL2 is expected to include NVIDIA hardware graphics in later times. Currently only supporting CUDA NVIDIA hardware acceleration for machine learnings. Some updates will be made when the official Windows Update reach Build 20145 ([Ref link](https://docs.nvidia.com/cuda/wsl-user-guide/index.html)).
 
+Update May 13,2021, MS develop team has finally released a GUI support for WSL2!! They even demostrated it using ROS-GZAEBO. Will pdate installation procedure later. https://devblogs.microsoft.com/commandline/the-initial-preview-of-gui-app-support-is-now-available-for-the-windows-subsystem-for-linux-2/
+
 ## Check windows version
 
 run Win Logo + R and type 'winver' to check if windows version is above Build 18917. Otherwise, run windows update.
