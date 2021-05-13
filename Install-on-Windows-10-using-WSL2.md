@@ -31,7 +31,6 @@ Thanks to the great design of WSL2 system architecture. When you run Ubuntu 18.0
 ## Notes: For Multibeam sonar CUDA Library
 Follow https://docs.nvidia.com/cuda/wsl-user-guide/index.html to install CUDA library inside WSL
 
-You may want 'cuda-toolkit-11-1' instead of cuda-toolkit-11-0 in the description.
 try `nvcc` for installation verification. If not working, add these paths exports at ~/.bashrc
 ```
 export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}
