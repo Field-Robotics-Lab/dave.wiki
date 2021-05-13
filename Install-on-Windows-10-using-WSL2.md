@@ -26,3 +26,7 @@ https://github.com/microsoft/wslg
 
 ## Install Dave project
 Thanks to the great design of WSL2 system architecture. When you run Ubuntu 18.04 in WSL2, just follow ordinary [Install Directly on Host](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
+
+## Notes: For Multibeam sonar CUDA Library
+Follow https://docs.nvidia.com/cuda/wsl-user-guide/index.html to install CUDA library inside WSL
+
