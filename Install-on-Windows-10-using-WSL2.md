@@ -1,5 +1,7 @@
 # Install WSL2 at Windows 10
 
+You need a discrete GPU and 16GB or more of memory to get it running smoothly.
+
 ## Check windows version
 
 MS Developers are working to integrate Linux into Windows day by day. The milestone release to run the Dave project at Windows platform using WSL2 is at Windows 10 build 21364 which finally includes GUI support for Linux applications along with GPU accelerations. [Link to official MS blog](https://devblogs.microsoft.com/commandline/the-initial-preview-of-gui-app-support-is-now-available-for-the-windows-subsystem-for-linux-2/)
