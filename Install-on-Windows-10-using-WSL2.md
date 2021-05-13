@@ -20,5 +20,9 @@ Recommend using [Windows Terminal](https://www.microsoft.com/ko-kr/p/windows-ter
 
 https://developer.nvidia.com/cuda/wsl
 
+## Installation for WSL with GUI support README
+
+https://github.com/microsoft/wslg
+
 ## Install Dave project
 Thanks to the great design of WSL2 system architecture. When you run Ubuntu 18.04 in WSL2, just follow ordinary [Install Directly on Host](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
