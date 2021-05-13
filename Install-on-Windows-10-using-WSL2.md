@@ -32,3 +32,27 @@ Thanks to the great design of WSL2 system architecture. When you run Ubuntu 18.0
 Follow https://docs.nvidia.com/cuda/wsl-user-guide/index.html to install CUDA library inside WSL
 
 You may want 'cuda-toolkit-11-1' instead of cuda-toolkit-11-0 in the description.
+
+## If you see slow fps,
+It's possible that your discrete GPU is not loaded in the WSL.
+try run
+```bash
+glxinfo | grep OpenGL
+```
+If you don't see your GPU name at the output, try this
+```bash
+sudo add-apt-repository ppa:kisak/kisak-mesa
+sudo apt-get update && sudo apt dist-upgrade
+```
+And again, `glxinfo | grep OpenGL`. What you should see is something like this,
+```bash
+OpenGL vendor string: Microsoft Corporation
+OpenGL renderer string: D3D12 (NVIDIA GeForce GTX 1660 Ti)
+OpenGL core profile version string: 3.3 (Core Profile) Mesa 21.0.3 - kisak-mesa PPA
+```
+Reference : https://github.com/microsoft/wslg/issues/86
+
+
+## Screenshot : Almost 60 fps, pretty comparable to direct Linux host installation
+![Capture](https://user-images.githubusercontent.com/7955120/118141520-68905f80-b444-11eb-8378-35d76dd48d1f.PNG)
+
