@@ -1,4 +1,4 @@
-# 1. Install WSL2 at Windows 10
+# Install WSL2 at Windows 10
 
 ## Check windows version
 
@@ -16,5 +16,9 @@ If you already have WSL installed, all you need to do is run wsl --update and yo
 
 Recommend using [Windows Terminal](https://www.microsoft.com/ko-kr/p/windows-terminal/9n0dx20hk701?rtc=1) to access Ubuntu in WSL2.
 
-# Install Dave project
+## NVidia driver for WSL
+
+https://developer.nvidia.com/cuda/wsl
+
+## Install Dave project
 Thanks to the great design of WSL2 system architecture. When you run Ubuntu 18.04 in WSL2, just follow ordinary [Install Directly on Host](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
