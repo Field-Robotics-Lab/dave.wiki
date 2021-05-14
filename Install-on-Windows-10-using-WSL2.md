@@ -43,6 +43,7 @@ export LD_LIBRARY_PATH=/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PAT
 It's possible that your discrete GPU is not loaded in the WSL.
 try run
 ```bash
+sudo apt install mesa-utils
 glxinfo | grep OpenGL
 ```
 If you don't see your GPU name at the output, try this
