@@ -60,6 +60,9 @@ Try this again,
 ```
 sudo apt upgrade libignition-math2
 ```
+if you still cannot run gazebo,
+try restarting the WSL by using the command `wsl --shutdown` at command prompt opened as administrator (click windows logo bottom, type cmd, right-click the command prompt icon to select run as administrator)
+
 
 ### Gazebo setup
 Run Gazebo to verify that it starts:
