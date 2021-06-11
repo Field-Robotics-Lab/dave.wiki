@@ -81,13 +81,13 @@ Use rocker to start a container from the image.
 If you have a GPU, including the `--nvidia` option.
 
 ```
-rocker --dev-helpers --nvidia --x11 --user --home --git dave_noetic:latest
+rocker --devices /dev/input/js0 --dev-helpers --nvidia --x11 --user --home --git dave_noetic:latest
 ```
 
 ### a) Non-NVIDIA Option ###
 
 ```
-rocker --dev-helpers --x11 --user --home --git dave_noetic:latest
+rocker --devices /dev/input/js0 --dev-helpers --x11 --user --home --git dave_noetic:latest
 ```
 
 ## Join Multiple Terminals
