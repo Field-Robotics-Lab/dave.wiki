@@ -101,5 +101,5 @@ cd dave/docker
 # Test
 
 
-Ad-hoc testing by running on of the Dave demo's, e.g., [vehicle_examples](vehicle_examples)
+Ad-hoc testing by running one of the Dave demo's, e.g., [vehicle_examples](vehicle_examples)
 
