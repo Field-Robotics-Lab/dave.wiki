@@ -7,8 +7,6 @@
 
 # Setup Host #
 
-***
-
 ## Install and setup docker ##
 
 ### a) NVIDIA Option ###
@@ -66,8 +64,6 @@ sudo apt install python3-distutils
 
 # Build Docker Image
 
-***
-
 ```
 cd dave/docker
 docker build --tag dave_noetic --file DockerfileNoetic ./
@@ -75,7 +71,6 @@ docker build --tag dave_noetic --file DockerfileNoetic ./
 
 # Development Use-Case
 
-***
 
 ## Start Container from Image
 
@@ -105,7 +100,6 @@ cd dave/docker
 
 # Test
 
-***
 
 Ad-hoc testing by running on of the Dave demo's, e.g., [vehicle_examples](vehicle_examples)
 
