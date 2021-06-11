@@ -89,6 +89,7 @@ rocker --devices /dev/input/js0 --dev-helpers --nvidia --x11 --user --home --git
 ```
 rocker --devices /dev/input/js0 --dev-helpers --x11 --user --home --git dave_noetic:latest
 ```
+Note that the argument for the `devices` option should be the path to the joystick device on the host. This can be omitted if a joystick is not needed.
 
 ## Join Multiple Terminals
 You will probably want to have multiple terminal within the container.  To do so, you can execute an interactive bash session in the running container.  A short bash script is supplied which will find the running container by image name and open a new shell in that container...
