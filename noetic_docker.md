@@ -7,6 +7,8 @@
 
 # Setup Host #
 
+***
+
 ## Install and setup docker ##
 
 ### a) NVIDIA Option ###
@@ -62,12 +64,18 @@ sudo apt install python3-distutils
 
 ```
 
-## Build Docker Image
+# Build Docker Image
+
+***
 
 ```
 cd dave/docker
 docker build --tag dave_noetic --file DockerfileNoetic ./
 ```
+
+# Development Use-Case
+
+***
 
 ## Start Container from Image
 
@@ -87,10 +95,17 @@ rocker --dev-helpers --nvidia --x11 --user --home --git dave_noetic:latest
 rocker --dev-helpers --x11 --user --home --git dave_noetic:latest
 ```
 
+## Join Multiple Terminals
 You will probably want to have multiple terminal within the container.  To do so, you can execute an interactive bash session in the running container.  A short bash script is supplied which will find the running container by image name and open a new shell in that container...
 
 ```
 cd dave/docker
 ./join.bash dave_noetic
 ```
+
+# Test
+
+***
+
+Ad-hoc testing by running on of the Dave demo's, e.g., [vehicle_examples](vehicle_examples)
 
