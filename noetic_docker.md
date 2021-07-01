@@ -65,18 +65,20 @@ sudo apt install python3-distutils
 # Build Docker Image
 
 ```
-cd dave/docker/dave_noetic
-docker build --tag dave_noetic --file DockerfileNoetic ./
-```
-
-OR
-```
 cd dave/docker
 ./build.bash dave_noetic
+
+```
+
+which should generate output that ends with something like...
+
+```
+Successfully built ae7e6aa86be9
+Successfully tagged dave_nvidia:2021_07_01_1052
+Built dave_nvidia:2021_07_01_1052 and tagged as dave_nvidia:latest
 ```
 
 # Development Use-Case
-
 
 ## Start Container from Image
 
@@ -87,13 +89,13 @@ Use rocker to start a container from the image.
 If you have a GPU, including the `--nvidia` option.
 
 ```
-rocker --devices /dev/input/js0 --dev-helpers --nvidia --x11 --user --home --git dave_noetic:latest
+rocker --devices /dev/input/js0 --dev-helpers --nvidia --x11 --user --home --git dave_nvidia:latest
 ```
 
 ### a) Non-NVIDIA Option ###
 
 ```
-rocker --devices /dev/input/js0 --dev-helpers --x11 --user --home --git dave_noetic:latest
+rocker --devices /dev/input/js0 --dev-helpers --x11 --user --home --git dave:latest
 ```
 Note that the argument for the `devices` option should be the path to the joystick device on the host. This can be omitted if a joystick is not needed.
 
@@ -108,6 +110,12 @@ and copy the hash of the image corresponding to the container you want to join. 
 ```
 cd dave/docker
 ./join.bash <IMAGE_HASH>
+```
+
+e.g.,
+```
+cd dave/docker
+./join.bash dave_nvidia
 ```
 
 # Test
