@@ -65,8 +65,14 @@ sudo apt install python3-distutils
 # Build Docker Image
 
 ```
-cd dave/docker
+cd dave/docker/dave_noetic
 docker build --tag dave_noetic --file DockerfileNoetic ./
+```
+
+OR
+```
+cd dave/docker
+./build.bash dave_noetic
 ```
 
 # Development Use-Case
