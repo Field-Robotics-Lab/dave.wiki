@@ -184,7 +184,7 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 ### Sonar image
 #### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
 ![image](https://user-images.githubusercontent.com/7955120/102305129-885d4d80-3fa2-11eb-88bc-33952636fd64.png)
-#### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/scripts/plotRawData.m)
+#### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m)
 ![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
 
 ## Configuration
@@ -226,7 +226,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 - `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties. 
 - `sensor gain`: Used to specify sensor gain for better visualization.
 - `plot scaler`: Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
-- `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval`
+- `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval` as `SonarRawData_000001.csv`. You may use the [`scripts/plotRawData.m`](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m) to plot the figures at MATLAB.
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
 ```xml
 <maxDistance>10</maxDistance>
