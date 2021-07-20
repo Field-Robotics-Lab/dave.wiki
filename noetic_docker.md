@@ -86,11 +86,10 @@ Use rocker to start a container from the image.
 
 ### a) NVIDIA Option ###
 
-If you have a GPU, including the `--nvidia` option.
+The `run.bash` script wraps the `rocker` interface...
 
 ```
-rocker --devices /dev/input/js0 --dev-helpers --nvidia --x11 --user --home --git dave_nvidia:latest
-```
+./run.bash dave_nvidia:latest
 
 ### a) Non-NVIDIA Option ###
 
@@ -115,7 +114,7 @@ cd dave/docker
 e.g.,
 ```
 cd dave/docker
-./join.bash dave_nvidia
+./join.bash dave_nvidia_runtime
 ```
 
 # Test
