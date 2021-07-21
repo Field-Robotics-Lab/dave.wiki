@@ -41,11 +41,11 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 
 * First check to make sure you meet the [[System Requirements]].
 * Then choose from one of the following installation options:
-    1. [[Install Directly on Host]]: Instructions to install ROS, Gazebo, UUV Simulator and Dave source directly on your host machine.
+    1. Linux Host: [How to setup ROS, Gazebo, UUV Simulator and Dave directly on your host machine.](Install Directly on Host)
     1. Linux Docker:  
-        * Official support uses docker image that includes Noetic/Gazebo11.  [Dave with Docker: Noetic](noetic_docker).
-        * Legacy/community support for a docker image that includes Melodic/Gazebo9.  [Dave with Docker: Melodic](dave with Docker).
-    1. **Windows** (Experimental) [[Install on Windows 10 using WSL2]]: Native-like methods to install on Windows 10 (Need to enroll Windows Insider Program, a windows beta version program)
+        * Official support uses docker image that includes Noetic/Gazebo11.  [How to setup Dave with Docker: Noetic](noetic_docker).
+        * Legacy/community support for a docker image that includes Melodic/Gazebo9.  [How to setup Dave with Docker: Melodic](dave with Docker).
+    1. Windows (Experimental) [[Install on Windows 10 using WSL2]]: Native-like methods to install on Windows 10 (Need to enroll Windows Insider Program, a windows beta version program)
 
 ## Underwater Vehicle Models
 
