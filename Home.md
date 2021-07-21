@@ -37,32 +37,23 @@ Step-by-step guides to illustrate working examples how to accomplish certain tas
 
 ## Project Setup
 
-Project DAVE may be installed directly on your host or run using Docker.
+Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous versions of ROS and Gazebo.  The project may be installed directly on your host or run using Docker.
 
 * First check to make sure you meet the [[System Requirements]].
 * Then choose from one of the following installation options:
-    1. **Linux Host** [[Install Directly on Host]]: Instructions to install ROS Melodic, Gazebo 9, UUV Simulator and DAVE directly on your host machine.
-    1. **Linux Docker** 
-         * Noetic/Gaz11: [[noetic_docker]]
-         * Melodic/Gaz9: [[dave with Docker]]: Instructions to use Project DAVE through a Docker container, which isolates ROS Melodic, Gazebo 9, and DAVE from the rest of your host.
+    1. [[Install Directly on Host]]: Instructions to install ROS, Gazebo, UUV Simulator and Dave source directly on your host machine.
+    1. Linux Docker:  
+        * Official support uses docker image that includes Noetic/Gazebo11.  [Dave with Docker: Noetic](noetic_docker).
+        * Legacy/community support for a docker image that includes Melodic/Gazebo9.  [Dave with Docker: Melodic](dave with Docker).
     1. **Windows** (Experimental) [[Install on Windows 10 using WSL2]]: Native-like methods to install on Windows 10 (Need to enroll Windows Insider Program, a windows beta version program)
 
-* [[Swapping-out-the-Oberon7-arm-with-another-manipulator]]: Tutorial demonstrating how to swap out the oberon7 arm for another custom made arm.
+## Underwater Vehicle Models
+
 * [[New-Underwater-Vehicle]]: Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
-* Sensor Tutorials:
-    * [USBL Tutorial](usbl_tutorial)
-
-# Demonstrations
-Working examples of simulation capabilities intended demonstrate specific elements of the project. These are less verbose than tutorials.
-
-
-## Models
-
 * Vehicle Models: Visual and physical models of existing vehicle platforms.  
     * [Dave ROV Models](vehicle_examples): Custom ROV's
     * [Dave Glider Models](Glider-Models): Underwater and wave glider model examples.
     * [UUV Simulator Models](uuv_sim_vehicles): ROV and AUV models from UUV Simulator project.
-* [Manipulator-Models](Manipulator-Models)
 
 ## Perception and Sensing
 
@@ -70,27 +61,34 @@ Working examples of simulation capabilities intended demonstrate specific elemen
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
     * [DVL Water Tracking and Current Profiling](DVL-Water-Tracking)
     * [DVL Seabed Gradient Estimation](DVL-Seabed-Gradient)
-## Manipulation
+* Sensor Tutorials:
+    * [USBL Tutorial](usbl_tutorial)
 
+## Subsea Manipulator Models and Manipulation Feature Demonstrations
+
+* [Manipulator-Models](Manipulator-Models)
 * [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin): Youssef's GSoC demo of a custom plugin to implement the subsea mating of an electrical connector.  The plugin implements constraints on alignment and forces necessary to complete the manipulation.
 * [BOP panel manipulation mission](BOP-Panel-Manipulation-Mission): Implementing the blowout preventer panel example from the UUV Simulator.
 * [Manipulation force feedback](Manipulator-Force-Feedback): First implementation of joint-based force feedback to enhance perception. 
+* [[Swapping-out-the-Oberon7-arm-with-another-manipulator]]: Tutorial demonstrating how to swap out the oberon7 arm for another custom made arm.
 * [Retrieving a bar from the seafloor](Teleop-Bar-Retrieval): Coordinated telecoperation of vehicle and manipulator.
 
-## Environmental Modeling 
+## Ocean Environmental Models
+
 * [Ocean Current Models](Ocean-Current):  A plugin for constant/stratified ocean current with Gauss-Markov model definitions.
 * [Bathymetry generation and auto spawning](Bathymetry-Integration): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
 * [Simple Occlusion](Occlusion): A simple example of bottom occlusion due to silt or object occlusion due to marine growth.
 
 
-# Descriptions
+# Notes and Sandboxes
+
+## Descriptions
 Descriptions of how things work, how certain aspects of the project are implemented (descriptions of the methods and techniques used by developer) or results of reverse engineering existing implementations.  May include recommendations for further work and improvements.
 
 * UUV Simulator [Image Sonar](image_sonar_description): Description of foward looking sonar implementation.
 * UUV Simulator [Doppler Velocity Loggers](dvl_description): Description of UUV Simulator and WHOI DSL environment DVL plugin implementations.
 
-
-# Notes and Sandboxes
+## Historical notes 
 
 * [Working notes for UUV Simulator](Notes).
 * [UUV Simulator Reference](uuv_simulator_reference)
