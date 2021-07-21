@@ -22,12 +22,9 @@ The objective of the project is to provide the following capabilities:
 
 These capabilities will enable support the development of autonomous systems capable of multi-phase underwater missions over large time and space scales.
 
-## Project Roadmap and Contributing
+## Contributing
 
-* Release 1.0 - June 2020. First release to illustrate capabilities, adding critical sensor and manipulation capabilities and demonstrations to collect community feedback.  See [dave repository changelog](https://github.com/Field-Robotics-Lab/dave/blob/master/Changelog.md) for details.
-* Release 2.0 - September 2020. Additional contribution as outlined in the [Dave Roadmap](roadmap), incorporating community feedback on development priorities.
-
-We welcome contributions from the robotics community. We are particularly interested in contributions that address the priorities from the [Dave Roadmap](roadmap).  To contribute, please submit an issue or a pull request.
+We welcome contributions from the robotics community. We are particularly interested in contributions to extend and improve capabiliteis associated with the objectives described above. To contribute, please submit an issue or a [pull request](https://github.com/Field-Robotics-Lab/dave/pulls).
 
 In addition to our officially supported, core features, Dave also includes a number of features that are supported exclusively by community members. Click here for the current list of [community supported features](Community-Supported-Features). 
 
