@@ -90,6 +90,7 @@ The `run.bash` script wraps the `rocker` interface...
 
 ```
 ./run.bash dave_nvidia:latest
+```
 
 ### a) Non-NVIDIA Option ###
 
