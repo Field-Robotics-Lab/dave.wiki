@@ -29,19 +29,24 @@ These capabilities will enable support the development of autonomous systems cap
 
 We welcome contributions from the robotics community. We are particularly interested in contributions that address the priorities from the [Dave Roadmap](roadmap).  To contribute, please submit an issue or a pull request.
 
-### Community Supported Features
-In addition to our officially supported, core features, Dave also includes a number of features that are supported exclusively by community members. Click here for the current list of [community supported features](Community-Supported-Features). Community supported features are distinguished from core features as follows:
-* We do not test the functionality of community supported features, except to verify that they do not break officially supported components.
-* Bugs and feature requests relevant to community supported features will also be addressed by community contributors.
-* When possible, pull requests pertaining to community supported features should be reviewed by the original contributors. (The Dave Team will still review to ensure that the PR does not break any core features).
+In addition to our officially supported, core features, Dave also includes a number of features that are supported exclusively by community members. Click here for the current list of [community supported features](Community-Supported-Features). 
 
-Our intent in including these features is to allow us to accept a greater variety of contributions and feature requests with minimal delay. Further, as resources become available, we hope we will be able to adopt some of our community supported features into the officially supported core.
+# Tutorials and Demonstrations
 
-## Tutorials
+Step-by-step guides to illustrate working examples how to accomplish certain tasks and demonstrate features of the project.
 
-Step-by-step guides to illustrate how-to accomplish certain tasks.
+## Project Setup
 
-* [Dave Simulator Installation](Installation): Pages for installing the project for the first time, including system requirements and two installation options ([host-based](Install-Directly-on-Host) vs. [installation with Docker](Dave-with-Docker)).
+Project DAVE may be installed directly on your host or run using Docker.
+
+* First check to make sure you meet the [[System Requirements]].
+* Then choose from one of the following installation options:
+    1. **Linux Host** [[Install Directly on Host]]: Instructions to install ROS Melodic, Gazebo 9, UUV Simulator and DAVE directly on your host machine.
+    1. **Linux Docker** 
+         * Noetic/Gaz11: [[noetic_docker]]
+         * Melodic/Gaz9: [[dave with Docker]]: Instructions to use Project DAVE through a Docker container, which isolates ROS Melodic, Gazebo 9, and DAVE from the rest of your host.
+    1. **Windows** (Experimental) [[Install on Windows 10 using WSL2]]: Native-like methods to install on Windows 10 (Need to enroll Windows Insider Program, a windows beta version program)
+
 * [[Swapping-out-the-Oberon7-arm-with-another-manipulator]]: Tutorial demonstrating how to swap out the oberon7 arm for another custom made arm.
 * [[New-Underwater-Vehicle]]: Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
 * Sensor Tutorials:
