@@ -1,6 +1,9 @@
+# Deprecated.
+
+
 # Dave Roadmap
 
-The intention of this document is to describe the current development priorities of the Dave project for the purpose of community feedback and discussion. If you have a comment, question or suggestion, please start a thread by creating a new [Issue](https://github.com/Field-Robotics-Lab/dave/issues).
+The intention of this document is to describe the current development priorities of the Dave project for the purpose of community feedback and discussion-as well as to coordinate community contributions. If you have a comment, question or suggestion, please start a thread by creating a new [Issue](https://github.com/Field-Robotics-Lab/dave/issues).
 
 ## Project Objective
 The goal of the project is to provide simulation features that are specific to the tasks of underwater manipulation by ocean robotic platforms.  The project builds upon existing general-purpose robotics simulation capabilities in Gazebo and domain-specific capacity from projects such as the [UUV Simulator](https://github.com/uuvsimulator) and WHOI’s [ds_sim](ds_sim).
@@ -14,7 +17,8 @@ The objective of the project is to provide the following capabilities:
 We expect that these capabilities will enable the simulations to support the development of autonomous systems capable of multi-phase underwater missions over large time and space scales.
 
 ## Simulation Context
-The dave simulation is intended to provide functionality to support development, prototyping and performance testing of algorithms and their software implementation associated with local area search and mobile manipulation in a subsea environment. The simulation runs in real-time on the specified computer hardware and provides authentic interfaces to support software-in-the-loop testing - and processor-in-the-loop or hardware-in-the-loop testing to a limited extent.
+
+The Dave simulation is intended to provide functionality to support development, prototyping and performance testing of algorithms and their software implementation associated with local area search and mobile manipulation in a subsea environment. The simulation runs in real-time on the specified computer hardware and provides authentic interfaces to support software-in-the-loop testing - and processor-in-the-loop or hardware-in-the-loop testing to a limited extent.
 
 
 This is one of many functions within the development process that can be supported by simulation. Some of these other functions that can be supported by complementary approaches include:
@@ -33,11 +37,9 @@ In the discussion below we use the term _model_ inclusively, in reference to the
 ### Sensor Models
 Ocean sensing for navigation, perception and manipulation is distinctively different from sensing in other robotic domains where Gazebo has been successfully adopted. The ability to generate real-time measurement data with “authentic sensor pathologies”[^1] provides general support for the community and lowers the barrier for ocean robotic developers to apply the mature Gazebo infrastructure.  The lists below are sensing modalities in approximate order of priority.
 
-* Doppler velocity log.
-  * Release 1.0: Current implementation is an extension of WHOI ds_sim.  Implements core functionality, including water-tracking.
-  * Release 2.0: Upgraded water tracking and defined current profiling message. Homogenous current profile output incorporated into plugin.
-  * Release 3.0: Next step is to improve model authenticity  based on experimental analysis.
-* Forward looking and high-frequency multibeam sonar.  Generate raw sonar information in a common, open format for use in a variety of post-processing and viewer applications.
+* Doppler velocity log. Current implementation is an extension of WHOI ds_sim.  Implements core functionality, including water-tracking.
+  * Next step is to improve model authenticity  based on experimental analysis.
+* Forward looking and high-frequency multibeam sonar.  Generate beam-level sonar data in a common, open format for use in a variety of post-processing and viewer applications.
   * Release 1.0: Develop model and implementation plan for protoype of single-beam sonar.
   * Release 2.0: Implemented prototype of single-beam sonar in Pythong using existing Gazebo gpu_ray elements.
   * Release 3.0: Extend to multiple beams, e.g., forward-looking and multibeam sonar. Port to C++ plugin and develop custom Gazebo sensor type to implement functionality. Evaluate performance and improve efficiency to run in real time.
