@@ -68,7 +68,7 @@ which should yield something like...
 Gazebo multi-robot simulator, version 11.3.0
 ```
 ## Graphics Drivers and CUDA
-* If you are installing on WSL2 at Windows machine, skip this section since WSL2 with GUI requires a different NVIDIA Driver ([NVIDIA Driver for WSL](https://developer.nvidia.com/cuda/wsl))
+* If you are installing on WSL2 at Windows machine, skip this section since WSL2 with GUI requires different NVIDIA Driver ([NVIDIA Driver for WSL](https://developer.nvidia.com/cuda/wsl)) and CUDA ([CUDA for WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html))
 * If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxize.com/post/how-to-nvidia-drivers-on-ubuntu-20-04/
 * The `nps_uw_sensors` repository requires CUDA support to compile. The simplest way to install CUDA support on Ubuntu 20 is:
     ```
