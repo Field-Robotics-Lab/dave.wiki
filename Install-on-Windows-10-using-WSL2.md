@@ -27,7 +27,7 @@ https://developer.nvidia.com/cuda/wsl
 https://github.com/microsoft/wslg
 
 ## Install Dave project
-Thanks to the great design of WSL2 system architecture. When you run Ubuntu 20.04 in WSL2, just follow ordinary [Install Directly on Host](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
+Thanks to the great design of WSL2 system architecture. When you run Ubuntu 20.04 in WSL2, just follow ordinary [Install Directly on Host](Install-Directly-on-Host-(Noetic)).
 - You may be tempted to git clone repositories at windows hosted directories (e.g. /mnt/c/users). DO NOT. it's painfully slow compared to accessing data inside the local folder (e.g. /home/$USER).
 
 ## Notes: For Multibeam sonar CUDA Library
