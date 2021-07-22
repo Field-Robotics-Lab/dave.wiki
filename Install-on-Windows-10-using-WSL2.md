@@ -10,7 +10,7 @@ In order to install Windows 10 build 21364 or higher, you have to enroll in Wind
 
 run Win Logo + R and type 'winver' to check if windows version is above Build 21364. Otherwise, enroll Windows Insider Program and run windows update.
 
-## Install WSL 2 with Ubuntu 18.04 LTS
+## Install WSL 2 with Ubuntu 20.04 LTS
 
 [https://docs.microsoft.com/en-us/windows/wsl/install-win10](https://docs.microsoft.com/en-us/windows/wsl/install-win10)
 
@@ -27,7 +27,7 @@ https://developer.nvidia.com/cuda/wsl
 https://github.com/microsoft/wslg
 
 ## Install Dave project
-Thanks to the great design of WSL2 system architecture. When you run Ubuntu 18.04 in WSL2, just follow ordinary [Install Directly on Host](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
+Thanks to the great design of WSL2 system architecture. When you run Ubuntu 20.04 in WSL2, just follow ordinary [Install Directly on Host](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host).
 - You may be tempted to git clone repositories at windows hosted directories (e.g. /mnt/c/users). DO NOT. it's painfully slow compared to accessing data inside the local folder (e.g. /home/$USER).
 
 ## Notes: For Multibeam sonar CUDA Library
