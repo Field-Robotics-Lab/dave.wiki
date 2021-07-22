@@ -1,6 +1,9 @@
-# Install WSL2 at Windows 10
+# Enroll in Windows Insider Program (Dev channel) and install WSL2 at Windows
 
-You need a discrete GPU and 16GB or more of memory to get it running smoothly.
+(2021/7/22)
+Currently, the dev channel of windows 10 will be installing Windows 11. For some old hardware, windows 11 cannot be installed ([Windows 11 requirement checker](https://github.com/rcmaehl/WhyNotWin11/releases/latest/download/WhyNotWin11.exe)).
+
+You need a discrete GPU and 16GB or more of memory to run things smoothly.
 
 ## Check windows version
 
