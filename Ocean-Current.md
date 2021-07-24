@@ -141,7 +141,7 @@ double GaussMarkovProcess::Update(double _time)
 # Constant ocean current quickstart
 1. Start standard ocean_world world without ocean current
     ```
-    roslaunch uuv_dave uuv_dave.launch
+    roslaunch dave_demo_launch dave_demo.launch
     ```
 1. To set the ocean current using the  `/hydrodynamic/current_velocity` topic, type following commands in another terminal.
     ```
