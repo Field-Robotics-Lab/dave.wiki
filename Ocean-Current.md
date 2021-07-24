@@ -309,7 +309,7 @@ At branch [multiple_vehicle_support](https://github.com/Field-Robotics-Lab/dave/
 
 ## Quick run command
 ```
-roslaunch dave_demo_launch dave_transientcurrent_demo.launch
+roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
 ```
 
 ## Code structure
@@ -320,7 +320,7 @@ roslaunch dave_demo_launch dave_transientcurrent_demo.launch
   - To read `<constant_current>` parameters and publish global ocean current Gazebo topic
   - To read stratified ocean current database CSV file and save it to the world
 - dave_world_ros_plugins
-  - The plugin is loaded at `dave_ocean_waves_transientcurrent.world`
+  - The plugin is loaded at `uuv_dave_ocean_waves_transientcurrent.world`
   - To relay global ocean current to ROS topic
   - To relay stratified ocean current database to ROS topic with custom msg format defined at dave_world_ros_plugins_msgs/msg/StratifiedCurrentVelocity.msg
 - dave_model_plugins
