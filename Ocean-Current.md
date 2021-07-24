@@ -241,27 +241,27 @@ The change will register on your `rqt_plot` display. It should looks something l
 ***
 
 # Stratified ocean current quickstart
-- Parameter for database file path location : `uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world/<database>` 
+- Parameter for database file path location : `dave_worlds/worlds/dave_ocean_waves_transientcurrent.world/<database>` 
 ```bash
 ## fix the csv database file path first !
-roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+roslaunch dave_demo_launch dave_transientcurrent_demo.launch
 rostopic /hydrodynamics/current_velocity/twist/linear
 ```
 if you are familiar with rviz configurations `/<model_name>/current_velocity_marker` will make an arrow indicating ocean current
 
 ## Configuration file locations
 - `world plugin` configuration : 
-   - `uuv_ws/src/dave/uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world`
+   - `uuv_ws/src/dave/models/dave_worlds/worlds/dave_ocean_waves_transientcurrent.world`
 ```xacro
 <plugin name="underwater_current_plugin" filename="libdave_underwater_current_ros_plugin.so">
       <namespace>hydrodynamics</namespace>
       <depth_dependent_current>
         <topic_stratified>stratified_current_velocity</topic_stratified>
-        <!-- Database tag can accept full path or filename for .csv within the uuv_dave/worlds folder -->
+        <!-- Database tag can accept full path or filename for .csv within the models/dave_worlds/worlds folder -->
         <database>ocean_current_avg_dive_a_mean.csv</database>
 ```
 - `model plugin` configuration 
-     - `uuv_ws/src/dave/uuv_dave/urdf/rexrov_oberon7.xacro`
+     - `uuv_ws/src/dave/urdf/robots/rexrov_descripton/urdf/rexrov_oberon7.xacro`
 
 ```xacro
       <plugin name="dave_transient_current_plugin" filename="libdave_transient_current_plugin.so">
@@ -271,7 +271,7 @@ if you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 
 - Stratified ocean current database 
    - 3 columns, North direction velocity [m/s], East direction velocity [m/z], Depth [m]
-   - Database tag can accept full path or filename for .csv within the uuv_dave/worlds folder
+   - Database tag can accept full path or filename for .csv within the models/dave_worlds/worlds folder
 
 ## Publishing ROS msgs
 - `/hydrodynamics/current_velocity` 
@@ -309,7 +309,7 @@ At branch [multiple_vehicle_support](https://github.com/Field-Robotics-Lab/dave/
 
 ## Quick run command
 ```
-roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+roslaunch dave_demo_launch dave_transientcurrent_demo.launch
 ```
 
 ## Code structure
@@ -320,7 +320,7 @@ roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
   - To read `<constant_current>` parameters and publish global ocean current Gazebo topic
   - To read stratified ocean current database CSV file and save it to the world
 - dave_world_ros_plugins
-  - The plugin is loaded at `uuv_dave_ocean_waves_transientcurrent.world`
+  - The plugin is loaded at `dave_ocean_waves_transientcurrent.world`
   - To relay global ocean current to ROS topic
   - To relay stratified ocean current database to ROS topic with custom msg format defined at dave_world_ros_plugins_msgs/msg/StratifiedCurrentVelocity.msg
 - dave_model_plugins
