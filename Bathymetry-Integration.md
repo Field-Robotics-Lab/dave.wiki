@@ -19,7 +19,7 @@ A bathymetry integration plugin that automatically spawns and removes bathymetry
    - Automatic spawn/remove with vehicle locations
    - Overlaps for mission continuity
 
-The plugin is defined at `.world` file and would require input settings used for preliminarily converted bathymetry data (prefix, spacings, number of columns/rows, anchored latitude/longitude) and a projection frame (epsg coordinate frame). The bathymetry tile data is located at `dave/bathy_dave_plugin/bathymetry/`.Also, each robot will provide its locations with intervals defined at `urdf`. The plugin is also usable for multiple robots.
+The plugin is defined at `.world` file and would require input settings used for preliminarily converted bathymetry data (prefix, spacings, number of columns/rows, anchored latitude/longitude) and a projection frame (epsg coordinate frame). The bathymetry tile data is located at `dave/models/dave_worlds/bathymetry/`.Also, each robot will provide its locations with intervals defined at `urdf`. The plugin is also usable for multiple robots.
 
 
 *The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
@@ -35,7 +35,7 @@ pkill gzserver
 ```
 1. Run gazebo with roslaunch command for bathy_dave launch file:
 ```bash
-roslaunch bathy_dave_plugin bathy_dave.launch
+roslaunch dave_demo_launch dave_bathymetry_demo.launch
 ```
 2. Unpause gazebo by clicking the play button at the bottom-left of the window.
 3. Wait (around 10 seconds) until the initial bathymetry is loaded based on the initial Rexrov spawned position.
@@ -50,7 +50,7 @@ vertical_angle: 0.0"
 The Rexrov wil drift away due to input ocean current velocity pushing it to the edge of the loaded grid tile. When the Rexrov meets the edge, the new tile will be loaded beyond the overlap region.
 
 ### Plugin settings
-The details of the plugin settings are described at the end of the dave_bathy.world file
+The details of the plugin settings are described at the end of the dave_bathymetry_demo.world file
 ```
     <plugin name="bathy_dave_plugin" filename="libbathy_dave_plugin.so">
       <projection epsg="26987" />
@@ -59,7 +59,7 @@ The details of the plugin settings are described at the end of the dave_bathy.wo
       </bathymetry>
 ```
 Also, the update rate for the tiles is specified in each robot description. 
-dave\uuv_dave\urdf\rexrov_oberon7_with_bathy.xacro
+dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
 ```
   <gazebo>
       <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
