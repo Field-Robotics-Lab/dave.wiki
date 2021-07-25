@@ -4,7 +4,7 @@ This document describes examples of simple implementations of bottom occlusion d
 Both bottom and object occlusion can be observed by using the following command:
 
 ```
-roslaunch uuv_dave simple_occlusion_demo.launch
+roslaunch dave_demo_launch dave_simple_occlusion_demo.launch
 ```
 
 The command will launch a Gazebo simulation similar to the one associated with the [Bar Retrieval](Teleop-Bar-Retrieval) demo (in fact, this simulation's RexRov vehicle can be controlled in exactly the same  manner as the demo version).  The differences are that the "grabbable bar" will be partially occluded by "silt", and the scene includes a large "moss covered" cinderblock.
@@ -17,7 +17,7 @@ Upon launching the simulation, the "grabbable bar" and RexRov vehicle will be si
 
 [[/images/bottom_occlusion.png]]
 
-The bar in this image is partially submerged in the bottom "silt".  The effect is achieved by shifting the visual element of the model's link in the positive Z direction by 0.1 meters (approximately 4 inches).  The model itself is provided in the `uuv_dave` ROS package as the `occluded_sand_heightmap` model.
+The bar in this image is partially submerged in the bottom "silt".  The effect is achieved by shifting the visual element of the model's link in the positive Z direction by 0.1 meters (approximately 4 inches).  The model itself is provided in the `dave_object_models` ROS package as the `occluded_sand_heightmap` model.
 
 ```xml
 <link name="link">
@@ -46,7 +46,7 @@ Upon launch of the simulation, a large cinderblock is located to the left of the
 
 [[/images/object_occlusion.png]]
 
-Unlike terrain, occlusion cannot be implemented on models such as this one with a linear shift of the visual element.  Rather, visual occlusion on all sides is achieved by increasing the scale of the visual model as indicated in the following snippet from the `uuv_dave/mossy_cinder_block` model.
+Unlike terrain, occlusion cannot be implemented on models such as this one with a linear shift of the visual element.  Rather, visual occlusion on all sides is achieved by increasing the scale of the visual model as indicated in the following snippet from the `dave_object_models/mossy_cinder_block` model.
 
 ```xml
 <link>
