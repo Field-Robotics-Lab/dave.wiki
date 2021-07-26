@@ -23,7 +23,7 @@ Then use vcs to read the input file and clone required dependencies
 
 ```bash
 cd ~/uuv_ws/src
-vcs import --skip-existing --input dave/extras/repos/dave_sim.repos 
+vcs import --skip-existing --input dave/extras/repos/dave_sim.repos .
 ```
 
 ### OPTIONAL: GPU Multibeam sonar
