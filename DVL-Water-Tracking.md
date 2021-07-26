@@ -8,7 +8,7 @@
 
 Launch simulation
 ```
-roslaunch nps_uw_sensors_gazebo whoi_current_profiling_demo.launch
+roslaunch dave_demo_launch dave_current_profiling_demo.launch
 ```
 
 The simulation will spawn a single Teledyne WHN DVL at a position approximately 15 meters beneath the water's surface.  Initially the water current is zero but can be adjusted using ROS services.
