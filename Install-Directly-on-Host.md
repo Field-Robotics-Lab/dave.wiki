@@ -1,11 +1,60 @@
-# Install ROS and Gazebo
+# Install Dave on Host (Melodic / Gazebo 9)
 
-## Install Dependencies
+## Install all dependencies 
+Upgrade to the latest packages:
 ```bash
 sudo apt update
-sudo apt install -y build-essential cmake cppcheck curl git gnupg libeigen3-dev libgles2-mesa-dev lsb-release pkg-config protobuf-compiler qtbase5-dev python3-dbg python3-pip python3-venv ruby software-properties-common wget   
+sudo apt full-upgrade
 ```
 
+Install required tools: 
+```bash
+sudo apt install -y build-essential cmake cppcheck curl git gnupg libeigen3-dev libgles2-mesa-dev lsb-release pkg-config protobuf-compiler python3-dbg python3-pip python3-venv qtbase5-dev ruby software-properties-common sudo wget   
+```
+
+Install required ROS and Gazebo Packages
+```bash
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
+sudo apt update
+DIST=melodic
+GAZ=gazebo9
+sudo apt install -y \
+${GAZ} \
+lib${GAZ}-dev \
+ros-${DIST}-gazebo-plugins \
+ros-${DIST}-gazebo-ros \
+ros-${DIST}-gazebo-ros-control \
+ros-${DIST}-gazebo-ros-pkgs \
+ros-${DIST}-effort-controllers \
+ros-${DIST}-geographic-info \
+ros-${DIST}-hector-gazebo-plugins \
+ros-${DIST}-joint-state-controller \
+ros-${DIST}-joint-state-publisher \
+ros-${DIST}-joy \
+ros-${DIST}-joy-teleop \
+ros-${DIST}-key-teleop \
+ros-${DIST}-move-base \
+ros-${DIST}-robot-localization \
+ros-${DIST}-robot-state-publisher \
+ros-${DIST}-ros-base \
+ros-${DIST}-rqt \
+ros-${DIST}-rqt-common-plugins \
+ros-${DIST}-rqt-robot-plugins \
+ros-${DIST}-rviz \
+ros-${DIST}-teleop-tools \
+ros-${DIST}-teleop-twist-joy \
+ros-${DIST}-teleop-twist-keyboard \
+ros-${DIST}-tf2-geometry-msgs \
+ros-${DIST}-tf2-tools \
+ros-${DIST}-velodyne-gazebo-plugins \
+ros-${DIST}-velodyne-simulator \
+ros-${DIST}-xacro 
+```
+
+# OLD:
 ## Install ROS Melodic
 
 * Install ROS Melodic per https://wiki.ros.org/melodic/Installation/Ubuntu.  Specifically:
@@ -14,9 +63,14 @@ sudo apt install -y build-essential cmake cppcheck curl git gnupg libeigen3-dev 
 
       sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
       sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+      sudo sh -c 'echo "deb http://packages.osrfoundation.org/gazebo/ubuntu-stable `lsb_release -cs` main" > /etc/apt/sources.list.d/gazebo-stable.list'
+      wget https://packages.osrfoundation.org/gazebo.key -O - | sudo apt-key add -
       sudo apt update
-      sudo apt install ros-melodic-desktop-full
-      sudo apt install ros-melodic-velodyne-gazebo-plugins python-rosdep
+      DIST=melodic
+      GAZ=gazebo9
+      sudo apt install ros-${DIST}-desktop-full
+      sudo apt-get install ${GAZ}
+      sudo apt install python-rosdep
       sudo rosdep init
       rosdep update
 
@@ -27,7 +81,38 @@ sudo apt install -y build-essential cmake cppcheck curl git gnupg libeigen3-dev 
 ## Install Other ROS Dependencies
 
 ```bash
-sudo apt install ros-melodic-rqt-robot-plugins ros-melodic-effort-controllers ros-melodic-joy ros-melodic-teleop-twist-joy ros-melodic-teleop-twist-keyboard ros-melodic-teleop-tools ros-melodic-joy-teleop ros-melodic-key-teleop ros-melodic-geographic-info ros-melodic-move-base ros-melodic-robot-localization ros-melodic-robot-state-publisher ros-melodic-xacro ros-melodic-rqt ros-melodic-rqt-common-plugins ros-melodic-hector-gazebo-plugins
+sudo apt install -y \
+${GAZ} \
+lib${GAZ}-dev \
+ros-${DIST}-gazebo-plugins \
+ros-${DIST}-gazebo-ros \
+ros-${DIST}-gazebo-ros-control \
+ros-${DIST}-gazebo-ros-pkgs \
+ros-${DIST}-effort-controllers \
+ros-${DIST}-geographic-info \
+ros-${DIST}-hector-gazebo-plugins \
+ros-${DIST}-joint-state-controller \
+ros-${DIST}-joint-state-publisher \
+ros-${DIST}-joy \
+ros-${DIST}-joy-teleop \
+ros-${DIST}-key-teleop \
+ros-${DIST}-move-base \
+ros-${DIST}-robot-localization \
+ros-${DIST}-robot-state-publisher \
+ros-${DIST}-ros-base \
+ros-${DIST}-rqt \
+ros-${DIST}-rqt-common-plugins \
+ros-${DIST}-rqt-robot-plugins \
+ros-${DIST}-rviz \
+ros-${DIST}-teleop-tools \
+ros-${DIST}-teleop-twist-joy \
+ros-${DIST}-teleop-twist-keyboard \
+ros-${DIST}-tf2-geometry-msgs \
+ros-${DIST}-tf2-tools \
+ros-${DIST}-velodyne-gazebo-plugins \
+ros-${DIST}-velodyne-simulator \
+ros-${DIST}-xacro 
+
 sudo apt upgrade libignition-math2
 ```
 Note that the manipulator arm requires the `ros-melodic-effort_controllers` and glider_hybrid_whoi repository requires the 'ros-melodic-hector-gazebo-plugins'
