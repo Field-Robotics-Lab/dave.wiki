@@ -38,7 +38,7 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 
 * First check to make sure you meet the [[System Requirements]].
 * Then choose from one of the following installation options:
-    1. Linux Host: [How to setup ROS, Gazebo, UUV Simulator and Dave directly on your host machine.](Install Directly on Host)
+    1. Linux Host: [How to setup ROS, Gazebo, UUV Simulator and Dave directly on your host machine.](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host-(Noetic))
     1. Linux Docker:  
         * Official support uses docker image that includes Noetic/Gazebo11.  [How to setup Dave with Docker: Noetic](noetic_docker).
         * Legacy/community support for a docker image that includes Melodic/Gazebo9.  [How to setup Dave with Docker: Melodic](dave-with-Docker).
