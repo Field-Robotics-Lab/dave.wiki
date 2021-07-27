@@ -1,10 +1,13 @@
 # Quick Start
-To see the predator arm swapped for the oberon7 arm, you can run this command ```roslaunch uuv_dave uuv_predator.launch```. You should see the following arm.  
+
+To see the predator arm swapped for the oberon7 arm, you can run this command `roslaunch uuv_dave uuv_predator.launch`. You should see the following arm.
 ![predator_arm](https://user-images.githubusercontent.com/13877149/91655629-f0356a00-ea7f-11ea-8cea-3feccb30f19f.png)
 
-The folks from UUV Simulator made two manipulators, the Oberon7 and the Oberon4 manipulators. The Oberon7 is inspired by the Schilling Robotics Orion 7P.  
-Before you start this tutorial it is best that you have a xacro file with the joints and links of the manipulator you want to integrate with the UUV.  
-# Understanding the call hierarchy  
+The folks from UUV Simulator made two manipulators, the Oberon7 and the Oberon4 manipulators. The Oberon7 is inspired by the Schilling Robotics Orion 7P.
+Before you start this tutorial it is best that you have a xacro file with the joints and links of the manipulator you want to integrate with the UUV.
+
+# Understanding the call hierarchy
+
 The `roslaunch uuv_dave uuv_dave.launch` command runs the main launch file that launches several other launch files and loads many xacros.
 The figure below shows the different launch and xacro files that pertains to the manipulator functionality.
 ![](https://github.com/Field-Robotics-Lab/dave/blob/predator/tutorial_pictures/oberon_manipulator_launch_xacro_hierarchy.jpg)  
@@ -38,10 +41,13 @@ Following is a list of what each of those files do:
 * **parallel_gripper_config.yaml**  
 
 # The process
+
 To swap out the oberon7 arm with something else, some of these files need to be edited or changed as follows (for these examples I will be using swapping the oberon7 arm with a predator arm as an example):  
-> Note: By convention, your xacro file that defines the manipulator should be placed in a rospackage called `<arm_name>_description`. Also, please note that, in the case of the oberon7 arm, the oberon7 root xacro file is the `oberon7_default.xacro`. There is a hierarchy of xacro files to increase modularity and improve clarity, but you can chose to not rely on macros and have less xacro files. Essentially the entire xacro chain (in the blue colour) can be reduced to only one xacro file.
-## Loading the uuv with your own manipulator arm.
-* Make a copy of the `uuv_dave/urdf/rexrov_oberon7.xacro` file and call it rexrov_<arm_name>.xacro. In that file you will see the following lines.  
+> Note: By convention, your xacro file that defines the manipulator should be placed in a ROS package called `<arm_name>_description`. Also, please note that, in the case of the oberon7 arm, the oberon7 root xacro file is the `oberon7_default.xacro`. There is a hierarchy of xacro files to increase modularity and improve clarity, but you can chose to not rely on macros and have less xacro files. Essentially the entire xacro chain (in the blue colour) can be reduced to only one xacro file.
+
+## Loading the uuv with your own manipulator arm
+
+* Make a copy of the `uuv_dave/urdf/rexrov_oberon7.xacro` file and call it rexrov_<arm_name>.xacro. In that file you will see the following lines.
 ```
 <xacro:include filename="$(find uuv_dave)/urdf/oberon7_default.xacro" />
 ```
@@ -51,8 +57,8 @@ and line
     <origin xyz="1.3 -0.5 -0.615" rpy="0 0 0"/>
   </xacro:oberon7>
 ```
-The first one includes the xacro file that file that defines the macro of the manipulator. The second set of lines call that macro. So in your case you should edit these lines to include the xacro file that defines a macro for your own robot, then call on your own macro.  
-In case of the predator arm, it looks something like this.  
+The first one includes the xacro file that file that defines the macro of the manipulator. The second set of lines call that macro. So in your case you should edit these lines to include the xacro file that defines a macro for your own robot, then call on your own macro.
+In case of the predator arm, it looks something like this.
 ```
 <xacro:include filename="$(find uuv_dave)/urdf/predator_default.xacro" />
 ```
@@ -62,13 +68,18 @@ and
     <origin xyz="1.3 -0.5 -0.615" rpy="0 0 0"/>
   </xacro:predator>
 ```
-Make sure that the joints in your xacro have transmissions so the controller is able to control them. Additionally, if you want to have force-torque sensors at the joints, make sure to have the `ft_sensor` plugin.  
-You can chose to have the same hierarchy as the one that already exists, but it's not necessary.  
-## Configuring the joint controller.
-Your arm is likely to have different joint names than the oberon7 arm. Yours may not even be a 7 DOF arm. So you will likely need to configure the joy launch files (the ones shaded green in the diagram above).  
-* In the `joint_control.launch` file, make sure the edit the section under the `joint_position_controller.py` node initiation to accuratly reflect the joint names of your manipulator arm. 
+Make sure that the joints in your xacro have transmissions so the controller is able to control them. Additionally, if you want to have force-torque sensors at the joints, make sure to have the `ft_sensor` plugin.
+You can chose to have the same hierarchy as the one that already exists, but it's not necessary.
+
+## Configuring the joint controller
+
+Your arm is likely to have different joint names than the oberon7 arm. Yours may not even be a 7 DOF arm. So you will likely need to configure the joy launch files (the ones shaded green in the diagram above).
+* In the `joint_control.launch` file, make sure the edit the section under the `joint_position_controller.py` node initiation to accurately reflect the joint names of your manipulator arm. 
 * For the `joint_effort_controllers.launch`, make sure to also edit the joint names to accuracy represent the joint names in your own robot. 
-* There are a couple of yaml files that you need to edit too. The `robot_config.yaml` file is located in the 
-Please note that these file should be located in a new package named <arm_name>_control (by convention). In this case, I made a new package called predator_control and copied and pasted things from oberon7 control into that new package. 
+* There are a couple of yaml files that you need to edit too, such as `robot_config.yaml`.
+
+Please note that these files should be located in a new package named <arm_name>_control (by convention). In this case, I made a new package called predator_control and copied and pasted things from oberon7 control into that new package. 
+
 ## Making the main launch file
-After you have edited both components, the joystick joint control and the xacro files defining the arm. It's time to bring it all together. Duplicate the uuv_Date launch file and edit it to include your launch files that refer to your xacro files and the to joy `joint_control.launch` that pertains to your manipulator arm.
+
+After you have edited both components, the joystick joint control and the xacro files defining the arm. It's time to bring it all together. Duplicate the uuv_dave.launch file and edit it to include your launch files that refer to your xacro files and the to joy `joint_control.launch` that pertains to your manipulator arm.
