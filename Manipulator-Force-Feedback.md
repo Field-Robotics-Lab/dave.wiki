@@ -14,20 +14,19 @@ For the oberon7 manipulator arm, there are 6 FT sensors located at the following
 To see these joints in Gazebo, you can turn on the transparency and joints from the view menu.  
 `View > Transparent` and `View > Joints`  
 
-<img src="https://github.com/Field-Robotics-Lab/dave/blob/manipulator_force_feedback/tutorial_pictures/labelled_oberon7_joints.png" width="500">    
+<img src="https://raw.githubusercontent.com/Field-Robotics-Lab/dave/master/tutorial_pictures/labelled_oberon7_joints.png" width="500">    
 
-## Spring demo  
+## Spring demo
 The demo sets up an underwater world with a springy plate that demonstrate the functionality of the FT sensors. To run the demo launch the following command.  
 `roslaunch uuv_dave uuv_manipulator_spring_demo.launch`  
 Once Gazebo launches, you will see the rexrov UUV in-front of a springy plate.  
 
-<img src="https://github.com/Field-Robotics-Lab/dave/blob/manipulator_force_feedback/tutorial_pictures/rexrov_spring_world.png" width="500">  
-
+<img src="https://raw.githubusercontent.com/Field-Robotics-Lab/dave/master/tutorial_pictures/rexrov_spring_world.png" width="500">  
 
 
 ## Visualizing the forces and torques using rqt_plot
 
-### Using launch file.  
+### Using launch file.
 
 Run the following launch command to show an rqt plotter showing the current forces on the gripper joint.  
 `roslaunch uuv_dave plot_manipulator.launch`  
