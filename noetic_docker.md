@@ -7,6 +7,10 @@
 
 # Setup Host #
 
+## Clone source repositories on host
+
+For development, we recommend `rocker` and mounting the user's home directory.  The requisite source repositories can then reside directly on the host - and be accessed from within the running container.  See [[Clone-Dave-Repositories]]. 
+
 ## Install and setup docker ##
 
 ### a) NVIDIA Option ###
