@@ -68,7 +68,7 @@ OpenGL core profile version string: 3.3 (Core Profile) Mesa 21.0.3 - kisak-mesa 
 Reference : https://github.com/microsoft/wslg/issues/86
 
 
-## Screenshot : Almost 60 fps, pretty comparable to direct Linux host installation
+## Screenshot : Almost 60 fps, comparable to direct Linux host installation
 
 ![Picture1](https://user-images.githubusercontent.com/7955120/118142396-4c40f280-b445-11eb-8067-7d28211f9bbf.png)
 
