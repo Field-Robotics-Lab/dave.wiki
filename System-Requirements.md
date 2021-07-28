@@ -7,10 +7,13 @@
     * The environment can be run without a GPU, but the Gazebo simulation will run much faster (should run in real-time) with access to a GPU. Without a GPU the simulation is likely to run slower than real-time.
 
 ## Software
+ - Recommended
+   * Ubuntu Desktop 20.04 Focal (64-bit) 
 
-* Ubuntu Desktop 18.04 Bionic (64-bit)
-* Gazebo 9.11.0+ (<9.11.0 is not sufficient)
-* ROS Melodic
+ - Legacy mode
+   * Ubuntu Desktop 18.04 Bionic (64-bit) 
+   * Gazebo 9.11.0+ (<9.11.0 is not sufficient)
+   * ROS Melodic
 
 ### Nvidia Driver
 Our tutorials assume you have an Nvidia graphics card configured to use the proprietary driver. 
