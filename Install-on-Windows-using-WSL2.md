@@ -26,15 +26,6 @@ Recommend using [Windows Terminal](https://www.microsoft.com/ko-kr/p/windows-ter
 README for WSL OpenGL Support : https://github.com/microsoft/wslg
 
 - [NVIDIA GPU driver for WSL](https://developer.nvidia.com/cuda/wsl)
-  - Nvidia docker toolkit
-    ```
-    distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
-    curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add -
-    curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
-    curl -s -L https://nvidia.github.io/libnvidia-container/experimental/$distribution/libnvidia-container-experimental.list | sudo tee /etc/apt    /sources.list.d/libnvidia-container-experimental.list
-    sudo apt-get update
-    sudo apt-get install -y nvidia-docker2
-    ```
 - [INTEL GPU driver for WSL](https://downloadcenter.intel.com/download/30579/Intel-Graphics-Windows-DCH-Drivers)
 - [AMD GPU driver for WSL](https://community.amd.com/t5/radeon-pro-graphics-blog/announcing-amd-support-for-gpu-accelerated-machine-learning/ba-p/414185)
 
