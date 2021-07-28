@@ -7,4 +7,4 @@ Project DAVE may be installed directly on your host or run using Docker.
     1. **Linux Docker** 
          * Noetic/Gaz11: [[noetic_docker]] : Instructions to use Project DAVE through a Docker container, which isolates Ubuntu 20.04, ROS Noetic, Gazebo 11, and DAVE from the rest of your host.
          * Melodic/Gaz9: [[dave with Docker]]: Instructions to use Project DAVE through a Docker container, which isolates Ubuntu 18.04, ROS Melodic, Gazebo 9, and DAVE from the rest of your host.
-    1. **Windows** [[Install on Windows 10/11 using WSL2]]: Native-like methods to install on Windows 10 or 11 (Need to enroll Windows Insider Program, a windows beta version program)
+    1. **Windows** [[Install on Windows using WSL2]]: Native-like methods to install on Windows 10 or 11 (Need to enroll Windows Insider Program, a windows beta version program)
