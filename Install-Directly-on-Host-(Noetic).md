@@ -1,4 +1,3 @@
-# DRAFT
 # Install ROS and Gazebo
 
 ## Install Dependencies
@@ -33,39 +32,6 @@ sudo apt install ros-${DIST}-rqt-robot-plugins ros-${DIST}-effort-controllers ro
 ```
 Note that the manipulator arm requires the `ros-noetic-effort_controllers` and glider requires the `ros-noetic-hector-gazebo-plugins`
 
-## Install Gazebo 11
-
-### Option 1: Using script
-
-Install Gazebo 11 per http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install.  Specifically:
-
-```bash
-curl -sSL http://get.gazebosim.org | sh
-```
-
-Without reviewing this script, be careful that you are getting the appropriate version of Gazebo.
-
-### Option 2: Step-by-step
-
-It may be safer to use the step-by-step guidance from http://gazebosim.org/tutorials?tut=install_ubuntu&cat=install
-*Note*: These instructions are for installing Gazebo 11 on Ubuntu 18 (bionic). They should still work on Ubuntu 20 but some of the output will be slightly different to reflect the fact that you are running on focal.
-
-After you have setup the package repository and keys, here is an example of the Gazebo/ROS packages to install, see https://github.com/bsb808/linux_setup/blob/master/ubuntu/apt_18_gazebo.sh
-
-### Gazebo setup
-Run Gazebo to verify that it starts:
-```
-gazebo
-```
-Verify that a supported version of gazebo is installed with
-``` 
-gazebo --version
-```
-
-which should yield something like...
-```
-Gazebo multi-robot simulator, version 11.3.0
-```
 ## Graphics Drivers and CUDA
 * If you are installing on WSL2 at Windows machine, skip this section since WSL2 with GUI requires different NVIDIA Driver ([NVIDIA Driver for WSL](https://developer.nvidia.com/cuda/wsl)) and CUDA ([CUDA for WSL](https://docs.nvidia.com/cuda/wsl-user-guide/index.html))
 * If using the NVidia graphics card, install the NVidia driver instead of using Ubuntu's default video driver: https://linuxize.com/post/how-to-nvidia-drivers-on-ubuntu-20-04/
