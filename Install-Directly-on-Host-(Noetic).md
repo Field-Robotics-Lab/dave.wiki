@@ -55,12 +55,11 @@ Source new setup.bash by typing this:
   Also, put `source ~/uuv_ws/devel/setup.bash` in your .bashrc file.
 
 ## Test your Installation
-You may test your installation by running the reference configuration 
-
-```bash
-roslaunch uuv_dave uuv_dave.launch
+Test by running one of the Dave demo
 ```
-which should generate a gazebo view similar to this:
+roslaunch dave_demo_launch dave_demo.launch
+```
+If the simulator does not close promptly with Ctrl-C, use command pkill gzclient && pkill gzserver at another terminal window to force close.
 
 [[screenshots/uuv_reference_view.png]]
 
