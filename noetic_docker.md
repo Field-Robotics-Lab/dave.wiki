@@ -17,7 +17,7 @@
 
 - Select and install NVIDIA driver at Software & Updates of Ubuntu
 
-   From `Software & Updates` at Ubuntu, go to `Additional Drivers` and select the NVIDIA driver from the list. `Using X.Org X server` is selected at defaults and it is recommended to select a version with `proprietary, tested` flag. When you select the NVIDIA driver, it will install.
+   From `Software & Updates` at Ubuntu, go to `Additional Drivers` and select the NVIDIA driver from the list. `Using X.Org X server` is selected at defaults and it is recommended to select a version with `proprietary, tested` flag. When you select the NVIDIA driver, it will install. [Graphical tutorial](https://linuxize.com/post/how-to-nvidia-drivers-on-ubuntu-20-04/)
 
 - Enroll MOK key for secure boot
 
