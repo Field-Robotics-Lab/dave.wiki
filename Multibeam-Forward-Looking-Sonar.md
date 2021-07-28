@@ -91,6 +91,19 @@ The model is based on a ray-based spatial discretization of the model facets, be
 ***
 
 # Installation
+
+|                                  | 18.04 Melodic Gazebo9 Nvidia | 18.04 Melodic Gazebo9 Non-Nvidia | 20.04 Noetic Gazebo11 Nvidia | 20.04 Noetic Gazebo11 Non-Nvidia |
+|----------------------------------|------------------------------|----------------------------------|------------------------------|----------------------------------|
+| Build                            | ./build.bash melodic         | ./build.bash -w melodic          | ./build.bash                 | ./build.bash -w                  |
+| Run                              | ./run.bash                   | ./run.bash -w                    | ./run.bash                   | ./run.bash -w                    |
+| Join                             | ./join.bash                  | ./join.bash -w                   | ./join.bash                  | ./join.bash -w                   |
+| uuv_dave .launch (Docker)        | :heavy_check_mark:           | :heavy_check_mark:               | :heavy_check_mark:           | :heavy_check_mark:               |
+| uuv_dave .launch (Direct)        | :heavy_check_mark:           | :heavy_check_mark:               | :heavy_check_mark:           | :heavy_check_mark:               |
+| uuv_dave .launch (Docker in WSL) | :heavy_multiplication_x:     | :heavy_check_mark:               | :heavy_multiplication_x:     | :heavy_check_mark:               |
+| Multibeam Sonar (docker)         | :heavy_check_mark:           | :heavy_check_mark:               | :heavy_check_mark:           | :heavy_check_mark:               |
+| Multibeam Sonar (Direct)         | :heavy_check_mark:           | :heavy_check_mark:               | :heavy_check_mark:           | :heavy_check_mark:               |
+| Multibeam Sonar (WSL Direct)     | :heavy_check_mark:           | :heavy_check_mark:               | :heavy_check_mark:           | :heavy_check_mark:               |
+
 ## Clone Repositories
 ### Multibeam sonar plugin repository
 The multibeam sonar sensor plugin is at [nps_uw_multibeam_sonar repository](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar)
