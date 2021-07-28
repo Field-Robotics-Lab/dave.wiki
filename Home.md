@@ -37,7 +37,6 @@ Step-by-step guides to illustrate working examples how to accomplish certain tas
 Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous versions of ROS and Gazebo.  The project may be installed directly on your host or run using Docker.
 
 * Check to make sure you meet the [[System Requirements]].
-* Clone the source repositories in a local ROS workspace: [[Clone-Dave-Repositories]].
 * Then choose from one of the following installation options:
     1. Linux Host: [How to setup ROS, Gazebo, UUV Simulator and Dave directly on your host machine.](https://github.com/Field-Robotics-Lab/dave/wiki/Install-Directly-on-Host-(Noetic))
     1. Linux Docker:  
