@@ -161,5 +161,8 @@ source ~/uuv_ws/devel/setup.bash
 You may add two `source` command at the end of `~/.bashrc`
 
 # Test
-Ad-hoc testing by running one of the Dave demo's, e.g., [vehicle_examples](vehicle_examples)
+Test by running one of the Dave demo
+```
+roslaunch dave_demo_launch dave_demo.launch
+```
 
