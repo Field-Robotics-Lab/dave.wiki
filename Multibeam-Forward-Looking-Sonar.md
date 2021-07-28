@@ -107,6 +107,13 @@ git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 
 ## CUDA Library Installation
 This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
+* The simplest way to install CUDA support on Ubuntu 20 is:
+    ```
+    sudo apt update
+    sudo apt install nvidia-cuda-toolkit
+    ```
+    * This installs the Nvidia CUDA toolkit from the Ubuntu repository.
+    * If you prefer to install the latest version directly from the CUDA repository, instructions are available here: https://linuxconfig.org/how-to-install-cuda-on-ubuntu-20-04-focal-fossa-linux 
 
 **Install Cuda**. Install CUDA 11.1 on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
 If you find conflicting nvidia driver, remove previous driver and reinstall using downloaded run file)
