@@ -48,12 +48,7 @@ See [Docker: Post-installation steps for Linux](https://docs.docker.com/engine/i
 
 ```
 sudo usermod -aG docker $USER
-```
-
-You will need to re-login for this to take complete effect, but for a particular bash session you can
-
-```
-su - $USER
+newgrp docker
 ```
 
 ## Install rocker ##
