@@ -7,18 +7,48 @@
 
 # Setup Host #
 
-## Clone source repositories on host
-
-For development, we recommend `rocker` and mounting the user's home directory.  The requisite source repositories can then reside directly on the host - and be accessed from within the running container.  See [[Clone-Dave-Repositories]]. 
-
 ## Install and setup docker ##
 
 ### a) NVIDIA Option ###
 
-[NVIDIA Install Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)
+[Official NVIDIA-Docker Install Guide](https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/install-guide.html#docker)
 
-which includes this test...
+#### Install NVIDIA Driver
 
+- Select and install NVIDIA driver at Software & Updates of Ubuntu
+
+   From `Software & Updates` at Ubuntu, go to `Additional Drivers` and select the NVIDIA driver from the list. `Using X.Org X server` is selected at defaults and it is recommended to select a version with `proprietary, tested` flag. When you select the NVIDIA driver, it will install.
+
+- Enroll MOK key for secure boot
+
+   If secure boot option is on at the computer BIOS settings, as it is more often set to defaults at modern computers, you will be asked to type a password during the NVIDIA driver installation. After the installation, reboot the machine. When you do so, you will be prompted with a blue screen to select `Enroll MOK` and select a saved key. You will be able to enroll with the password you typed during NVIDIA driver installation.
+
+- If something went wrong
+   If something went wrong, revert to `Using X.Org X server` at Software & Updates and re-select the NVIDIA driver.
+
+#### Install Docker
+```
+sudo apt-get install apt-transport-https ca-certificates curl gnupg-agent software-properties-common
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo apt-key add -
+sudo add-apt-repository "deb [arch=amd64] https://download.docker.com/linux/ubuntu $(lsb_release -cs) stable"
+sudo apt-get update && sudo apt-get install docker-ce docker-ce-cli containerd.io
+sudo systemctl enable docker && service docker start
+sudo usermod -aG docker $USER
+newgrp docker
+
+```
+check docker installation with `docker -v`.
+
+#### Install NVIDIA Docker Container Toolkit
+```
+distribution=$(. /etc/os-release;echo $ID$VERSION_ID) \
+   && curl -s -L https://nvidia.github.io/nvidia-docker/gpgkey | sudo apt-key add - \
+   && curl -s -L https://nvidia.github.io/nvidia-docker/$distribution/nvidia-docker.list | sudo tee /etc/apt/sources.list.d/nvidia-docker.list
+sudo apt-get update
+sudo apt-get install -y nvidia-docker2
+sudo systemctl restart docker
+```
+check installation with
 ```
 sudo docker run --rm --gpus all nvidia/cuda:11.0-base nvidia-smi
 ```
@@ -33,32 +63,36 @@ Make sure you pass the test...
 sudo docker run hello-world
 ```
 
-## Verify Docker Version ##
-
-Check your version of Docker, you should see something like...
-
-```
-docker -v
-Docker version 20.10.2, build 2291f61
-```
-
-## Add local user to the `docker` group ##
-
-See [Docker: Post-installation steps for Linux](https://docs.docker.com/engine/install/linux-postinstall/)
-
-```
-sudo usermod -aG docker $USER
-newgrp docker
-```
 
 ## Install rocker ##
 
 Use `apt` as described in the [rocker README.md](https://github.com/osrf/rocker).  
-
+```
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+sudo apt update
+sudo apt-get install python3-rocker
+```
 Also required
 ```
 sudo apt install python3-distutils
+```
 
+## Clone source repositories on host
+
+For development, we recommend `rocker` and mounting the user's home directory.  The requisite source repositories can then reside directly on the host - and be accessed from within the running container.  See [[Clone-Dave-Repositories]].
+- Install vcstool
+```
+curl -s https://packagecloud.io/install/repositories/dirk-thomas/vcstool/script.deb.sh | sudo bash
+sudo apt-get update
+sudo apt-get install python3-vcstool
+```
+- Use vcstool to clone dependent repositories
+```
+mkdir -p ~/uuv_ws/src
+cd ~/uuv_ws/src
+git clone https://github.com/Field-Robotics-Lab/dave.git
+vcs import --skip-existing --input dave/extras/repos/dave_sim.repos .
 ```
 
 # Build Docker Image
@@ -66,7 +100,6 @@ sudo apt install python3-distutils
 ```
 cd dave/docker
 ./build.bash dave_noetic
-
 ```
 
 which should generate output that ends with something like...
