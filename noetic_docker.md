@@ -150,8 +150,16 @@ cd dave/docker
 ./join.bash dave_nvidia_runtime
 ```
 
+# Set environment and compile
+Inside a container with `./run.bash dave_nvidia:latest`
+```
+source /opt/ros/noetic/setup.bash
+cd ~/uuv_ws
+catkin_make
+source ~/uuv_ws/devel/setup.bash
+```
+You may add two `source` command at the end of `~/.bashrc`
+
 # Test
-
-
 Ad-hoc testing by running one of the Dave demo's, e.g., [vehicle_examples](vehicle_examples)
 
