@@ -42,10 +42,8 @@ README for WSL OpenGL Support : https://github.com/microsoft/wslg
 
 ## Install Dave project
 Thanks to the great design of WSL2 system architecture. Just follow ordinary instruction
-1. **Linux Host** [[Install Directly on Host]]: Instructions to install ROS Melodic, Gazebo 9, UUV Simulator and DAVE directly on your host machine.
-1. **Linux Docker** 
-   * Noetic/Gaz11: [[noetic_docker]]
-   * Melodic/Gaz9: [[dave with Docker]]: Instructions to use Project DAVE through a Docker container, which isolates ROS Melodic, Gazebo 9, and DAVE from the rest of your host.
+
+**Linux Host** [[Install Directly on Host(Noetic)]]: Instructions to install ROS Noetic, Gazebo 11, UUV Simulator and DAVE directly on your Ubuntu 20.04 host machine.
 
 - You may be tempted to git clone repositories at windows hosted directories (e.g. /mnt/c/users). DO NOT. it's painfully slow compared to accessing data inside the local folder (e.g. /home/$USER).
 
