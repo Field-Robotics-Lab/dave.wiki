@@ -98,7 +98,7 @@ vcs import --skip-existing --input dave/extras/repos/dave_sim.repos .
 # Build Docker Image
 
 ```
-cd dave/docker
+cd ~/uuv_ws/src/dave/extras/docker
 ./build.bash dave_noetic
 ```
 
