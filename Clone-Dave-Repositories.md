@@ -13,10 +13,10 @@ Clone this repository and other relevant repositories provided under Field-Robot
 
 ### Use vcs to clone source dependencies
 
-Install [vcstool](https://github.com/dirk-thomas/vcstool) 
+Install [vcstool](https://github.com/dirk-thomas/vcstool#how-to-install-vcstool) 
 
  ```bash
-  sudo apt install python-vcstool
+  sudo apt install python3-vcstool
 ```
 
 Then use vcs to read the input file and clone required dependencies
@@ -29,7 +29,7 @@ vcs import --skip-existing --input dave/extras/repos/dave_sim.repos .
 ### OPTIONAL: GPU Multibeam sonar
 ```diff
 - DO NOT INCLUDE THIS if you are not using multibeam sonar.
-- It requires a specific CUDA Library and NVIDIA driver along with the NVIDIA graphics card that supports CUDA feature.
+- It require CUDA Library and NVIDIA driver along with the NVIDIA graphics card that supports CUDA feature.
 ```
 For instructions and plugin details : [Multibeam Forward-Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
 ```bash
