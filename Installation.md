@@ -19,7 +19,7 @@ Set up a Docker container with the necessary dependencies.
 ## Step 2: [Get the Source Code](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories)
 After completing either Option A or B above, follow this tutorial to clone the Dave repositories.
 
-## Step 3: [Build the Dave Simulation Environment]()
+## Step 3: [Build the Dave Simulation Environment](https://github.com/Field-Robotics-Lab/dave/wiki/Build-Dave-Environment)
 Finally, build and run the Dave software itself.
 
 ## Experimental

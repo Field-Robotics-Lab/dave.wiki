@@ -30,4 +30,4 @@ git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
 git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 ```
 
-## Next: [Build the Dave Simulation Environment]()
+## Step 3: [Build the Dave Simulation Environment](https://github.com/Field-Robotics-Lab/dave/wiki/Build-Dave-Environment)

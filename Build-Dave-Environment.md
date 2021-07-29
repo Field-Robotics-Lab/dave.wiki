@@ -1,8 +1,8 @@
 Now that you've set up your development environment and obtained the source code, you can build the project by running:
 
 ```bash
-  cd ~/uuv_ws
-  catkin_make
+cd ~/uuv_ws
+catkin_make
 ```
 
 When the build is finished, source your new `setup.bash`:
