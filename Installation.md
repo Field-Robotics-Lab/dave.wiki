@@ -20,4 +20,5 @@ Set up a Docker container with the necessary dependencies.
 After completing either Option A or B above, follow this tutorial to build and run the Dave software itself.
 
 ## Experimental
-[[Install on Windows using WSL2]]: Native-like methods to install on Windows 10 or 11 (Need to enroll Windows Insider Program, a windows beta version program)
+As listed in the system requirements, Dave expects to be run on Ubuntu Linux, and we officially support Ubuntu 20.04/Noetic/Gazebo11. However, users who want to test experimental Windows support may be interested in the following tutorial:
+* [[Install on Windows using WSL2]]: Native-like methods to install on Windows 10 or 11 (Need to enroll Windows Insider Program, a windows beta version program)
