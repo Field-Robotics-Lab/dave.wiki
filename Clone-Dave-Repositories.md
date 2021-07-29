@@ -12,14 +12,7 @@ Clone this repository and other relevant repositories provided under Field-Robot
   ```
 
 ### Use vcs to clone source dependencies
-
-Install [vcstool](https://github.com/dirk-thomas/vcstool#how-to-install-vcstool) 
-
- ```bash
-  sudo apt install python3-vcstool
-```
-
-Then use vcs to read the input file and clone required dependencies
+Use vcs to read the input file and clone required dependencies
 
 ```bash
 cd ~/uuv_ws/src
@@ -37,3 +30,4 @@ git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
 git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 ```
 
+## Next: [Build the Dave Simulation Environment]()
