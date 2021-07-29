@@ -8,7 +8,7 @@ The tutorial below describes how to generate this demo, but for convenience the 
 
 Launch the tutorial:
 ```
-roslaunch dave_sensor_launch usbl_tutorial.launch 
+roslaunch dave_sensor_launch usbl_tutorial.launch verbose:=true
 ```
 Gazebo will be launch and one may see the following scene
 
