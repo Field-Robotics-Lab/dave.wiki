@@ -1,10 +1,23 @@
-Project DAVE may be installed directly on your host or run using Docker.
-* First check to make sure you meet the [[System Requirements]].
-* Then choose from one of the following two installation options:
-    1. **Linux Host**
-         * Noetic/Gaz11: [[Install-Directly-on-Host-(Noetic)]] : Instructions to install ROS Noetic, Gazebo 11, UUV Simulator and DAVE directly on your Ubuntu 20.04 host machine.
-         * Melodic/Gaz9: [[Install Directly on Host]]: Instructions to install ROS Melodic, Gazebo 9, UUV Simulator and DAVE directly on your Ubuntu 18.04 host machine.
-    1. **Linux Docker** 
-         * Noetic/Gaz11: [[noetic_docker]] : Instructions to use Project DAVE through a Docker container, which isolates Ubuntu 20.04, ROS Noetic, Gazebo 11, and DAVE from the rest of your host.
-         * Melodic/Gaz9: [[dave with Docker]]: Instructions to use Project DAVE through a Docker container, which isolates Ubuntu 18.04, ROS Melodic, Gazebo 9, and DAVE from the rest of your host.
-    1. **Windows** [[Install on Windows using WSL2]]: Native-like methods to install on Windows 10 or 11 (Need to enroll Windows Insider Program, a windows beta version program)
+# System Setup
+This guide explains how to build and run the Dave simulation environment. Make sure to review the [[System Requirements]] before you begin.    
+
+## Step 1: Set up Your Development Environment
+To build the Dave software, you need a development environment with the necessary dependencies installed (these include ROS, Gazebo and some utilities). There are two ways to do this:
+
+### Option A: [Configure Your Host Machine]()
+Set up your host machine as your development environment. 
+* This involves installing all dependencies directly on the host itself.
+* This is the simplest option provided you are willing to set up your machine to use the specific version of Ubuntu/ROS/Gazebo listed in the [[System Requirements]].
+
+### Option B: [Use a Docker Image]()
+Set up a Docker container with the necessary dependencies. 
+* This involves installing Docker, then installing dependencies into a Docker image.
+* The image functions like a lightweight virtual machine that allows you to build and run Dave. 
+* This option is a little more complex conceptually, but has the advantage of leaving the configuration of your host machine (mostly) undisturbed. 
+* Use this option if you are using the same host for multiple development projects that make use of different software environments (for example, different ROS versions), or just prefer not to install packages on your host system.
+
+## Step 2: [Build the Dave Simulation Environment]()
+After completing either Option A or B above, follow this tutorial to build and run the Dave software itself.
+
+## Experimental
+[[Install on Windows using WSL2]]: Native-like methods to install on Windows 10 or 11 (Need to enroll Windows Insider Program, a windows beta version program)
