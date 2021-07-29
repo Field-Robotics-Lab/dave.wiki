@@ -11,9 +11,10 @@ cd dockwater
 ./build.bash noetic
 ./run.bash noetic:latest
 ```
-Note that the `build.bash` and `run.bash` scripts may take a few minutes the first time they run.
+If the above is successful, you should end up with a command prompt opened into the Docker container. Your user information will be the same and your home directory will be mounted and accessible within the container.
 
-## Additional Notes
+### Notes
+* The `build.bash` and `run.bash` scripts may take a few minutes the first time they run.
 * Code for the Docker development images is hosted in the [dockerwater repository](https://github.com/Field-Robotics-Lab/dockwater). See the [repository wiki](https://github.com/Field-Robotics-Lab/dockwater/wiki) for more information about this project and supported use cases.
 
 ## Next: Build the Dave Simulation Environment
