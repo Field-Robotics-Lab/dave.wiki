@@ -16,8 +16,11 @@ Set up a Docker container with the necessary dependencies.
 * This option is a little more complex conceptually, but has the advantage of leaving the configuration of your host machine (mostly) undisturbed. 
 * Use this option if you are using the same host for multiple development projects that make use of different software environments (for example, different ROS versions), or just prefer not to install packages on your host system.
 
-## Step 2: [Build the Dave Simulation Environment]()
-After completing either Option A or B above, follow this tutorial to build and run the Dave software itself.
+## Step 2: [Get the Source Code](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories)
+After completing either Option A or B above, follow this tutorial to clone the Dave repositories.
+
+## Step 3: [Build the Dave Simulation Environment]()
+Finally, build and run the Dave software itself.
 
 ## Experimental
 As listed in the system requirements, Dave expects to be run on Ubuntu Linux, and we officially support Ubuntu 20.04/Noetic/Gazebo11. However, users who want to test experimental Windows support may be interested in the following tutorial:
