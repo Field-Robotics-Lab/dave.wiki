@@ -1,11 +1,19 @@
-How to set up a Docker-based development environment for building and developing Dave repository and related software.
+This guide explains how to set up a Docker-based development environment for building and developing Dave repository and related software.
 
-## [Install Dependencies](https://github.com/Field-Robotics-Lab/dockwater/wiki/Install-Dependencies)
+## Step 1: [Install Dependencies](https://github.com/Field-Robotics-Lab/dockwater/wiki/Install-Dependencies)
+Follow these steps to install required utilities on your host system.
 
-## Build and run
+## Step 2: Build and run
+Once you've installed the dependencies, you can build your Docker development environment with the following commands:
 ```
 git clone https://github.com/Field-Robotics-Lab/dockwater.git
 cd dockwater
 ./build.bash noetic
 ./run.bash noetic:latest
 ```
+Note that the `build.bash` and `run.bash` scripts may take a few minutes the first time they run.
+
+## Additional Notes
+* Code for the Docker development images is hosted in the [dockerwater repository](https://github.com/Field-Robotics-Lab/dockwater). See the [repository wiki](https://github.com/Field-Robotics-Lab/dockwater/wiki) for more information about this project and supported use cases.
+
+## Next: Build the Dave Simulation Environment
