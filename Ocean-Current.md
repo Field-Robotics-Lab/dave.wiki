@@ -317,13 +317,13 @@ roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
 The hydrodynamics plugin (we are using the uuv_simulator plugin which is loaded at uuv_dave/urdf/rexrov_oberon7_transient_current.xacro) uses Gazebo topic to apply hydrodynamics calculations for each vehicle. Not sure if we can have dave_model_plugins publish only ROS topic and make it work for the hydrodynamics plugin (Duane advised me not to have a plugin to publish both ROS and Gazebo topics before).
 
 ## Multiple vehicle support how-to
-A vehicle being affected by the ocean current is defined at hydrodynamics plugins with `<flow_velocity_topic>` parameter which is at uuv_dave/urdf/rexrov_oberon7_transient_current.xacro. Having it to a vehicle-specific topic, here it is hydrodynamics/current_velocity/rexrov, a vehicle will be affected by it.
+A vehicle being affected by the ocean current is defined at hydrodynamics plugins with `<flow_velocity_topic>` parameter which is at uuv_ws/src/dave/urdf/robots/rexrov_descripton/urdf/rexrov_oberon7_transient_current.xacro. Having it to a vehicle-specific topic, here it is hydrodynamics/current_velocity/rexrov, a vehicle will be affected by it.
 ```XML
 <plugin name="uuv_plugin" filename="libuuv_underwater_object_ros_plugin.so">
   <flow_velocity_topic>hydrodynamics/current_velocity/$(arg namespace)</flow_velocity_topic>
 </plugin>
 ```
-The vehicle-specific topic is published using the dave_model_plugins (dave_transient_current_plugin) which is also at uuv_dave/urdf/rexrov_oberon7_transient_current.xacro
+The vehicle-specific topic is published using the dave_model_plugins (dave_transient_current_plugin) which is also at uuv_ws/src/dave/urdf/robots/rexrov_descripton/urdf/rexrov_oberon7_transient_current.xacro
 ```XML
 <plugin name="dave_transient_current_plugin" filename="libdave_transient_current_plugin.so">
   <flow_velocity_topic>hydrodynamics/current_velocity/$(arg namespace)</flow_velocity_topic>
@@ -350,15 +350,15 @@ Here, the `<flow_velocity_topic>` should match with the topic that the hydrodyna
 
 ## Multiple vehicle example
 - Two vehicles (Rexrov and Smilodon) effective by ocean currents at each vehicle's depths.
-- @j-herman provided the launch files after reviewing the plugin features
+
 
 To demonstrate the functionality of the stratified current capability with multiple vehicles, launch the transient current demo:
 ```
-roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+roslaunch dave_demo_launch dave_transientcurrent_demo.launch
 ```
 Once the simulation launches successfully, add the second vehicle:
 ```
-roslaunch uuv_dave smilodon_standalone.launch
+roslaunch dave_demo_launch dave_transient_current_multi.launch
 ```
 You can observe the depth-dependent variation on the ROS current topics via:
 ```
