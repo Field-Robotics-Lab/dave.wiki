@@ -26,8 +26,8 @@ vcs import --skip-existing --input dave/extras/repos/dave_sim.repos .
 ```
 For instructions and plugin details : [Multibeam Forward-Looking Sonar](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
 ```bash
-git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
-git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
+cd ~/uuv_ws/src
+vcs import --skip-existing --input dave/extras/repos/multibeam_sim.repos .
 ```
 
 ## Step 3: [Build the Dave Simulation Environment](https://github.com/Field-Robotics-Lab/dave/wiki/Build-Dave-Environment)
