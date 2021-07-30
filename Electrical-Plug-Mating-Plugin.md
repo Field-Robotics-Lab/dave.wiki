@@ -1,4 +1,6 @@
 # Overview
+You will need a joystick to perform the actual mission.
+
 Connecting underwater electrical flying leads is a common task that is performed by UUVs in the real world. A video of this task being performed can be found here:
 
 [![Video demonstration](https://img.youtube.com/vi/lMfnwZiPp2s/0.jpg)](https://www.youtube.com/watch?v=lMfnwZiPp2s)
