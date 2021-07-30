@@ -1,6 +1,8 @@
 # Quick Start
 
-To see the predator arm swapped for the oberon7 arm, you can run this command:
+The default arm loaded in `uuv_dave.launch` is the Oberon7 arm. This tutorial details how to swap out that arm and put a different arm (the Predator arm is shown in this tutorial) on the RexROV robot base.
+
+To see the final result, that is, the predator arm swapped for the oberon7 arm, you can run this command:
 ```
 roslaunch uuv_dave uuv_predator.launch
 ```
@@ -10,27 +12,30 @@ You should see the following arm:
 ![predator_arm](https://user-images.githubusercontent.com/13877149/91655629-f0356a00-ea7f-11ea-8cea-3feccb30f19f.png)
 
 The folks from UUV Simulator made two manipulators, the Oberon7 and the Oberon4 manipulators. The Oberon7 is inspired by the Schilling Robotics Orion 7P.
-Before you start this tutorial it is best that you have a xacro file with the joints and links of the manipulator you want to integrate with the UUV.
+
+Before you start this tutorial, it is best that you have a xacro file with the joints and links of the manipulator you want to integrate with the UUV.
 
 # Understanding the call hierarchy
 
-The following command runs the main launch file that launches several other launch files and loads many xacros.
+To see the original arm before the swap, run the following command, which launches several other launch files and loads many xacros.
 ```
 roslaunch uuv_dave uuv_dave.launch
 ```
+![oberon7](https://github.com/Field-Robotics-Lab/dave/wiki/tutorials/images/rexrov_oberon7.png)
+
 The figure below shows the different launch and xacro files that pertains to the manipulator functionality.
 ![](https://raw.githubusercontent.com/Field-Robotics-Lab/dave/master/tutorial_pictures/oberon_manipulator_launch_xacro_hierarchy.jpg)
-  
+
 Following is a list of what each of those files do:
 * **uuv_dave.launch**: The main launch file that is called in the terminal.
-  * launches the ocean world
-  * launches the `upload_rexrov_predator.launch`
-  * launches `joy_accel.launch` which is launches a node that enables controlling the acceleration of the UUV.
-  * launches the `joint_control.launch`  which launches a node that enables controlling the manipulator using the joystick.
+  * Launches the ocean world
+  * Launches the `upload_rexrov_predator.launch`
+  * Launches `joy_accel.launch` which is launches a node that enables controlling the acceleration of the UUV.
+  * Launches the `joint_control.launch`  which launches a node that enables controlling the manipulator using the joystick.
 * **upload_rexrov_oberon7.launch**:  
-  * Load the xacro chain that defines the robot by calling the root xacro (rexrov_oberon7.xacro).
+  * Loads the xacro chain that defines the robot by calling the root xacro (rexrov_oberon7.xacro).
   * Spawns the robot defined by the xacro
-  * loads the params in `robot_config.yaml` into rosparam.
+  * Loads the params in `robot_config.yaml` into rosparam.
 * **rexrov_oberon7.xacro**: Root of the xacro chain that defines the rexrov and the oberon7.
 * **robot_config.yaml**: A file that contains parameters that are loaded into rosparam. These params include the names of the joints and the initial angles of these joints.
 * **obeorn7_default.xacro**: Root of the xacro chain that defines the oberon7. It includes both the gazebo (TODO)
@@ -40,14 +45,14 @@ Following is a list of what each of those files do:
 * **parallel_gripper.xacro**: Contains the gripper links and joints.
 * **parameters/parallel_gripper**: Contains link parameters that are used in the `parallel_gripper.xacro` file.
 * **joint_control.launch**:  
-  * launch the `joint_position_controller.py` node that subscribes to the joy commands and send control commands to the arm after passing them through a PID.
-  * launch `joint_effort_controllers.launch`
-  * launch `gripper_controllers.launch`
+  * Launches the `joint_position_controller.py` node that subscribes to the joy commands and send control commands to the arm after passing them through a PID.
+  * Launches `joint_effort_controllers.launch`
+  * Launches `gripper_controllers.launch`
 * **joint_effort_controllers.launch**: 
-  * launches the control manager node for the serial arm.
+  * Launches the control manager node for the serial arm.
   * Defines and loads joint effort controller's PID values into rosparam.
 * **gripper_controllers.launch**
-  * launches `gripper_controller.py` which is analogous to the `joint_position_controller.py` previously mentioned but for the grippers.
+  * Launches `gripper_controller.py` which is analogous to the `joint_position_controller.py` previously mentioned but for the grippers.
 * **parallel_gripper_config.yaml**  
 
 # The process
@@ -58,7 +63,7 @@ To swap out the oberon7 arm with something else, some of these files need to be 
 
 ## Loading the uuv with your own manipulator arm
 
-* Make a copy of the `uuv_dave/urdf/rexrov_oberon7.xacro` file and call it rexrov_<arm_name>.xacro. In that file you will see the following lines.
+* Make a copy of the `uuv_dave/urdf/rexrov_oberon7.xacro` file and call it `rexrov_<arm_name>.xacro`. In that file you will see the following lines.
 ```
 <xacro:include filename="$(find uuv_dave)/urdf/oberon7_default.xacro" />
 ```
