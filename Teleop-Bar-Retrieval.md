@@ -1,4 +1,7 @@
-After successful installation, users will launch an underwater environment containing a RexRov vehicle with a mounted Oberon 7 arm. A rectangular bar is located on the seafloor of the environment.
+After successful installation, users will launch an underwater environment containing a RexROV vehicle with a mounted Oberon 7 arm. A rectangular bar is located on the seafloor of the environment.
+```
+roslaunch uuv_dave uuv_dave.launch
+```
 
 ## Controlling the Vehicle
 
