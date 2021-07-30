@@ -245,9 +245,9 @@ The change will register on your `rqt_plot` display. It should looks something l
 ```bash
 ## fix the csv database file path first !
 roslaunch dave_demo_launch dave_transientcurrent_demo.launch
-rostopic /hydrodynamics/current_velocity/twist/linear
+To show the current experienced by the model: rostopic echo /hydrodynamics/current_velocity/rexrov/twist/linear
 ```
-if you are familiar with rviz configurations `/<model_name>/current_velocity_marker` will make an arrow indicating ocean current
+If you are familiar with rviz configurations `/<model_name>/current_velocity_marker` will make an arrow indicating ocean current
 
 ## Configuration file locations
 - `world plugin` configuration : 
@@ -274,25 +274,10 @@ if you are familiar with rviz configurations `/<model_name>/current_velocity_mar
    - Database tag can accept full path or filename for .csv within the models/dave_worlds/worlds folder
 
 ## Publishing ROS msgs
-- `/hydrodynamics/current_velocity` 
+- `/hydrodynamics/current_velocity/<model name>` 
    - A single 3 dimensional vector of velocities n vehicle body frame (1 body only)
    - Generic `geometry_msgs::TwistStamped` format. X, Y, Z velocities saved in twist.linear.x, twist.linear.y, twist.linear.z.
-- `/hydrodynamics/stratified_current_velocity`
-   - Arrays of 3 dimensional vectors and arrays of depths in NED world frame.
-   - Custom `dave_world_ros_plugins_msgs::StratifiedCurrentVelocity` format. Consists of float32[] depths, velocity North, velocityEast, velocityDown
-```
-depths: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
-velocityNorth: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.5, 0.5]
-velocityEast: [1.5, 2.0, 1.5, 1.0, 0.5, 0.0, 0.5, 1.0, 1.5, 1.0, 0.5, 2.0]
-velocityDown: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
----
-depths: [0.0, 10.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0]
-velocityNorth: [0.0, 0.5, 1.0, 1.5, 2.0, 2.5, 2.0, 1.5, 1.0, 0.5, 0.5, 0.5]
-velocityEast: [1.5, 2.0, 1.5, 1.0, 0.5, 0.0, 0.5, 1.0, 1.5, 1.0, 0.5, 2.0]
-velocityDown: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
----
-# contd.
-```
+
 
 ## Notes
 - Modified from `uuv_world_plugin` of `uuv_simulator`
