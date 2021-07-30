@@ -294,7 +294,7 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 
 ## Quick run command
 ```
-roslaunch dave_demo_launch dave_transientcurrent_demo.launch
+roslaunch dave_demo_launch dave_transient_current_demo.launch
 ```
 
 ## Code structure
@@ -354,7 +354,7 @@ Here, the `<flow_velocity_topic>` should match with the topic that the hydrodyna
 
 To demonstrate the functionality of the stratified current capability with multiple vehicles, launch the transient current demo:
 ```
-roslaunch dave_demo_launch dave_transientcurrent_demo.launch
+roslaunch dave_demo_launch dave_transient_current_demo.launch
 ```
 Once the simulation launches successfully, add the second vehicle:
 ```
