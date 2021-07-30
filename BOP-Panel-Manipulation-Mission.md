@@ -1,6 +1,8 @@
 # Overview
 
-This launch file starts Gazebo with the rexrov UUV spawned in front of a bop panel. The purpose of this is to demonstrate the capabilities and functionalities of the manipulator. The robot is in velocity control mode, meaning that the robot will hover in position when there is no input provided to the controller.  
+You will need a joystick to perform the actual mission.
+
+This launch file starts Gazebo with the RexROV spawned in front of a bop panel. The purpose of this is to demonstrate the capabilities and functionalities of the manipulator. The robot is in velocity control mode, meaning that the robot will hover in position when there is no input provided to the controller.  
 
 Run the following command in a sourced terminal  
 ```
@@ -9,7 +11,7 @@ roslaunch uuv_dave valve_manipulation_demo.launch
 
 This launch includes the following:
 * Launches the uuv_dave_ocean_waves world
-* Spawns the rexrov UUV with the oberon7 manipulator and the joint controller node for the manipulator
+* Spawns the RexROV with the oberon7 manipulator and the joint controller node for the manipulator
 * Joystick velocity controller 
 * Spawns the BOP panel
 * Launch rviz and rqt_image_view
