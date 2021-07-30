@@ -29,10 +29,12 @@ The plugin is defined at `.world` file and would require input settings used for
 
 ## Tutorial: How-to
 ### Quickstart
-0. Download files for bathymetry demo
+0. Download files for bathymetry demo and recompile to install
 ```bash
 cd ~/uuv_ws/src/dave
 wget -qO- https://bit.ly/3j1rJik | tar xvf -
+cd ~/uuv_ws
+catkin_make
 ```
 1. Run gazebo with roslaunch command for bathy_dave launch file:
 ```bash
