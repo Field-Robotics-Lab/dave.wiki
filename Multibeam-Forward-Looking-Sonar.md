@@ -92,14 +92,22 @@ The model is based on a ray-based spatial discretization of the model facets, be
 
 # Installation
 ## Clone Repositories
-### Multibeam sonar plugin repository
+### Option A. Using vcs tool
+```
+cd ~/uuv_ws/src
+vcs import --skip-existing --input dave/extras/repos/multibeam_sim.repos .
+```
+vcs will use `multibeam_sim.repos` file inthe dave repository that includes both `nps_uw_multibeam_sonar` and `hydrographic_msgs`.
+
+### Option B. Git clone manually
+#### Multibeam sonar plugin repository
 The multibeam sonar sensor plugin is at [nps_uw_multibeam_sonar repository](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar)
 Make sure to include the repository on the workspace before compiling.
 ```
 git clone https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar.git
 ```
 
-### Acoustic message repository
+#### Acoustic message repository
 Final results are exported as a [SonarImage.msg](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) of UW APL's sonar image msg format. Make sure to include the repository on the workspace before compiling.
 ```
 git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
@@ -107,6 +115,19 @@ git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 
 ## CUDA Library Installation
 This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
+
+### Option A. Use Docker
+The simplest way to pepare your machine with CUDA library would be to use Docker environment. Following commends include `-b cuda` which includes cuda library.
+```
+git clone -b cuda https://github.com/Field-Robotics-Lab/dockwater.git
+cd dockwater
+./build.bash noetic
+./run.bash noetic:latest
+```
+When docker environment is ready, follow this link to compile : [Build Dave Environment](https://github.com/Field-Robotics-Lab/dave/wiki/Build-Dave-Environment)
+
+### Option B. Install on the Host
+
 * The simplest way to install CUDA support on Ubuntu 20 is:
     ```
     sudo apt update
@@ -164,8 +185,6 @@ add these lines to `.bashrc` to include them. You may resource it by `source ~/.
 export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}$ 
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
-
-**Docker**. Use docker file located at Dave repository. Please follow [instructions](https://github.com/Field-Robotics-Lab/dave/wiki/dave-with-Docker)
 
 ***
 
