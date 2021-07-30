@@ -290,11 +290,11 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 
 # Stratified Ocean current plugin with multiple vehicle support
 
-At branch [multiple_vehicle_support](https://github.com/Field-Robotics-Lab/dave/tree/multiple_vehicle_support)
+
 
 ## Quick run command
 ```
-roslaunch uuv_dave uuv_dave_transientcurrent_demo.launch
+roslaunch dave_demo_launch dave_transientcurrent_demo.launch
 ```
 
 ## Code structure
