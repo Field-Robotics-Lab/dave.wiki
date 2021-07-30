@@ -6,7 +6,7 @@ Connecting underwater electrical flying leads is a common task that is performed
 This plugin provides the latching/unlatching (mating/unmating) functionality to the simulation.
 
 # Motivation and possibilities
-With this in place, users of this repo can program an autonomous mission were the UUV is tasked with grabbing the electrical plug and connecting it to the socket. The mating and demating are dependent on the forces between the plug and the socket and  their relative alignments to each other.
+Users can program an autonomous mission where the UUV is tasked with grabbing the electrical plug and connecting it to the socket. The mating and demating are dependent on the forces between the plug and the socket and  their relative alignments to each other.
 
 # Getting Started
 The `uuv_mating_plugin` plugin can be found in the `uuv_mating` package. To get started please run the following command in the terminal
@@ -59,7 +59,7 @@ When the plug is in this state, it is bound to the socket with a prismatic joint
 When the plug is in this state, it is fixed to the socket and all of it's degrees of freedoms are locket. To release the plug from the socket, a pulling force on the plug must be applied using the UUV's manipulator arm's fingers. Once enough force is applied, the plug goes into the free state.
 The moment the plug goes into the fixed state, it would still be correctly aligned and within close proximity to the socket. To stop the plug from going directly into the joined state right away, a buffer period has to pass before the plug is able to go into the joined state once again.
 
-# Limitation
+# Limitations
 1. The current plugin is not designed to support multiple plugs and sockets. Only one plug and socket may be present in the world simultaneously.
 2. To go from the `Fixed` to `Free` state, the force applied to the plug needs to come from a link that contains the name `finger_tips`. This is to make sure that if the manipulator arm is pushing the plug into the socket, and the socket is applying an equal an opposite force, that force does not accidentally unlatch the plug.
 
