@@ -13,9 +13,9 @@ For the oberon7 manipulator arm, there are 6 FT sensors located at the following
 * The other joints in the gripper do not have the FT sensor.
 
 To see these joints in Gazebo, you can turn on the transparency and joints from the view menu.
-`View > Transparent` and `View > Joints`  
+`View > Transparent` and `View > Joints`
 
-<img src="https://raw.githubusercontent.com/Field-Robotics-Lab/dave/master/tutorial_pictures/labelled_oberon7_joints.png" width="500">    
+[[images/oberon7_joints_labeled.png|alt=oberon7_joints_labeled]]
 
 ## Spring demo
 The demo sets up an underwater world with a springy plate that demonstrate the functionality of the FT sensors. To run the demo, launch the following command:
@@ -25,7 +25,7 @@ roslaunch uuv_dave uuv_manipulator_spring_demo.launch
 
 Once Gazebo launches, you will see the RexROV in front of a springy plate.
 
-<img src="https://raw.githubusercontent.com/Field-Robotics-Lab/dave/master/tutorial_pictures/rexrov_spring_world.png" width="500">  
+[[images/rexrov_spring_world.png|alt=rexrov_spring_world]]
 
 ## Visualizing the forces and torques using `rqt_plot`
 
@@ -63,18 +63,18 @@ $ rostopic list | grep ft_sensor
 You can echo them to see the available fields. For example, the FT sensor at the elbow joint has these fields:
 ```
 $ rostopic echo /rexrov/ft_sensor_elbow
-header: 
+header:
   seq: 0
-  stamp: 
+  stamp:
     secs: 502
     nsecs: 132000000
   frame_id: "oberon7/elbow_link"
-wrench: 
-  force: 
+wrench:
+  force:
     x: 17.4937491655261
     y: -227.91032518987646
     z: 7.199161641145366
-  torque: 
+  torque:
     x: -3.034154831890273
     y: -1.6899335009832015
     z: -195.65852993938353
