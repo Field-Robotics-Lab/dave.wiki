@@ -36,9 +36,9 @@ The parameters of the [UUV Simulator image sonar plugin](image_sonar_description
 
 The plugin further processes this depth image to generate a 2D sonargram.
 
-[[/screenshots_fls_v1/p900_sonar.png]]
+[[/images/p900_sonar.png]]
 
-  [[/screenshots_fls_v1/p900_tank.png]]
+  [[/images/p900_tank.png]]
 
   Video: https://drive.google.com/file/d/1u5Nix6vD8MxADoiyXhxg3vwYggv_2qJ7/view?usp=sharing
 
