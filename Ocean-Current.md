@@ -10,6 +10,7 @@
   * [Basic definitions and implementation](#basic-definitions-and-implementation) 
 * [Constant ocean current quickstart](#Constant-ocean-current-quickstart)
 * [Stratified ocean current quickstart](#Stratified-ocean-current-quickstart)
+* [Stratified Ocean current plugin with multiple vehicle support](#Stratified-ocean-current-plugin-with-multiple-vehicle-support)
 
 This document describes the capabilities of the ocean current plugin and provides tutorials showing how to modify its behavior.
 
