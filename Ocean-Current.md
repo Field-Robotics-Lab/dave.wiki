@@ -289,13 +289,14 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 ## Basic diagram for plugin structures
 ![PluginDiagram](https://user-images.githubusercontent.com/7955120/95210955-f826bd80-0826-11eb-8c86-d78143ebfbbe.png)
 
+
 # Stratified Ocean current plugin with multiple vehicle support
-
-
 
 ## Quick run command
 ```
+# Run each roslaunch at separate terminal window
 roslaunch dave_demo_launch dave_transient_current_demo.launch
+roslaunch dave_demo_launch dave_transient_current_multi.launch
 ```
 
 ## Code structure
