@@ -44,7 +44,7 @@ gazebo --version
 
 which should yield something like...
 ```
-Gazebo multi-robot simulator, version 9.19.0
+Gazebo multi-robot simulator, version 11.5.1
 ```
 ## Next: [Get the Source Code](https://github.com/Field-Robotics-Lab/dave/wiki/Clone-Dave-Repositories)
 
