@@ -10,6 +10,7 @@ When the build is finished, source your new `setup.bash`:
 source ~/uuv_ws/devel/setup.bash
 ```
 Optionally, you may wish to add `source ~/uuv_ws/devel/setup.bash` to your `.bashrc` file.
+If you are using zsh instead of bash, it's `source ~/uuv_ws/devel/setup.zsh`
 
 ## Test your Installation
 Test that the installation is working by running one of the Dave demos
