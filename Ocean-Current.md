@@ -294,11 +294,11 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 
 ## Quick run command
 ```
-# Run each roslaunch at separate terminal window
+# Run each roslaunch at separate terminal windows
 roslaunch dave_demo_launch dave_transient_current_demo.launch
 roslaunch dave_demo_launch dave_transient_current_multi.launch
 ```
-
+* If using dockwater (Docker environment), launch first terminal using `./run.bash noetic:latest` and second terminal using `./join.bash noetic_runtime`.
 ## Code structure
 ![image](https://user-images.githubusercontent.com/7955120/109739573-ab010a80-7b7e-11eb-8745-6999a782c957.png)
 
