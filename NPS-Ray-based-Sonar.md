@@ -80,7 +80,7 @@ To run:
 
 Here is an example view:
 
-[[screenshots/single_beam_sonar.png]]
+[[images/single_beam_sonar.png]]
 
 To see the beam message, use `rostopic echo`:
 

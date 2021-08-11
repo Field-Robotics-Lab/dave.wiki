@@ -4,7 +4,6 @@
 <!--
  cat fls_model_standalone.md | ./gh-md-toc -
 -->
-test_string/with_slashes
 
 * [Background](#background)
   * [Basic definitions and implementation](#basic-definitions-and-implementation) 
@@ -186,8 +185,8 @@ Now run the command below to alter the mean velocity:
 rosservice call /hydrodynamics/set_current_velocity "velocity: 2.0"
 ```
 You should see the change reflected in your `rqt_plot` display:
+![VelocityChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672870-9702c700-c7ae-11ea-83c3-0f0bf63aafb1.png)
 
-[[/images/current_rqt_plot|alt=VelocityChangeRQTPlot]]
 ## Changing noise parameters
 Similarly, you can dynamically alter the parameters used for generating noise. First run
 ```
@@ -198,8 +197,8 @@ to set initial noise parameters. Next, alter these by running:
 rosservice call /hydrodynamics/set_current_velocity_model "{mean: 1.0, min: 0.0, max: 2.0, noise: 10.0, mu: 0.0}"
 ```
 The change will register on your `rqt_plot` display. It should looks something like this:
+![NoiseChangeRQTPlot](https://user-images.githubusercontent.com/7955120/87672904-a4b84c80-c7ae-11ea-9bcf-c1ca89c1ae40.png)
 
-[[/images/current_rqt_noise|alt=NoiseChangeRQTPlot]]]
 ### <a name="UnderwaterObjectPlugin"></a>Note: Ocean current relies on the underwater object plugin
 * In order for a model to be affected by current, its SDF description must include the Underwater Object plugin (`libuuv_underwater_object_ros_plugin.so`).  
 * The following SDF snippet corresponds to the [Rexrov](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)  UUV provided with the UUV Simulator.  
@@ -287,8 +286,8 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 - The base_link name is required at `model plugin` which is defined at each model `xacro` file.
 
 ## Basic diagram for plugin structures
+![PluginDiagram](https://user-images.githubusercontent.com/7955120/95210955-f826bd80-0826-11eb-8c86-d78143ebfbbe.png)
 
-[[/images/current_plugin_diagram.png|alt=PluginDiagram]]
 
 # Stratified Ocean current plugin with multiple vehicle support
 
@@ -300,8 +299,7 @@ roslaunch dave_demo_launch dave_transient_current_multi.launch
 ```
 * If using dockwater (Docker environment), launch first terminal using `./run.bash noetic:latest` and second terminal using `./join.bash noetic_runtime`.
 ## Code structure
-
-[[/images/current_code_structure.png|alt=CodeStructure]]
+![image](https://user-images.githubusercontent.com/7955120/109739573-ab010a80-7b7e-11eb-8745-6999a782c957.png)
 
 - dave_world_plugins
   - The plugin is loaded when dave_world_ros_plugins is loaded
@@ -370,7 +368,8 @@ rostopic echo /hydrodynamics/current_velocity/rexrov
 ```
 Smilodon is under faster ocean currents than Rexrov according to the database provided. (slower ocean current near seabed)
 
-[[/images/current_multi_vehicle.png|alt=multi_vehicle]]
+![image](https://user-images.githubusercontent.com/7955120/110289016-b056be80-7f9d-11eb-9867-47e49b0abcc1.png)
+
 
 ### References
 
