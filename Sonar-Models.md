@@ -9,7 +9,7 @@ Run with:
 
 Example view:
 
-[[screenshots/example_sonar.png]]
+[[images/example_sonar.png]]
 
 ## Run stand-alone
 A FLS model stand-alone launcher is also available, [[fls_model_standalone]].  Run with:
@@ -24,7 +24,7 @@ and subscribe to `/depth/image_depth_sonar`.
 
 Example view:
 
-[[screenshots/example_standalone_sonar.png]]
+[[images/example_standalone_sonar.png]]
 
 ## Run in Basement Tank environment
 A configuration containing a basement tank and a cylinder target is available.  Run with:
@@ -33,15 +33,15 @@ A configuration containing a basement tank and a cylinder target is available.  
 
 Gazebo view:
 
-[[screenshots/basement_tank_cylinder.png]]
+[[images/basement_tank_cylinder.png]]
 
 Sonar view:
 
-[[screenshots/basement_tank_cylinder_sonar.png]]
+[[images/basement_tank_cylinder_sonar.png]]
 
 Cloud view:
 
-[[screenshots/basement_tank_cylinder_cloud.png]]
+[[images/basement_tank_cylinder_cloud.png]]
 
 # GTRI
 A GTRI-based sonar model is available in `gtri_based_sonar_gazebo` which was installed as described in [[Install Directly on Host]].  Run with:
@@ -50,8 +50,8 @@ A GTRI-based sonar model is available in `gtri_based_sonar_gazebo` which was ins
 
 Sonar view:
 
-[[screenshots/gtri_based_fls_tank.png]]
+[[images/gtri_based_fls_tank.png]]
 
 Cloud view
 
-[[screenshots/gtri_based_fls_cloud.png]]
+[[images/gtri_based_fls_cloud.png]]

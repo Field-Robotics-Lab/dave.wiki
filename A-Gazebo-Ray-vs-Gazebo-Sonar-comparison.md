@@ -60,7 +60,7 @@ A Gazebo ROS Sonar plugin is available at https://github.com/Field-Robotics-Lab/
 
 Here is the view, showing the Sonar cone in blue and the reflection vector in red:
 
-[[screenshots/example_nps_sonar.png]]
+[[images/example_nps_sonar.png]]
 
 Here is an example range setting from the `sensor_msgs/Range` message, indicating that the cylinder target is about 1.8 meters away:
 

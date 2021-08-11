@@ -61,7 +61,7 @@ roslaunch dave_demo_launch dave_demo.launch
 ```
 If the simulator does not close promptly with Ctrl-C, use command `pkill gzclient && pkill gzserver` at another terminal window to force close.
 
-[[screenshots/uuv_reference_view.png]]
+[[images/uuv_reference_view.png]]
 
 
 More details are discussed at [[uuv_simulator_reference]].

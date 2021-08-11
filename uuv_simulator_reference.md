@@ -6,7 +6,7 @@ This page describes usage for the reference configuration of Project DAVE.  The 
 
 Here is an example view:
 
-[[screenshots/uuv_reference_view.png]]
+[[images/uuv_reference_view.png]]
 
 # Run the UUV simulation
 
