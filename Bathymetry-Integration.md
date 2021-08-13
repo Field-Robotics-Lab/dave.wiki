@@ -24,7 +24,7 @@ The plugin is defined at `.world` file and would require input settings used for
 
 *The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
 
-[[/images/bathymetry_plugin_highlight.png]]
+[[/images/bathymetry_plugin_highlight.gif]]
 
 ## Tutorial: How-to
 ### Quickstart

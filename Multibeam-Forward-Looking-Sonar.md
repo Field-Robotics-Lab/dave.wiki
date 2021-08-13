@@ -322,7 +322,7 @@ The final output of the sonar image is sent in two types.
   - sonar_tank_oculus_m1200d_nps_multibeam.launch
   - sonar_tank_oculus_m1200d_nps_multibeam.world
 
-[[/images/multibeam_sonar_reflectivity.gif|alt=reflectivity]]
+[[/images/multibeam_sonar_reflectivity.png|alt=reflectivity]]
 
 # Acknowledge
 - Woensug Choi
