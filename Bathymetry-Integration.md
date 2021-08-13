@@ -24,8 +24,7 @@ The plugin is defined at `.world` file and would require input settings used for
 
 *The plugin was developed by Micahel Jakuba at WHOI and implemented to the dave project by Woensug Choi.
 
-
-![Bathymetry-Plugin-Highlight](https://user-images.githubusercontent.com/7955120/94642623-9db9c880-031f-11eb-9a9e-d56bd07abe6e.gif)
+[[/images/bathymetry_plugin_highlight.png]]
 
 ## Tutorial: How-to
 ### Quickstart
@@ -46,9 +45,9 @@ roslaunch dave_demo_launch dave_bathymetry_demo.launch
 5. Give ocean current to move Rexrov toward the edge of the grid tile
 6. Run this command on a new terminal window (three lines at once)
 ```bash
-rosservice call /hydrodynamics/set_current_velocity "velocity: 5.0 
-horizontal_angle: 2.8 
-vertical_angle: 0.0" 
+rosservice call /hydrodynamics/set_current_velocity "velocity: 5.0
+horizontal_angle: 2.8
+vertical_angle: 0.0"
 ```
 The Rexrov wil drift away due to input ocean current velocity pushing it to the edge of the loaded grid tile. When the Rexrov meets the edge, the new tile will be loaded beyond the overlap region.
 
@@ -61,7 +60,7 @@ The details of the plugin settings are described at the end of the dave_bathymet
         <grid prefix="ncei19" priority="1" epsg="26987" colmax="5" rowmax="5" anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
       </bathymetry>
 ```
-Also, the update rate for the tiles is specified in each robot description. 
+Also, the update rate for the tiles is specified in each robot description.
 dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
 ```
   <gazebo>
@@ -72,7 +71,7 @@ dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
         <bathymetry>
           <interval_s>10.0</interval_s>
         </bathymetry>
-        
+
       </plugin>
   </gazebo>
 ```
@@ -84,7 +83,7 @@ dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
 
 
 
-# Importing more bathymetry data 
+# Importing more bathymetry data
 - Advanced, approx. 2 hours at initial set-up, approx. 0.5 hours for conversions
 The bathymetry data need to be converted to be imported using the plugin.
 The converter to obtain bathymetry tiles from raw data downloaded from NOAA can be found at [Bathymetry converter](https://github.com/Field-Robotics-Lab/Bathymetry_Converter).
