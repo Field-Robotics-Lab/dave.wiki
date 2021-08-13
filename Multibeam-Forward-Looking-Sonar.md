@@ -8,7 +8,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
    - NVIDIA CUDA core GPU parallelization
      - 10Hz refresh rate with 10m range
 
-![ezgif com-video-to-gif(3)](https://user-images.githubusercontent.com/7955120/102456028-e9a91d80-4083-11eb-9775-adfcbc7342a5.gif)
+[[/images/multibeam_sonar_summary.gif|alt=summary]]
 
 # Contents
 <!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
@@ -52,12 +52,12 @@ Sonar equations do not consider phase, reverberations between rays
 - **Target strength (TS)** : Object material, incident angle dependent. Currently, 1E-4 reflectivity constant used.
 
 ### Higher fidelity acoustics characteristics
-- **Phase, reverberations (Implemented)** : For high frequency, phase overlaps and reverberations of reflected signals would be important  which is the case for the sonars (currently, operation frequency 900 kHz). 
-- **Transmission paths** : Transmission paths are not straight-line (=distance). The bellhop model can be discussed. This can matter in far-field searching/mission planning. 
+- **Phase, reverberations (Implemented)** : For high frequency, phase overlaps and reverberations of reflected signals would be important  which is the case for the sonars (currently, operation frequency 900 kHz).
+- **Transmission paths** : Transmission paths are not straight-line (=distance). The bellhop model can be discussed. This can matter in far-field searching/mission planning.
 - **Target strength, Surface/Bottom loss** : Material, incident angle dependent target strength can be used for different objects. Obtainig correct coefficients is difficult requring calculation of reflection/transmission between layers.
 
 ### Plugin diagram
-![image](https://user-images.githubusercontent.com/7955120/102045341-27a40880-3e1c-11eb-86c4-e8aea3fdbf57.png)
+[[/images/multibeam_sonar_plugin_diagram.png|alt=diagram]]
 
 ## Related works
 Work has been published describing the development of a sonar simulation model. Two of these have developed their models into supporting robotics framework.
@@ -66,27 +66,26 @@ In [Demarco, 2015](https://ieeexplore.ieee.org/document/7404349)  a Gazebo sonar
 
 In [Cirqueira, 2017](https://www.sciencedirect.com/science/article/abs/pii/S0097849317301371), a GPU-based sonar simulator is developed using rasterization. They model two types of sonar: mechanically scanned imaging sonar (MSIS) and FLS. The acoustics features provided in their model are accurate and representative of sound propagation. The sonar sensor model is modeled using a virtual camera and utilizes the following three parameters to render the camera as sonar: pulse distance, echo intensity, and field-of-view. Physical tests were also conducted to compare the simulation results with the physical imaging sonar.
 
-![image](https://user-images.githubusercontent.com/7955120/102046960-bfefbc80-3e1f-11eb-8308-2c3f5cfc73c9.png)
+[[/images/multibeam_sonar_comparisons.png|alt=comparisons]]
 
 ## Approach
-The model is based on a ray-based spatial discretization of the model facets, beampattern appropriate for a line array, and a point scattering model of the echo level. Referenced from [Rascon, A. (2020). FORWARD-LOOKING SONAR SIMULATION MODEL FOR ROBOTIC APPLICATIONS (Doctoral dissertation, Monterey, CA; Naval Postgraduate School).](https://calhoun.nps.edu/handle/10945/66127)
-### Active sonar equation
-![image](https://user-images.githubusercontent.com/7955120/102047480-a8fd9a00-3e20-11eb-87b1-27bef5d3f42d.png)
-![image](https://user-images.githubusercontent.com/7955120/102047524-bd419700-3e20-11eb-8d28-0831df79112f.png)
+The model is based on a ray-based spatial discretization of the model facets, beampattern appropriate for a line array, and a point scattering model of the echo level.
+
+### Single beam sonar model
+[[/images/multibeam_sonar_single_beam_model_part1.png|alt=beammodel1]]
+[[/images/multibeam_sonar_single_beam_model_part2.png|alt=beammodel2]]
 ### Ray based beam sonar model
-![image](https://user-images.githubusercontent.com/7955120/102047743-21645b00-3e21-11eb-9244-94ff3bfcf377.png)
-![image](https://user-images.githubusercontent.com/7955120/102047615-e6622780-3e20-11eb-9717-09d0d79d67f6.png)
-![image](https://user-images.githubusercontent.com/7955120/102048109-d8f96d00-3e21-11eb-8cbd-ebea4235dddd.png)
-![image](https://user-images.githubusercontent.com/7955120/102048141-ec0c3d00-3e21-11eb-8ca3-912d97bd6c2c.png)
-![image](https://user-images.githubusercontent.com/7955120/102048163-f8909580-3e21-11eb-960d-a9a402bfa1b3.png)
-![image](https://user-images.githubusercontent.com/7955120/102048181-02b29400-3e22-11eb-8384-bc01dbe65b1b.png)
-![image](https://user-images.githubusercontent.com/7955120/102048209-1100b000-3e22-11eb-8031-cbb5f682257b.png)
+[[/images/multibeam_sonar_ray_model_part1.png|alt=raymodel1]]
+[[/images/multibeam_sonar_ray_model_part2.png|alt=raymodel2]]
+[[/images/multibeam_sonar_ray_model_part3.png|alt=raymodel3]]
 ### Beam pattern
-![image](https://user-images.githubusercontent.com/7955120/102048276-2fff4200-3e22-11eb-91c7-4d6e873c4b89.png)
-![image](https://user-images.githubusercontent.com/7955120/102048303-3d1c3100-3e22-11eb-92ad-55299c0eba62.png)
-![image](https://user-images.githubusercontent.com/7955120/102048351-545b1e80-3e22-11eb-879d-7c7706c234e1.png)
+[[/images/multibeam_sonar_directivity_part1.png|alt=directivity1]]
+[[/images/multibeam_sonar_directivity_part2.png|alt=directivity2]]
+### Overall procedures
+[[/images/multibeam_sonar_algorithm.png|alt=algorithm]]
+[[/images/multibeam_sonar_procedures.png|alt=procedures]]
 ### References
-![image](https://user-images.githubusercontent.com/7955120/102048366-5c1ac300-3e22-11eb-9d3f-7913de1b11d5.png)
+[[/images/multibeam_sonar_reference.png|alt=reference]]
 
 ***
 
@@ -134,7 +133,7 @@ When docker environment is ready, follow this link to compile : [Build Dave Envi
     sudo apt install nvidia-cuda-toolkit
     ```
     * This installs the Nvidia CUDA toolkit from the Ubuntu repository.
-    * If you prefer to install the latest version directly from the CUDA repository, instructions are available here: https://linuxconfig.org/how-to-install-cuda-on-ubuntu-20-04-focal-fossa-linux 
+    * If you prefer to install the latest version directly from the CUDA repository, instructions are available here: https://linuxconfig.org/how-to-install-cuda-on-ubuntu-20-04-focal-fossa-linux
 
 **Install Cuda**. Install CUDA 11.1 on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
 If you find conflicting nvidia driver, remove previous driver and reinstall using downloaded run file)
@@ -169,7 +168,7 @@ Once you are done, you will see something like following msg with `nvidia-smi` c
 | N/A   42C    P8    N/A /  N/A |      7MiB /  4040MiB |      0%      Default |
 |                               |                      |                  N/A |
 +-------------------------------+----------------------+----------------------+
-                                                                               
+
 +-----------------------------------------------------------------------------+
 | Processes:                                                                  |
 |  GPU   GI   CI        PID   Type   Process name                  GPU Memory |
@@ -182,7 +181,7 @@ Once you are done, you will see something like following msg with `nvidia-smi` c
 Final step is to add paths to the cuda excutables and libraries,
 add these lines to `.bashrc` to include them. You may resource it by `source ~/.bshrc`
 ```
-export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}$ 
+export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}$
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
 ```
 
@@ -198,11 +197,11 @@ roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_m450_nps_multibeam.launch
 roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
 ```
 
-if you see some errors, after CUDA and NVIDIA driver installation, try running `catkin_make` several times. 
+if you see some errors, after CUDA and NVIDIA driver installation, try running `catkin_make` several times.
 
 When closing the simulation with `ctrl+c` command, it often hangs waiting for the Gazebo window to terminate. You can force close it using `pkill gzclient && pkill gzserver` command at the another terminal window.
 
-### Video clip 
+### Video clip
 - [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
 
 ![ezgif com-video-to-gif(2)](https://user-images.githubusercontent.com/7955120/102455693-5ec82300-4083-11eb-8715-a3798604ec94.gif)
@@ -248,8 +247,8 @@ Parameters for sonar calculation are defined also at the `model.sdf` file includ
 
 ### [Plugin properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L63-L79)
 Calculation settings including Ray skips, Max distance, writeLog/interval, DebugFlag, Publishing topic names can be changed.
-- `maxDistance`: Defines max distance of the targets which also defines the length of the signal for each beam. Ideally, it should match with the `clip` parameter of the depth camera properties. 
-- `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties. 
+- `maxDistance`: Defines max distance of the targets which also defines the length of the signal for each beam. Ideally, it should match with the `clip` parameter of the depth camera properties.
+- `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties.
 - `sensor gain`: Used to specify sensor gain for better visualization.
 - `plot scaler`: Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
 - `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval` as `SonarRawData_000001.csv`. You may use the [`scripts/plotRawData.m`](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m) to plot the figures at MATLAB.
@@ -295,12 +294,12 @@ Although high fidelity target strength is beyond reach for simple implementation
   - The `reflectivityImage` OpenCV matrix is then transferred to GPU memory and used for sonar calculation
 
 #### Results
-![image](https://user-images.githubusercontent.com/7955120/107112875-baa36280-680f-11eb-863f-df3e6acda0c6.png)
+[[/images/multibeam_sonar_summary.gif|alt=summary2]]
 
 ### Output ROS msg
 The final output of the sonar image is sent in two types.
 - Topic name `sonar_image`
-  - This is a msg used internally to plot using with `rqt_image_view` package of ROS. 
+  - This is a msg used internally to plot using with `rqt_image_view` package of ROS.
   - The data is generated using OpenCV's `CV_16UC1` format and changed into msg format using `MONO16` format
 - Topic name `sonar_image_raw`
   - This is a msg matched with [UW APL's SonarImage.msg](https://github.com/apl-ocean-engineering/acoustic_msgs/tree/main/msg).
@@ -323,7 +322,7 @@ The final output of the sonar image is sent in two types.
   - sonar_tank_oculus_m1200d_nps_multibeam.launch
   - sonar_tank_oculus_m1200d_nps_multibeam.world
 
-![image](https://user-images.githubusercontent.com/7955120/107201739-405d1480-69ae-11eb-8803-91519678b0fe.png)
+[[/images/multibeam_sonar_reflectivity.gif|alt=reflectivity]]
 
 # Acknowledge
 - Woensug Choi
