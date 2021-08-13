@@ -70,6 +70,5 @@ Reference : https://github.com/microsoft/wslg/issues/86
 
 ## Screenshot : Almost 60 fps, comparable to direct Linux host installation
 
-![Picture1](https://user-images.githubusercontent.com/7955120/118142396-4c40f280-b445-11eb-8067-7d28211f9bbf.png)
-
-![Picture2](https://user-images.githubusercontent.com/7955120/118147150-41d52780-b44a-11eb-81a6-1270a7ecfe8c.png)
+[[/images/install_on_wsl_part1.png]]
+[[/images/install_on_wsl_part2.png]]
