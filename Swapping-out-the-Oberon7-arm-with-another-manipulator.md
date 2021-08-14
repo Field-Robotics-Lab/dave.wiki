@@ -4,7 +4,7 @@ The default arm loaded in `dave_demo.launch` is the Oberon7 arm. This tutorial d
 
 To see the final result, that is, the predator arm swapped for the oberon7 arm, you can run this command:
 ```
-roslaunch uuv_dave uuv_predator.launch
+roslaunch dave_robot_launch rexrov_predator.launch
 ```
 
 You should see the following arm:
