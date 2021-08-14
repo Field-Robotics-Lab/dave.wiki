@@ -1,6 +1,6 @@
 # Quick Start
 
-The default arm loaded in `uuv_dave.launch` is the Oberon7 arm. This tutorial details how to swap out that arm and put a different arm (the Predator arm is shown in this tutorial) on the RexROV robot base.
+The default arm loaded in `dave_demo.launch` is the Oberon7 arm. This tutorial details how to swap out that arm and put a different arm (the Predator arm is shown in this tutorial) on the RexROV robot base.
 
 To see the final result, that is, the predator arm swapped for the oberon7 arm, you can run this command:
 ```
@@ -19,7 +19,7 @@ Before you start this tutorial, it is best that you have a xacro file with the j
 
 To see the original arm before the swap, run the following command, which launches several other launch files and loads many xacros.
 ```
-roslaunch uuv_dave uuv_dave.launch
+roslaunch dave_demo_launch dave_demo.launch
 ```
 [[/images/rexrov_oberon7.png|alt=rexrov_oberon7]]
 
@@ -27,7 +27,7 @@ The figure below shows the different launch and xacro files that pertains to the
 [[/images/oberon_manipulator_launch_xacro_hierarchy.jpg]]
 
 Following is a list of what each of those files do:
-* **uuv_dave.launch**: The main launch file that is called in the terminal.
+* **dave_demo.launch**: The main launch file that is called in the terminal.
   * Launches the ocean world
   * Launches the `upload_rexrov_predator.launch`
   * Launches `joy_accel.launch` which is launches a node that enables controlling the acceleration of the UUV.
@@ -103,4 +103,4 @@ Please note that these files should be located in a new package named `<arm_name
 
 ## Making the main launch file
 
-After you have edited both components, the joystick joint control and the xacro files defining the arm. It's time to bring it all together. Duplicate the `uuv_dave.launch` file and edit it to include your launch files that refer to your xacro files and the joy `joint_control.launch` that pertains to your manipulator arm.
+After you have edited both components, the joystick joint control and the xacro files defining the arm. It's time to bring it all together. Duplicate the `dave_demo.launch` file and edit it to include your launch files that refer to your xacro files and the joy `joint_control.launch` that pertains to your manipulator arm.
