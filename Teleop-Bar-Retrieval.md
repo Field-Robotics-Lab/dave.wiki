@@ -7,7 +7,7 @@ roslaunch dave_demo_launch dave_demo.launch
 
 The vehicle can be teleoperated using a Gamepad.
 
-The Logitech F310 Gamepad Mapping provides key mappings for maneuvering the vehicle and arm. 
+You will need a joystick to perform the actual mission. The Logitech F310 Gamepad Mapping provides key mappings for maneuvering the vehicle and arm. See [this page](https://github.com/Field-Robotics-Lab/dave/wiki/Logitech-F310-Gamepad-Mapping).
 
 ## Demonstration Videos
 
