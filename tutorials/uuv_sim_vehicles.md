@@ -6,7 +6,7 @@
 
 The original example in the UUV Simulator [QuickStart](https://uuvsimulator.github.io/quick_start/)
 
-[[/tutorials/images/rexrov_ex.png|alt=rexrov]]
+[[/images/rexrov_ex.png|alt=rexrov]]
 
 
 ### Rexrov 2
