@@ -85,7 +85,7 @@ pdal --version
 ## Run mkbathy.sh script to convert data (approx. 0.5 hours)
 
 ```bash
-chmod +x mkbthy.sh
+chmod +x mkbathy.sh
 ./mkbathy.sh
 ```
 converted gazebo model files will be saved at Bathymetry_Converter/bathymetry to be called using the bathymetry plugin [bathymetry plugin tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/Bathymetry-Plugin)
