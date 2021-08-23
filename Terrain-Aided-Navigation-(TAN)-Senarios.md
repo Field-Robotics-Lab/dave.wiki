@@ -9,7 +9,7 @@ Introduces TAN development scenarios using Dave project incorporating various se
 * [Definitions](#Definitions)
 * [Interfaces](#Interfaces)
 * [Feature Senarios](#Feature-Senarios)
-  * [1. Inertial Navitation System (Dead Reckoning)](#1-inertial-navitation-system-dead-reckoning)
+  * [1. Dead Reckoning](#1-dead-reckoning)
   * [2. Positional Error Reset](#2-Positional-Error-Reset)
   * [3. Feature-based Navigation](#3-Feature-based-Navigation)
   * [4. Terrain Feature Set](#4-Terrain-Feature-Set)
@@ -18,29 +18,50 @@ Introduces TAN development scenarios using Dave project incorporating various se
 
 
 ## Definitions
-- TAN uses an existing map of the seafloor and estimates the position of the vehicle on the map by matching bathymetry measurements from vehicle sensors with locations on the map with the same altitude (given operation depth). [Ref](https://doi.org/10.1109/AUV50043.2020.9267886)
-- TAN is a sensor-based navigation technique that bounds the error growth of dead-reckoning using a map with terrain information, provided that there is enough terrain variability. An obvious advantage of Terrain Based Navigation is the fact that no external aiding signals or devices are required. [Ref](https://doi.org/10.1016/j.oceaneng.2017.04.047)
+- TAN uses an existing map of the seafloor and estimates the position of the vehicle on the map by matching bathymetry measurements from vehicle sensors with locations on the map with the same altitude (given operation depth). [Melo, J., & Matos, A. (2017). Survey on advances on terrain based navigation for autonomous underwater vehicles. Ocean Engineering, 139, 250-264.](https://doi.org/10.1109/AUV50043.2020.9267886)
+- TAN is a sensor-based navigation technique that bounds the error growth of dead-reckoning using a map with terrain information, provided that there is enough terrain variability. An obvious advantage of Terrain Based Navigation is the fact that no external aiding signals or devices are required. [Osterman, N., & Rhén, C. Exploring the sensor requirements for particle filter-based terrain-aided navigation in AUVs. In 2020 IEEE/OES Autonomous Underwater Vehicles Symposium (AUV)(50043) (pp. 1-6). IEEE.](https://doi.org/10.1016/j.oceaneng.2017.04.047)
 
 ## Interfaces
 ![resources](https://docs.google.com/drawings/d/e/2PACX-1vQw6IixHBrj8z209umBjlr__jfWUeddNlnGIzbkpk9CeKo7XlRldaamlnnY-fu6GKDF1dSf3oGDGBWY/pub?w=960&h=720)
 
 ## Feature scenarios
 
-### 1. Inertial Navitation System (Dead Reckoning)
-- ### 1.1 Utilizing IMU/Pressure Sensors
-- ### 1.2 Utilizing DVL Sensor
+### 1. Dead Reckoning
+#### 1.1 Inertial Navitation System (Utilizing IMU/Pressure Sensors)
+#### 1.2 Utilizing DVL Sensor
+#### 1.3 Ultra-Short Baseline
+#### 1.4 Standalone ROS Node example
+There is a simple example of Dead reckoning at `glider_hybrid_whoi` repo written by Brian. For details, [Standalone glider deadreckoning](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/pull/37#issue-596871651). Source code is at [glider_deadreckoning](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/tree/master/glider_deadreckoning). It is a standalone ROS node python script using a simple algorithm ([this](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/issues/3#issuecomment-778419590)). Maybe include this at the end of this section as an example? For more, maybe include this standalone package into dave repo too?
 
 ### 2. Positional Error Reset
-- ### 2.1 Utilizing GPS
+#### 2.1 Utilizing GPS
 
 ### 3. Feature-based Navigation
-- ### 3.1 Utilizing Multibeam Echosounder for Forward Looking Sonar (FLS) images
-- ### 3.2 Utilizing DVL Sensor for Bathymery gradient estimation
+#### 3.1 Utilizing Multibeam Echosounder for Forward-Looking Sonar (FLS) images
+A Multibeam Echosounder (MBES; Multibeam Sonar) measurement can be used to obtain terrain datasets that correspond to multiple altimeter measurements at multiple locations. [Multibeam sonar plugin](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar) is designed as a separate plugin that can extend the capabilities of the Dave project. It requires the proprietary NVIDIA graphics card in order to utilize GPU parallel calculations. For the Blueview P900 sonar case, which has 512 separate beams, the refresh rate of the sonar image it can generate can go up to 10 Hz for a 10-meter distance range. These multiple separate beams measuring the distance of the terrain simultaneously make optimal sonar sensors for bathymetric terrain navigation. Unlike the Lidar or Radar sensors, the acoustic measurement includes strong correlations between beams as speckle noise making the final image much blurry. This is a critical physical phenomenon for real-world sonar sensors and the feature is included based on the physical model (the point scattering model) in the plugin.
+
+[[/images/multibeam_sonar_summary.gif|alt=summary]]
+
+   - Summary of the MBES sensor plugin 
+     
+     Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous image-based methods](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description)). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model. Physical characteristics including time and angle ambiguities and speckle noise are considered. The time and angle ambiguity is a  function of the point spread function of the coherent imaging system (i.e.,  side lobes due to matched filtering and beamforming). Speckle is the granular appearance of an image that is due to many interfering scatterers that are smaller than the resolution limit of the imaging system.
+
+   - Features
+      - Physical sonar beam/ray calculation with the point scattering model
+        - Generating intensity-range (A-plot) raw sonar data
+        - Publishes the data with UW APL's sonar image msg format
+      - NVIDIA CUDA core GPU parallelization
+        - 10Hz refresh rate with 10m range
+   - Tutorials
+     - [Multibeam Forward-Looking Sonar Wiki](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar)
+
+
+#### 3.2 Utilizing DVL Sensor for Bathymery gradient estimation
 
 ### 4. Terrain Feature Set
-- ### 4.1 Incorporating Bathymetry Model
+#### 4.1 Incorporating Bathymetry Model
 
 ### 5. Evaluation
-- ### 5.1 Extracting vehicle position using Gazebo service call
+#### 5.1 Extracting vehicle position using Gazebo service call
 
 
