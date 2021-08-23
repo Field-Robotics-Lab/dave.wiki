@@ -72,7 +72,8 @@ A Multibeam Echosounder (MBES; Multibeam Sonar) measurement can be used to obtai
 
 #### 3.2 Utilizing DVL Sensor for Bathymery gradient estimation
 
-https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Seabed-Gradient
+   - Tutorial
+     - [DVL Seabed Gradient Visualization](https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Seabed-Gradient)
 
 
 ### 4. Terrain Feature Set
