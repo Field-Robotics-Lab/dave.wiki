@@ -9,11 +9,11 @@ Introduces TAN development scenarios using Dave project incorporating various se
 * [Definitions](#Definitions)
 * [Interfaces](#Interfaces)
 * [Feature Senarios](#Feature-Senarios)
-  * [Inertial Navitation System (Dead Reckoning)](#inertial-navitation-system-dead-reckoning)
-  * [Positional Error Reset](#Positional-Error-Reset)
-  * [Feature-based Navigation](#Feature-based-Navigation)
-  * [Feature Set](#Feature-Set)
-  * [Evaluation](#Evaluation)
+  * [1. Inertial Navitation System (Dead Reckoning)](#1-inertial-navitation-system-dead-reckoning)
+  * [2. Positional Error Reset](#2-Positional-Error-Reset)
+  * [3. Feature-based Navigation](#3-Feature-based-Navigation)
+  * [4. Terrain Feature Set](#4-Terrain-Feature-Set)
+  * [5. Evaluation](#5-Evaluation)
 ***
 
 
@@ -26,21 +26,21 @@ Introduces TAN development scenarios using Dave project incorporating various se
 
 ## Feature scenarios
 
-### Inertial Navitation System (Dead Reckoning)
-#### Utilizing IMU/Pressure Sensors
-#### Utilizing DVL Sensor
+### 1. Inertial Navitation System (Dead Reckoning)
+#### 1.1 Utilizing IMU/Pressure Sensors
+#### 1.2 Utilizing DVL Sensor
 
-### Positional Error Reset
-#### Utilizing GPS
+### 2. Positional Error Reset
+#### 2.1 Utilizing GPS
 
-### Feature-based Navigation
-#### Utilizing Multibeam Echosounder for Forward Looking Sonar (FLS) images
-#### Utilizing DVL Sensor for Bathymery gradient estimation
+### 3. Feature-based Navigation
+#### 3.1 Utilizing Multibeam Echosounder for Forward Looking Sonar (FLS) images
+#### 3.2 Utilizing DVL Sensor for Bathymery gradient estimation
 
-### Feature Set
-#### Incorporating Bathymetry Model
+### 4. Terrain Feature Set
+#### 4.1 Incorporating Bathymetry Model
 
-### Evaluation
-#### Extracting vehicle position using Gazebo service call
+### 5. Evaluation
+#### 5.1 Extracting vehicle position using Gazebo service call
 
 
