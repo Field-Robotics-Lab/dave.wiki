@@ -9,7 +9,7 @@ Introduces TAN development scenarios using Dave project incorporating various se
 * [Definitions](#Definitions)
 * [Interfaces](#Interfaces)
 * [Feature Senarios](#Feature-Senarios)
-  * [Inertial Navitation System (Dead Reckoning)](#Inertial-Navitation-System-(Dead-Reckoning))
+  * [Inertial Navitation System (Dead Reckoning)](#inertial-navitation-system-dead-reckoning)
   * [Positional Error Reset](#Positional-Error-Reset)
   * [Feature-based Navigation](#Feature-based-Navigation)
   * [Feature Set](#Feature-Set)
