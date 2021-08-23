@@ -27,22 +27,36 @@ Introduces TAN development scenarios using Dave project incorporating various se
 ## Feature scenarios
 
 ### 1. Dead Reckoning
+
 #### 1.1 Inertial Navitation System (Utilizing IMU/Pressure Sensors)
-#### 1.2 Utilizing DVL Sensor
-#### 1.3 Ultra-Short Baseline
-#### 1.4 Standalone ROS Node example
+
 There is a simple example of Dead reckoning at `glider_hybrid_whoi` repo written by Brian. For details, [Standalone glider deadreckoning](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/pull/37#issue-596871651). Source code is at [glider_deadreckoning](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/tree/master/glider_deadreckoning). It is a standalone ROS node python script using a simple algorithm ([this](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/issues/3#issuecomment-778419590)). Maybe include this at the end of this section as an example? For more, maybe include this standalone package into dave repo too?
 
+#### 1.2 Utilizing DVL Sensor
+
+https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Water-Tracking
+
+
+#### 1.3 Ultra-Short Baseline
+   - Introduction of the MBES sensor plugin 
+
+   USBL is used to assist underwater navigation and positioning. It consists of one transceiver and one or multiple transponders (or beacons). Usually, the transceiver will be attached to either a stationary object or mobile central node, whereas the transponder(s) is attached to objects that are being tracked. For more information, see [this] video
+
+   - Tutorials
+     - [Ultra-Short Baseline sensor Wiki](https://github.com/Field-Robotics-Lab/dave/wiki/usbl_tutorial)
+
 ### 2. Positional Error Reset
+
 #### 2.1 Utilizing GPS
 
 ### 3. Feature-based Navigation
+
 #### 3.1 Utilizing Multibeam Echosounder for Forward-Looking Sonar (FLS) images
 A Multibeam Echosounder (MBES; Multibeam Sonar) measurement can be used to obtain terrain datasets that correspond to multiple altimeter measurements at multiple locations. [Multibeam sonar plugin](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar) is designed as a separate plugin that can extend the capabilities of the Dave project. It requires the proprietary NVIDIA graphics card in order to utilize GPU parallel calculations. For the Blueview P900 sonar case, which has 512 separate beams, the refresh rate of the sonar image it can generate can go up to 10 Hz for a 10-meter distance range. These multiple separate beams measuring the distance of the terrain simultaneously make optimal sonar sensors for bathymetric terrain navigation. Unlike the Lidar or Radar sensors, the acoustic measurement includes strong correlations between beams as speckle noise making the final image much blurry. This is a critical physical phenomenon for real-world sonar sensors and the feature is included based on the physical model (the point scattering model) in the plugin.
 
 [[/images/multibeam_sonar_summary.gif|alt=summary]]
 
-   - Summary of the MBES sensor plugin 
+   - Introduction of the MBES sensor plugin 
      
      Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous image-based methods](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description)). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model. Physical characteristics including time and angle ambiguities and speckle noise are considered. The time and angle ambiguity is a  function of the point spread function of the coherent imaging system (i.e.,  side lobes due to matched filtering and beamforming). Speckle is the granular appearance of an image that is due to many interfering scatterers that are smaller than the resolution limit of the imaging system.
 
@@ -58,10 +72,27 @@ A Multibeam Echosounder (MBES; Multibeam Sonar) measurement can be used to obtai
 
 #### 3.2 Utilizing DVL Sensor for Bathymery gradient estimation
 
+https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Seabed-Gradient
+
+
 ### 4. Terrain Feature Set
+
 #### 4.1 Incorporating Bathymetry Model
+A bathymetry integration plugin included in the Dave project automatically spawns and removes bathymetry grids converted preliminarily from high-resolution NOAA bathymetry data.
+- Features
+   - Automatic spawn/remove with vehicle locations
+   - Overlaps for mission continuity
+
+- Generating bathymetry tiles to pipeline into the Gazebo world
+
+   The bathymetry data need to be converted to be imported using the plugin. The converter to obtain bathymetry tiles from raw data downloaded from NOAA can be found at [Bathymetry converter](https://github.com/Field-Robotics-Lab/Bathymetry_Converter). Follow [this tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/Bathymetry-Data-Conversion-for-Bathymetry-Plugin). Any bathymetry data format that can be read by the GDAL library can be processed.
+
+- [Video tutorial link (2 min 50 sec)](https://youtu.be/jxifYkoMM3w?t=135)
+
+[![Video tutorial link (2 min 50 sec)](https://img.youtube.com/vi/jxifYkoMM3w/0.jpg)](https://youtu.be/jxifYkoMM3w?t=135)
+
 
 ### 5. Evaluation
 #### 5.1 Extracting vehicle position using Gazebo service call
-
+Every model called in the Gazebo world generically includes Gazebo service call [`get_model_state`](http://docs.ros.org/en/jade/api/gazebo_msgs/html/srv/GetModelState.html) to obtain vehicle position and orientations. Tutorials on how to use service calls are at [ROS communication - Get Model State Example](http://gazebosim.org/tutorials/?tut=ros_comm#GetModelStateExample).
 
