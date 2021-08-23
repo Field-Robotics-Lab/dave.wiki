@@ -1,4 +1,4 @@
-# Terrain-Aided Navigation (TAN) Development support features
+# TAN Development support features
 Introduces TAN development scenarios using Dave project incorporating various sensors and bathymetry models.
 
 ## Table of Contents
