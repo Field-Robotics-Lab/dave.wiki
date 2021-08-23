@@ -71,7 +71,7 @@ A Multibeam Echosounder (MBES; Multibeam Sonar) measurement can be used to obtai
 
 
 #### 3.2 Utilizing DVL Sensor for Bathymery gradient estimation
-
+High frequency seafloor features are generally not useful in TAN applications as they are subject to change in dynamic underwater environments. Seafloor gradients are more stable features that can be sampled using an AUV's DVL sensor. By comparing the collected seafloor gradients with those of a known bathymetry map, gradient features can be matched to improve navigation outside the DVL's traditional role of bottom-tracking for dead reckoning.
    - Tutorial
      - [DVL Seabed Gradient Visualization](https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Seabed-Gradient)
 
