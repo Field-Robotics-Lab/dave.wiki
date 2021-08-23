@@ -25,15 +25,22 @@ Introduces TAN development scenarios using Dave project incorporating various se
 ![resources](https://docs.google.com/drawings/d/e/2PACX-1vQw6IixHBrj8z209umBjlr__jfWUeddNlnGIzbkpk9CeKo7XlRldaamlnnY-fu6GKDF1dSf3oGDGBWY/pub?w=960&h=720)
 
 ## Feature scenarios
+
 ### Inertial Navitation System (Dead Reckoning)
-- Utilizing IMU/Pressure Sensor/DVL
+#### Utilizing IMU/Pressure Sensors
+#### Utilizing DVL Sensor
+
 ### Positional Error Reset
-- Utilizing GPS
+#### Utilizing GPS
+
 ### Feature-based Navigation
-- Utilizing Multibeam Echosounder
+#### Utilizing Multibeam Echosounder for Forward Looking Sonar (FLS) images
+#### Utilizing DVL Sensor for Bathymery gradient estimation
+
 ### Feature Set
-- Incorporating Bathymetry Model
+#### Incorporating Bathymetry Model
+
 ### Evaluation
-- Extracting vehicle position using Gazebo service call
+#### Extracting vehicle position using Gazebo service call
 
 
