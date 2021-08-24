@@ -38,9 +38,7 @@ https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Water-Tracking
 
 
 #### 1.3 Ultra-Short Baseline
-   - Introduction of the MBES sensor plugin 
-
-   USBL is used to assist underwater navigation and positioning. It consists of one transceiver and one or multiple transponders (or beacons). Usually, the transceiver will be attached to either a stationary object or mobile central node, whereas the transponder(s) is attached to objects that are being tracked. For more information, see [this] video
+Ultra-Short Baseline(USBL) is used to assist underwater navigation and positioning. It consists of one transceiver and one or multiple transponders (or beacons). Usually, the transceiver will be attached to either a stationary object or mobile central node, whereas the transponder(s) is attached to objects that are being tracked. For more information, see [this](https://www.youtube.com/watch?v=ZYTqp2thhZA&ab_channel=Sonardyne) video
 
    - Tutorials
      - [Ultra-Short Baseline sensor Wiki](https://github.com/Field-Robotics-Lab/dave/wiki/usbl_tutorial)
