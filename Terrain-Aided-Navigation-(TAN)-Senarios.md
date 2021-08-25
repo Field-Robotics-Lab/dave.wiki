@@ -10,10 +10,18 @@ Introduces TAN development scenarios using Dave project incorporating various se
 * [Interfaces](#Interfaces)
 * [Feature Senarios](#Feature-Senarios)
   * [1. Dead Reckoning](#1-dead-reckoning)
+    * [1.1 Inertial Navitation System (Utilizing IMU/Pressure Sensors)](#11-inertial-navitation-system-utilizing-imupressure-sensors)
+    * [1.2 Utilizing DVL Sensor](#12-utilizing-dvl-sensor)
+    * [1.3 Ultra-Short Baseline](#13-ultra-short-baseline)
   * [2. Positional Error Reset](#2-Positional-Error-Reset)
-  * [3. Feature-based Navigation](#3-Feature-based-Navigation)
+    * [2.1 Utilizing GPS sensor](#21-utilizing-gps-sensor)
+  * [3. Feature-based Navigation](#3-Feature-based-Navigation)3.1 Utilizing Multibeam Echosounder for Forward-Looking Sonar (FLS) images
+    * [3.1 Utilizing Multibeam Echosounder](#31-utilizing-multibeam-echosounder-for-forward-looking-sonar-fls-images)
+    * [3.2 Utilizing DVL Sensor for Bathymery gradient estimation](#32-utilizing-dvl-sensor-for-bathymery-gradient-estimation)
   * [4. Terrain Feature Set](#4-Terrain-Feature-Set)
+    * [4.1 Incorporating Bathymetry Model](#41-Incorporating-Bathymetry-Model)
   * [5. Evaluation](#5-Evaluation)
+    * [5.1 Extracting vehicle position using Gazebo service call](#51-Extracting-vehicle-position-using-Gazebo-service-call
 ***
 
 
@@ -45,7 +53,7 @@ Ultra-Short Baseline(USBL) is used to assist underwater navigation and positioni
 
 ### 2. Positional Error Reset
 
-#### 2.1 Utilizing GPS
+#### 2.1 Utilizing GPS sensor
 
 ### 3. Feature-based Navigation
 
