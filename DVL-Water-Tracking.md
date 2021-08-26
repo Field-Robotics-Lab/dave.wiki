@@ -36,8 +36,8 @@ to plot the beam-specific x, y, and z current velocities for the first cell (nea
 [[/images/water_tracking_plot.png | dvl]]
 
 5. Change the horizontal direction of the current at layer 0, e.g., `rosservice call /hydrodynamics/set_stratified_current_horz_angle '{layer: 0, angle: 1.570796}'`
-6. Change the vertical direction of the current, e.g., `rosservice call /hydrodynamics/set_stratified_current_vert_angle '{layer: 0, angle: 0.523599}'`
-7. Repeat steps 2 through 4 as desired for different beams, depth cells, current directions, and current speeds to observe profiling performance in different situations.
+6. Change the vertical direction of the current at layer 0, e.g., `rosservice call /hydrodynamics/set_stratified_current_vert_angle '{layer: 0, angle: 0.523599}'`
+7. Repeat steps 2 through 6 as desired for different beams, depth cells, current directions, and current speeds to observe profiling performance in different situations.
 
 ## Implementation
 
