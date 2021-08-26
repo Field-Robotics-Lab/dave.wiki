@@ -30,13 +30,13 @@ The DVL publishes the following messages:
 2. Plot the water velocities in beam coordinates
 ```rosrun rqt_plot rqt_plot /dvl/dvl_current/vel_bin_beams[0]/velocity_bin_beam[0]```
 to plot the beam-specific x, y, and z current velocities for the first cell (nearest the instrument) of the first beam.  Data from other cells can be plotted by changing the `velocity_bin_beam` index, and data from other beams can be plotted by changing the `velocity_bin_beams` index.
-3. Make a step change in water current velocity, e.g., `rosservice call /hydrodynamics/set_current_velocity "velocity: 1.0"`
-4. Wait a few seconds, then change back to zero, `rosservice call /hydrodynamics/set_current_velocity "velocity: 0.0"`
+3. Make a step change in water current velocity at layer 0, e.g., `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 0, velocity: 1.0}'`
+4. Wait a few seconds, then change the layer 0 velocity back to zero, `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 0, velocity: 0.0}'`
 
 [[/images/water_tracking_plot.png | dvl]]
 
-5. Change the horizontal direction of the current, e.g., `rosservice call /hydrodynamics/set_current_horz_angle "angle: 1.570796"`
-6. Change the vertical direction of the current, e.g., `rosservice call /hydrodynamics/set_current_vert_angle "angle: 0.523599"`
+5. Change the horizontal direction of the current at layer 0, e.g., `rosservice call /hydrodynamics/set_stratified_current_horz_angle '{layer: 0, angle: 1.570796}'`
+6. Change the vertical direction of the current, e.g., `rosservice call /hydrodynamics/set_stratified_current_vert_angle '{layer: 0, angle: 0.523599}'`
 7. Repeat steps 2 through 4 as desired for different beams, depth cells, current directions, and current speeds to observe profiling performance in different situations.
 
 ## Implementation
