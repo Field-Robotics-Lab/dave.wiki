@@ -41,7 +41,7 @@ to plot the beam-specific x, y, and z current velocities for the first cell (nea
 
 ## Implementation
 
-By default, the DVL current profiling information is published in beam-specific coordinates.  Beam-specific velocities are computed using the beam unit vectors, which are also published in the Adcp message.  The beams for the Teleyne WHN DVL are oriented 30^o^ from vertical at 45<sup>o</sup>, 135<sup>o</sup>, 225<sup>o</sup>, and  315<sup>o</sup> relative to the sensor.  With this orientation, the X and Y components of the beams 0 and beam 2 unit vectors will be the same, and the same components of the beam 1 and 3 unit vectors will be inverses.  The computed X and Y velocities for each beam will be the same for beams 0 and 2 and opposite for beams 1 and 3.
+By default, the DVL current profiling information is published in beam-specific coordinates.  Beam-specific velocities are computed using the beam unit vectors, which are also published in the Adcp message.  The beams for the Teleyne WHN DVL are oriented 30<sup>o</sup> from vertical at 45<sup>o</sup>, 135<sup>o</sup>, 225<sup>o</sup>, and  315<sup>o</sup> relative to the sensor.  With this orientation, the X and Y components of the beams 0 and beam 2 unit vectors will be the same, and the same components of the beam 1 and 3 unit vectors will be inverses.  The computed X and Y velocities for each beam will be the same for beams 0 and 2 and opposite for beams 1 and 3.
 
 Beams that are in contact with the bottom will not compute a current velocity beyond the last no-contact depth cell.  In the demonstration simulation, beams 3 and 4 are within range of the bottom, so their velocity solutions for the furthest depth cell will be 0.
 
