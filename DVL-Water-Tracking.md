@@ -79,4 +79,4 @@ The plugin can be set to publish current profiling information in instrument-spe
   <pose>0 0 0 0 0 0</pose>
 </sensor>
 ```
-When computing the current profile in the instrument frame, a separate velocity solution is computed for each depth cell.  The solution is computed as a least-squares solution of the 4x3 matrix of individual beam velocities (including added noise).  If any beam is in contact with the bottom, no solution will be computed for the affected depth cells.  Since beams 3 and 4 are in contact with the bottom in the demonstration simulation, the velocity solution for the last depth cell is 0.
+When computing the current profile in the instrument frame, a separate velocity solution is computed for each depth cell and published in the Adcp message `/dvl/dvl_current/vel_bin_beams[0]` field.  The solution is computed as a least-squares solution of the 4x3 matrix of individual beam velocities (including added noise).  If any beam is in contact with the bottom, no solution will be computed for the affected depth cells.  Since beams 3 and 4 are in contact with the bottom in the demonstration simulation, the velocity solution for the last depth cell is 0.
