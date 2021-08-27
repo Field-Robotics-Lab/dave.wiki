@@ -253,7 +253,7 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 - `world plugin` configuration : 
    - `uuv_ws/src/dave/models/dave_worlds/worlds/dave_ocean_waves_transientcurrent.world`
 ```xacro
-<plugin name="underwater_current_plugin" filename="libdave_underwater_current_ros_plugin.so">
+<plugin name="underwater_current_plugin" filename="libdave_ocean_current_plugin.so">
       <namespace>hydrodynamics</namespace>
       <depth_dependent_current>
         <topic_stratified>stratified_current_velocity</topic_stratified>
