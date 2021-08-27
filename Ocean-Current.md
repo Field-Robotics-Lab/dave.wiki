@@ -255,10 +255,11 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
 ```xacro
 <plugin name="underwater_current_plugin" filename="libdave_ocean_current_plugin.so">
       <namespace>hydrodynamics</namespace>
-      <depth_dependent_current>
-        <topic_stratified>stratified_current_velocity</topic_stratified>
-        <!-- Database tag can accept full path or filename for .csv within the models/dave_worlds/worlds folder -->
-        <database>ocean_current_avg_dive_a_mean.csv</database>
+      <transient_current>
+        <topic_stratified_database>stratified_current_velocity_database</topic_stratified_database>
+        <!-- Database tag can accept full path or filename for .csv within the dave_worlds/worlds folder  -->
+        <databasefilePath>transientOceanCurrentDatabase.csv</databasefilePath>
+      </transient_current>
 ```
 - `model plugin` configuration 
      - `uuv_ws/src/dave/urdf/robots/rexrov_descripton/urdf/rexrov_oberon7.xacro`
