@@ -10,6 +10,7 @@
 * [Constant ocean current quickstart](#Constant-ocean-current-quickstart)
 * [Stratified ocean current quickstart](#Stratified-ocean-current-quickstart)
 * [Multiple vehicle support](#Stratified-ocean-current-plugin-with-multiple-vehicle-support)
+* [Tidal Oscillation support](#Tidal-oscillation-support)
 
 This document describes the capabilities of the ocean current plugin and provides tutorials showing how to modify its behavior.
 
@@ -373,7 +374,39 @@ Smilodon is under faster ocean currents than Rexrov according to the database pr
 
 ![image](https://user-images.githubusercontent.com/7955120/110289016-b056be80-7f9d-11eb-9867-47e49b0abcc1.png)
 
+# Tidal Oscillation Support
+![image](https://user-images.githubusercontent.com/7955120/110070352-a7ac8100-7d2e-11eb-801b-8afd226124fa.png)
+- EPIC glider is moving at around 20~80 cm/sec. Tidal oscillation of the ocean currents are about 40 cm/s at flood and -30 cm/s (opposite direction) at ebb. 
+- This new set of codes (`TidalOscillation.hh` and `TidalOscillation.cc`) are designed to incorporate the tidal oscillation
+- It's uniform for the X-Y dimension. Z dimension (depth) dependencies can be applied using transientOceanCurrentDatabase.csv as before.
+- It does not work as a global ocean current but it supports multiple vehicles individually.
+
+## Configuration parameters
+### Input data
+- NOAA Annual prediction data
+   - The data can be downloaded from [NOAA website](https://tidesandcurrents.noaa.gov/noaacurrents/Annual?id=ACT1951_1). They should be downloaded in CSV, cm/sec, 24-hour units format.
+-  Single-dimension stratified ocean current (depth vs velocity) to express amplitude ratio
+   - Same transientOceanCurrentDatabase.csv format is used. But only takes the first column (north direction current) as a ratio depending on the depth. Ratio with 1.0 as a default ocean current interpolated from NOAA data.
+
+### How to configure
+- World file
+https://github.com/Field-Robotics-Lab/dave/blob/602c1e1ba22fddf5cb960993de1858818a96523d/uuv_dave/worlds/uuv_dave_ocean_waves_transientcurrent.world#L114-L159
+   - Tidal amplitudes (Two methods available)
+     - Method 1 (Database file)
+        - databaseFilePath : file path for the CSV database file downloaded from  [NOAA current prediction](https://tidesandcurrents.noaa.gov/noaacurrents/Predictions?id=ACT1951_1).
+     - Method 2 (Harmonic constituents)
+        - Tide/water level harmonic constituents of NOAA is used (https://tidesandcurrents.noaa.gov/harcon.html?unit=0&timezone=0&id=8447685&name=Chappaquoit+Point&state=MA)
+        - First three constituents are adopted with 90 degrees phase shifts
+   - mean_direction : mean flood and ebb current direction from NOAA 
+   - world_start_time_GMT : starting time of the simulation in GMT.
+- Model SDF
+https://github.com/Field-Robotics-Lab/dave/blob/2e1eb1dc3a33f54ee9c25e93bde119c45ada2b43/uuv_dave/urdf/rexrov_oberon7_transient_current.xacro#L100
+
+
+
 
 ### References
 
 [1] [T. I. Fossen, “Handbook of Marine Craft Hydrodynamics and Motion Control,” Apr. 2011.](http://clairedune.kippou.fr/Fossen.pdf). (pp. 223-4)
+
+
