@@ -241,19 +241,19 @@ The change will register on your `rqt_plot` display. It should looks something l
 ***
 
 # Stratified ocean current quickstart
-- Parameter for database file path location : `dave_worlds/worlds/dave_ocean_waves_transientcurrent.world/<database>` 
+- Parameter for database file path location : `dave/models/dave_worlds/worlds/dave_ocean_waves_transient_current.world/<database>` 
 ```bash
 ## fix the csv database file path first !
 roslaunch dave_demo_launch dave_transientcurrent_demo.launch
-To show the current experienced by the model: rostopic echo /hydrodynamics/current_velocity/rexrov/twist/linear
+To show the current experienced by the model: `rostopic echo /hydrodynamics/current_velocity/rexrov/twist/linear`, here `rexrov` is the name of the vehicle.
 ```
 If you are familiar with rviz configurations `/<model_name>/current_velocity_marker` will make an arrow indicating ocean current
 
 ## Configuration file locations
 - `world plugin` configuration : 
-   - `uuv_ws/src/dave/models/dave_worlds/worlds/dave_ocean_waves_transientcurrent.world`
+   - `dave/models/dave_worlds/worlds/dave_ocean_waves_transient_current.world`
 ```xacro
-<plugin name="underwater_current_plugin" filename="libdave_ocean_current_plugin.so">
+    <plugin name="underwater_current_plugin" filename="libdave_ocean_current_plugin.so">
       <namespace>hydrodynamics</namespace>
       <transient_current>
         <topic_stratified_database>stratified_current_velocity_database</topic_stratified_database>
@@ -262,17 +262,19 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
       </transient_current>
 ```
 - `model plugin` configuration 
-     - `uuv_ws/src/dave/urdf/robots/rexrov_descripton/urdf/rexrov_oberon7.xacro`
+     - `dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_transient_current.xacro`
 
 ```xacro
-      <plugin name="dave_transient_current_plugin" filename="libdave_transient_current_plugin.so">
+     <plugin name="dave_transient_current_plugin" filename="libdave_ocean_current_model_plugin.so">
+        <flow_velocity_topic>hydrodynamics/current_velocity/$(arg namespace)</flow_velocity_topic>
         <base_link_name>$(arg namespace)/base_link</base_link_name>
-      </plugin>
+        <transient_current>
+          <topic_stratified>stratified_current_velocity</topic_stratified>
 ```
 
 - Stratified ocean current database 
    - 3 columns, North direction velocity [m/s], East direction velocity [m/z], Depth [m]
-   - Database tag can accept full path or filename for .csv within the models/dave_worlds/worlds folder
+   - Database tag can accept full path or filename for .csv within the dave/models/dave_worlds/worlds folder
 
 ## Publishing ROS msgs
 - `/hydrodynamics/current_velocity/<model name>` 
