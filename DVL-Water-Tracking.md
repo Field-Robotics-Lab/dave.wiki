@@ -31,14 +31,14 @@ The DVL publishes the following messages:
 ```rosrun rqt_plot rqt_plot /dvl/dvl_current/vel_bin_beams[0]/velocity_bin_beam[0]```
 to plot the beam-specific x, y, and z current velocities for the first cell (nearest the instrument) of the first beam.  Data from other cells can be plotted by changing the `velocity_bin_beam` index, and data from other beams can be plotted by changing the `velocity_bin_beams` index.
 3. Make a step change in water current velocity at layer 2 (when loaded, the DVL's first depth cell is centered at approximately 19.5m), e.g., `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 1.0}'`
-4. Wait a few seconds, then change the layer 2 velocity to zero, `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 0.0}'`
-5. Afert a few seconds, change the layer 2 velocity to its original value, `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 1.8}'`
+4. Wait a few seconds, then change the layer 2 velocity to zero, e.g., `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 0.0}'`
+5. Afert a few seconds, change the layer 2 velocity to its original value, e.g., `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 1.8}'`
 
 [[/images/water_tracking_plot.png | dvl]]
 
-5. Change the horizontal direction of the current at layer 2, e.g., `rosservice call /hydrodynamics/set_stratified_current_horz_angle '{layer: 2, angle: 1.570796}'`
-6. Change the vertical direction of the current at layer 2, e.g., `rosservice call /hydrodynamics/set_stratified_current_vert_angle '{layer: 2, angle: 0.523599}'`
-7. Repeat steps 2 through 6 as desired for different beams, depth layers, current directions, and current speeds to observe profiling performance in different situations.
+6. Change the horizontal direction of the current at layer 2, e.g., `rosservice call /hydrodynamics/set_stratified_current_horz_angle '{layer: 2, angle: 1.570796}'`
+7. Change the vertical direction of the current at layer 2, e.g., `rosservice call /hydrodynamics/set_stratified_current_vert_angle '{layer: 2, angle: 0.523599}'`
+8. Repeat steps 2 through 7 as desired for different beams, depth layers, current directions, and current speeds to observe profiling performance in different situations.
 
 ## Implementation
 
