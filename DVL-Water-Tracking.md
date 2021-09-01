@@ -30,7 +30,7 @@ The DVL publishes the following messages:
 2. Plot the water velocities in beam coordinates
 ```rosrun rqt_plot rqt_plot /dvl/dvl_current/vel_bin_beams[0]/velocity_bin_beam[0]```
 to plot the beam-specific x, y, and z current velocities for the first cell (nearest the instrument) of the first beam.  Data from other cells can be plotted by changing the `velocity_bin_beam` index, and data from other beams can be plotted by changing the `velocity_bin_beams` index.
-3. Make a step change in water current velocity at layer 2, e.g., `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 1.0}'` (layer 2 equates to the DVL's first depth bin)
+3. Make a step change in water current velocity at layer 2 (when loaded, the DVL's first depth cell is centered at approximately 19.5m), e.g., `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 1.0}'`
 4. Wait a few seconds, then change the layer 2 velocity to zero, `rosservice call /hydrodynamics/set_stratified_current_velocity '{layer: 2, velocity: 0.0}'`
 
 [[/images/water_tracking_plot.png | dvl]]
