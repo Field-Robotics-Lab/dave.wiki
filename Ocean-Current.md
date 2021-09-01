@@ -81,13 +81,13 @@ The [world SDF](https://github.com/uuvsimulator/uuv_simulator/blob/ddeb823a25eac
     </plugin>
 ```
 
-here, library file `libuuv_underwater_current_ros_plugin.so` is loaded with `namespace 'hydrodynamic'` to apply to every model included in the world with `constant_current` topic. (It is also possible to specify separate namespaces for each 'model'. This might be useful if each model requires different noise.)  All models that are to be affected by the current must incorporate the `libuuv_underwater_object_ros_plugin.so` [model plugin](#UnderwaterObjectPlugin).
+Here, library file `libuuv_underwater_current_ros_plugin.so` is loaded with `namespace 'hydrodynamic'` to apply to every model included in the world with `constant_current` topic. (It is also possible to specify separate namespaces for each 'model'. This might be useful if each model requires different noise.)  All models that are to be affected by the current must incorporate the `libuuv_underwater_object_ros_plugin.so` [model plugin](#UnderwaterObjectPlugin).
 
 
 The Load function of [UnderwaterCurrentROSPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_ros_plugins/src/UnderwaterCurrentROSPlugin.cc#40) tries to load the UnderwaterCurrentPlugin when it starts ([UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc)).
 
 
-The [Load function of the UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) then invokes current velocity model variables(`currentVelModel`, `currentHorzAngleModel` and `currentVertAngleModel` which are defined as `GaussmarkovProcess` type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)). Also, it reads the "mean" values from the world SDF and assigns them to the `var` attribute of the corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). Finally, it connect its update function to the world update event and runs the following:
+The [Load function of the UnderwaterCurrentPlugin.cc](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#56) then initializes global current velocity model variables (`currentVelModel`, `currentHorzAngleModel` and `currentVertAngleModel` which are defined as `GaussmarkovProcess` type in [UnderwaterCurrentPlugin.hh](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/include/uuv_world_plugins/UnderwaterCurrentPlugin.hh#L84)).  The "mean" values from the world SDF file are used to initialize the `var` attributes of the corresponding model variables([#118](https://github.com/uuvsimulator/uuv_simulator/blob/daf088b0d6a8c282148aeba39bfc5db7dc787aa3/uuv_world_plugins/uuv_world_plugins/src/UnderwaterCurrentPlugin.cc#L118)). The stratified current database is also loaded at this time used to initialize the stratified current variables (`stratifiedCurrentDatabase` is a vector of Vector3d objects containing the database x-velocity, y-velocity, and depth values, and `stratifiedCurrentModels` contains `GaussmarkovProcess` models for the current velocity, horizontal angle, and vertical angle at each depth).   Finally, the Load function connect the plugin's update function to the world update event and runs the following:
 
 
 ```c++
@@ -98,12 +98,16 @@ void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
 #else
   common::Time time = this->world->GetSimTime();
 #endif
+
   // Calculate the flow velocity and the direction using the Gauss-Markov
   // model
 
-  // Update current velocity and angles
+  // Update current velocity
   double currentVelMag = this->currentVelModel.Update(time.Double());
+  // Update current horizontal direction around z axis of flow frame
   double horzAngle = this->currentHorzAngleModel.Update(time.Double());
+
+  // Update current horizontal direction around z axis of flow frame
   double vertAngle = this->currentVertAngleModel.Update(time.Double());
 
   // Generating the current velocity vector as in the NED frame
@@ -112,13 +116,33 @@ void UnderwaterCurrentPlugin::Update(const common::UpdateInfo & /** _info */)
       currentVelMag * sin(horzAngle) * cos(vertAngle),
       currentVelMag * sin(vertAngle));
 
+  // Generate the depth-specific velocities
+  this->currentStratifiedVelocity.clear();
+  for (int i = 0; i < this->stratifiedDatabase.size(); i++)
+  {
+      double depth = this->stratifiedDatabase[i].Z();
+      currentVelMag =
+        this->stratifiedCurrentModels[i][0].Update(time.Double());
+      horzAngle =
+        this->stratifiedCurrentModels[i][1].Update(time.Double());
+      vertAngle =
+        this->stratifiedCurrentModels[i][2].Update(time.Double());
+      ignition::math::Vector4d depthVel(
+          currentVelMag * cos(horzAngle) * cos(vertAngle),
+          currentVelMag * sin(horzAngle) * cos(vertAngle),
+          currentVelMag * sin(vertAngle),
+          depth);
+      this->currentStratifiedVelocity.push_back(depthVel);
+  }
+
   // Update time stamp
   this->lastUpdate = time;
   this->PublishCurrentVelocity();
+  this->PublishStratifiedCurrentVelocity();
 }
 ```
 
-here, at each simulation time, the current velocity model variables(`currentVelModel`, `currentHorzAngleModel` and `currentVertAngleModel`) are updated and `currentVelocity` is calculated in the NED frame to be published.
+Here, at each simulation time, the global and stratified current velocity model variables(`currentVelModel`, `currentHorzAngleModel` `currentVertAngleModel`, and `stratifiedCurrentModels`) are updated and `currentVelocity` and `currentStratifiedVelocity` are calculated in the NED frame to be published.
 
 Lastly, the `GaussmarkovProcess` type variable is updated in the following lines which implement a straightforward interpretation of the model. The max/min bounds and noise are defined in the world SDF.
 
@@ -278,8 +302,14 @@ If you are familiar with rviz configurations `/<model_name>/current_velocity_mar
    - Database tag can accept full path or filename for .csv within the dave/models/dave_worlds/worlds folder
 
 ## Publishing ROS msgs
-- `/hydrodynamics/current_velocity/<model name>` 
-   - A single 3 dimensional vector of velocities n vehicle body frame (1 body only)
+- `/hydrodynamics/stratified_current_velocity` 
+   - A timestamped series of depths and corresponding current velocities in the NED frame.
+   - [dave_gazebo_ros_plugins::StratifiedCurrentVelocity.msg](https://github.com/Field-Robotics-Lab/dave/blob/master/gazebo/dave_gazebo_ros_plugins/msg/StratifiedCurrentVelocity.msg) format timestamped array of depths and array of corresponding `geometry_msgs::Vector3` velocites.
+- `/hydrodynamics/stratified_current_velocity_database` 
+   - Stratified current values (depths and velocities in the NED frame) and tidal velocities read from the stratified current and tidal oscillation databases.
+   - [dave_gazebo_ros_plugins::StratifiedCurrentDatabase.msg](https://github.com/Field-Robotics-Lab/dave/blob/master/gazebo/dave_gazebo_ros_plugins/msg/StratifiedCurrentDatabase.msg) format array of depths, array of corresponding `geometry_msgs::Vector3` velocites, and tidal oscillation data.
+ - `/hydrodynamics/current_velocity/<model name>` 
+   - A single 3 dimensional vector of velocities in vehicle body frame (1 body only)
    - Generic `geometry_msgs::TwistStamped` format. X, Y, Z velocities saved in twist.linear.x, twist.linear.y, twist.linear.z.
 
 
