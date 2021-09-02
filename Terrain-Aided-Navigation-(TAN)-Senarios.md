@@ -55,7 +55,7 @@ Ultra-Short Baseline(USBL) is used to assist underwater navigation and positioni
 ### 2. Positional Error Reset
 
 #### 2.1 Utilizing GPS sensor
-GPS has two main functions in a TAN system. For scenarios where GPS is available it can be used to continuously validate the results of a TAN system working separately from the GPS. In GPS-denied scenarios, the role of the GPS is relegated to situations where a vehicle may surface and determine its position and compare the error with the TAN system and reset its known position. Details regarding the GPS plugin used within the Dave project can be found [here](http://wiki.ros.org/hector_gazebo_plugins)
+GPS has two main functions in a TAN system. For scenarios where GPS is available it can be used to continuously validate the results of a TAN system working separately from the GPS. In GPS-denied scenarios, the role of the GPS is relegated to situations where a vehicle may surface and determine its position. The vehicle can then calculate the positional error for the TAN system, reset its known location and orientation, and adjust its heading for subsequent GPS-denied actions. Details regarding the GPS plugin used within the Dave project can be found [here](http://wiki.ros.org/hector_gazebo_plugins)
 
 ### 3. Feature-based Navigation
 
