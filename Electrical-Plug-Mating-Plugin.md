@@ -13,7 +13,7 @@ Users can program an autonomous mission where the UUV is tasked with grabbing th
 # Getting Started
 The `uuv_mating_plugin` plugin can be found in the `uuv_mating` package. To get started please run the following command in the terminal
 ```
-roslaunch uuv_dave uuv_dave_electrical_mate.launch
+roslaunch dave_demo_launch dave_electrical_mate.launch
 ```
 
 After running this command, Gazebo will be launched showing a world with a plug on a platform. There is also a socket on a panel, the plug can be connected to this socket. The UUV's manipulator arm can be used to manipulate the plug into the socket.
