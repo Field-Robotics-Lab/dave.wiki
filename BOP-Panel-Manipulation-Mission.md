@@ -6,7 +6,7 @@ This launch file starts Gazebo with the RexROV spawned in front of a bop panel. 
 
 Run the following command in a sourced terminal
 ```
-roslaunch uuv_dave valve_manipulation_demo.launch
+roslaunch dave_demo_launch dave_valve_manipulation_demo.launch
 ```
 
 This launch includes the following:
