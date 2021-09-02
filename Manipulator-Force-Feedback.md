@@ -20,7 +20,7 @@ To see these joints in Gazebo, you can turn on the transparency and joints from 
 ## Spring demo
 The demo sets up an underwater world with a springy plate that demonstrate the functionality of the FT sensors. To run the demo, launch the following command:
 ```
-roslaunch uuv_dave uuv_manipulator_spring_demo.launch
+roslaunch dave_demo_launch dave_manipulator_spring_demo.launch
 ```
 
 Once Gazebo launches, you will see the RexROV in front of a springy plate.
@@ -33,7 +33,7 @@ Once Gazebo launches, you will see the RexROV in front of a springy plate.
 
 Run the following launch command to show an rqt plotter showing the current forces on the gripper joint.
 ```
-roslaunch uuv_dave plot_manipulator.launch
+roslaunch dave_demo_launch dave_manipulator_spring_plot.launch
 ```
 
 You can see the status of other joints by typing the topic name, followed by the field name, in the `Topic` text box, and clicking the + button.
