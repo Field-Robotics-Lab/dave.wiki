@@ -41,8 +41,9 @@ Introduces TAN development scenarios using Dave project incorporating various se
 There is a simple example of Dead reckoning at `glider_hybrid_whoi` repo written by Brian. For details, [Standalone glider deadreckoning](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/pull/37#issue-596871651). Source code is at [glider_deadreckoning](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/tree/master/glider_deadreckoning). It is a standalone ROS node python script using a simple algorithm ([this](https://github.com/Field-Robotics-Lab/glider_hybrid_whoi/issues/3#issuecomment-778419590)). Maybe include this at the end of this section as an example? For more, maybe include this standalone package into dave repo too?
 
 #### 1.2 Utilizing DVL Sensor
+The DVL is generally utilized for two purposes: bottom tracking and water tracking. Bottom tracking is commonly used in TAN systems, particularly in dead reckoning. The purpose is to attempt to minimize vehicle deviations from a set heading. The outputs from the DVL can take the form of linear velocities which, when fused with IMU data, can indicate vehicle position in GPS-denied environments. A description of the basic functions of the DVL can be found [here](https://github.com/Field-Robotics-Lab/dave/wiki/whn_dvl_examples) along with examples. 
 
-https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Water-Tracking
+Uses for DVL are expanded within the Dave project via the DVL water tracking and current profiling capabilities. These capabilities allow for the potential addition of water-based features to the TAN problem as they can theoretically be compared with known current profiles in an area of interest. More information as well as examples for water tracking and current profiling can be found [here](https://github.com/Field-Robotics-Lab/dave/wiki/DVL-Water-Tracking).
 
 
 #### 1.3 Ultra-Short Baseline
@@ -54,6 +55,7 @@ Ultra-Short Baseline(USBL) is used to assist underwater navigation and positioni
 ### 2. Positional Error Reset
 
 #### 2.1 Utilizing GPS sensor
+GPS has two main functions in a TAN system. For scenarios where GPS is available it can be used to continuously validate the results of a TAN system working separately from the GPS. In GPS-denied scenarios, the role of the GPS is relegated to situations where a vehicle may surface and determine its position and compare the error with the TAN system and reset its known position. Details regarding the GPS plugin used within the Dave project can be found [here](http://wiki.ros.org/hector_gazebo_plugins)
 
 ### 3. Feature-based Navigation
 
