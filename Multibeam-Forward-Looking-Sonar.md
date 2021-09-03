@@ -8,6 +8,9 @@ Previous sonar sensor plugins were based on image processing realms by translati
    - NVIDIA CUDA core GPU parallelization
      - 10Hz refresh rate with 10m range
 
+- Research paper 
+  - [Choi, W., Olson, D., Davis, D., Zhang, M., Racson, A., Bingham, B. S., ... & Herman, J. Physics-based modelling and simulation of Multibeam Echosounder perception for Autonomous Underwater Manipulation. Frontiers in Robotics and AI, 279.](https://www.frontiersin.org/articles/10.3389/frobt.2021.706646)
+
 [[/images/multibeam_sonar_summary.gif|alt=summary]]
 
 # Contents
