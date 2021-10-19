@@ -54,7 +54,7 @@ The Rexrov wil drift away due to input ocean current velocity pushing it to the 
 ### Plugin settings
 The details of the plugin settings are described at the end of the dave_bathymetry_demo.world file
 ```
-    <plugin name="bathy_dave_plugin" filename="libbathy_dave_plugin.so">
+    <plugin name="bathy_dave_plugin" filename="libdave_bathymetry_world_plugin.so">
       <projection epsg="26987" />
       <bathymetry interval_s="0.1">
         <grid prefix="ncei19" priority="1" epsg="26987" colmax="5" rowmax="5" anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
