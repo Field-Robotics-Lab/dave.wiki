@@ -2,19 +2,20 @@
 
 ## Underwater gliders
 
-The following launch file starts the ocean world and adds each of the three gliders: Slocum, hyrid and wave.
+The following launch file starts the ocean world and adds each of the three gliders: Slocum, hybrid and wave.
 
 ```
-roslaunch uuv_dave gliders_demo.launch paused:=true
+roslaunch dave_demo_launch dave_gliders_visual_demo.launch paused:=true
 ```
+To see each glider, expand the `Models` on the left side panel of the Gazebo window and right click the glider name and click `Move To`
 
+![image](https://user-images.githubusercontent.com/7955120/139202251-cf9d9000-3b84-4502-bd56-912ec8eff33e.png)
+
+This command launches an example ocean floor and loads three gliders into the simulation world in the Gazebo. It is meant to launch with a `paused` flag since the hydrodynamics of the wave glider is not developed yet. It's mainly to demonstrate the visual of the three gliders. 
+
+If you want to try the newly developed physics engine of the glider dynamics, please visit https://github.com/Field-Robotics-Lab/glider_hybrid_whoi
 
 ### Slocum glider
-
-```
-roslaunch uuv_dave uuv_gliders_slocum.launch paused:=true
-```
-Starts both Gazebo and RVIZ
 
 [[/images/slocum_gazebo.png|alt=glider]]
 
@@ -22,10 +23,6 @@ Starts both Gazebo and RVIZ
 
 
 ### WHOI hybrid glider
-
-```
-roslaunch uuv_dave uuv_gliders_hybrid_whoi.launch paused:=true
-```
 
 [[/images/hybrid_glider.png|alt=glider]]
 
@@ -35,10 +32,6 @@ roslaunch uuv_dave uuv_gliders_hybrid_whoi.launch paused:=true
 
 
 ## Wave glider
-
-```
-roslaunch uuv_dave uuv_glider_wave.launch  paused:=true
-```
 
 [[/images/wave_glider.png|alt=glider]]
 
