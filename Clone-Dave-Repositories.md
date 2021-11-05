@@ -11,8 +11,10 @@ Clone this repository and other relevant repositories provided under Field-Robot
   git clone https://github.com/Field-Robotics-Lab/dave.git
   ```
 
-### Use vcs to clone source dependencies
-Use vcs to read the input file and clone required dependencies
+### Use `vcs` to clone source dependencies
+
+If not already installed - [install vcstool](http://wiki.ros.org/vcstool)
+Use `vcs` to read the input file and clone required dependencies
 
 ```bash
 cd ~/uuv_ws/src
