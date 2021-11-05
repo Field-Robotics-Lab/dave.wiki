@@ -13,7 +13,8 @@ Clone this repository and other relevant repositories provided under Field-Robot
 
 ### Use `vcs` to clone source dependencies
 
-If not already installed - [install vcstool](http://wiki.ros.org/vcstool)
+If not already installed - [install vcstool](http://wiki.ros.org/vcstool).
+
 Use `vcs` to read the input file and clone required dependencies
 
 ```bash
