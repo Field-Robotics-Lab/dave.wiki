@@ -305,7 +305,7 @@ The final output of the sonar image is sent in two types.
   - This is a msg used internally to plot using with `rqt_image_view` package of ROS.
   - The data is generated using OpenCV's `CV_16UC1` format and changed into msg format using `MONO16` format
 - Topic name `sonar_image_raw`
-  - This is a msg matched with [UW APL's SonarImage.msg](https://github.com/apl-ocean-engineering/acoustic_msgs/tree/main/msg).
+  - This is a msg matched with [UW APL's SonarImage.msg](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg).
   - The data is in `uint8`
 
 ## Benchmarks
