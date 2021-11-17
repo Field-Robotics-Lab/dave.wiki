@@ -30,7 +30,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [Clone Repositories](#Clone-Repositories)
   * [CUDA Library Installation](#CUDA-Library-Installation)
 * [Quickstart](#Quickstart)
-  * [Launch Command](#Launch-command)
+  * [Launch Commands](#Launch-commands)
       * [Video clip](#Video-clip)
       * [Sonar image](#Sonar-image)
   * [Configuration](#Configuration)
