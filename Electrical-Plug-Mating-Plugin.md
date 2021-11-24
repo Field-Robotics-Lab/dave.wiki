@@ -34,17 +34,17 @@ A video that demonstrates the functionality of this plugin is provided [here](ht
 # Plugin Operation
 For the plug to mate with the socket, it must be inserted with the correct alignment and pushed with sufficient force.  Similarly, for it to be removed, it must be pulled with sufficient force.  Plugin parameters are specified through the SDF parameters as follows.
 ``` xml
-     <plugin name="plug_and_socket" filename="libplugAndSocketPlugin.so">
-      <socketTubeLink>socket</socketTubeLink>
-      <sensorPlateLink>sensor_plate</sensorPlateLink>
-      <plugModel>plug</plugModel>
-      <plugLink>plug</plugLink>
-      <rollAlignmentTolerance>0.15</rollAlignmentTolerance>
-      <pitchAlignmentTolerance>0.15</pitchAlignmentTolerance>
-      <yawAlignmentTolerance>0.15</yawAlignmentTolerance>
-      <matingForce>25</matingForce>
-      <unmatingForce>125</unmatingForce>
-    </plugin>
+<plugin name="plug_and_socket" filename="libplugAndSocketPlugin.so">
+  <socketTubeLink>socket</socketTubeLink>
+  <sensorPlateLink>sensor_plate</sensorPlateLink>
+  <plugModel>plug</plugModel>
+  <plugLink>plug</plugLink>
+  <rollAlignmentTolerance>0.15</rollAlignmentTolerance>
+  <pitchAlignmentTolerance>0.15</pitchAlignmentTolerance>
+  <yawAlignmentTolerance>0.15</yawAlignmentTolerance>
+  <matingForce>25</matingForce>
+  <unmatingForce>125</unmatingForce>
+</plugin>
 ```
 Default values will be used for any plugin parameter that is not specified in the SDF (values depicted here are the default values but are not necessarily the same values that are used in the demos).
 
