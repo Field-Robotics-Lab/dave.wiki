@@ -40,9 +40,9 @@ sudo apt-get install gmt gmt-dcw gmt-gshhg apcalc sqlite3 checkinstall libudunit
 
 - Install proj version ≥ 6.0
 
-     - Download latest proj release at '[https://github.com/OSGeo/PROJ/releases](https://github.com/OSGeo/PROJ/releases)' or [version 7.1.1](https://www.dropbox.com/s/4rjx9vutlezt0yx/proj-7.1.1.tar.gz?dl=1)
+     - Download proj release at '[https://github.com/OSGeo/PROJ/releases](https://github.com/OSGeo/PROJ/releases)' or [version 7.1.1](https://www.dropbox.com/s/4rjx9vutlezt0yx/proj-7.1.1.tar.gz?dl=1)
 
-     - unzip and install from downloaded latest source file (here, flag -j4 means using 4 cores)
+     - unzip and install from downloaded source file (here, flag -j4 means using 4 cores)
 
 ```bash
 tar -xzf proj-$VERSION.tar.gz && cd proj-$VERSION
@@ -54,9 +54,9 @@ proj --version
 
 - Install gdal
 
-     - Download latest gdalrelease at '[https://github.com/OSGeo/gdal/releases](https://github.com/OSGeo/gdal/releases)' or [version 3.1.3](https://www.dropbox.com/s/uucd3qwee43bhj9/gdal-3.1.3.tar.gz?dl=1)
+     - Download gdalrelease at '[https://github.com/OSGeo/gdal/releases](https://github.com/OSGeo/gdal/releases)' or [version 3.1.3](https://www.dropbox.com/s/uucd3qwee43bhj9/gdal-3.1.3.tar.gz?dl=1)
 
-     - unzip and install from downloaded latest source file (here, flag -j4 means using 4 cores)
+     - unzip and install from downloaded source file (here, flag -j4 means using 4 cores)
 
 ```bash
 tar -xzf gdal-$VERSION.tar.gz && cd gdal-$VERSION
