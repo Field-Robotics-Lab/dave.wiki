@@ -85,3 +85,5 @@ roslaunch uuv_dave joy_thrusterop.launch
 ```
 
 Here is [another video](https://vimeo.com/456834448) showing what to expect.
+
+To try with other existing vehicles, check [here](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)
