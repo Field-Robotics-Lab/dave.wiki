@@ -87,4 +87,3 @@ dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
 - Advanced, approx. 2 hours at initial set-up, approx. 0.5 hours for conversions
 The bathymetry data need to be converted to be imported using the plugin.
 The converter to obtain bathymetry tiles from raw data downloaded from NOAA can be found at [Bathymetry converter](https://github.com/Field-Robotics-Lab/Bathymetry_Converter).
-Follow [this tutorial](https://github.com/Field-Robotics-Lab/dave/wiki/Bathymetry-Data-Conversion-for-Bathymetry-Plugin).
