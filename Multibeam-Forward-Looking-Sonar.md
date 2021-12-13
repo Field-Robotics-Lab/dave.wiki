@@ -217,7 +217,6 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 ### Sonar image
 #### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
 ![image](https://user-images.githubusercontent.com/7955120/102305129-885d4d80-3fa2-11eb-88bc-33952636fd64.png)
-* Note: you may need `artificialVehicleVibration` tag on to obtain sparkling sonar image
 
 #### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m)
 ![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
