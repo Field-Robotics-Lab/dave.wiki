@@ -34,6 +34,7 @@ Previous sonar sensor plugins were based on image processing realms by translati
       * [Video clip](#Video-clip)
       * [Sonar image](#Sonar-image)
   * [Configuration](#Configuration)
+  * [Variational Reflectivity](#Variational-reflectivity)
   * [Output ROS msg](#Output-ROS-msg)
   * [Benchmraks](#benchmarks)
       * [Computation time benchmark](#Computation-time-benchmark)
@@ -217,7 +218,7 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 
 ## Configuration
 Parameters for the sonar is configured at each `model.sdf` file.
-### [Viewport properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L32-L56)
+### [Viewport properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#viewport-properties)
 Viewport of the sonar is defined using depth camera parameters configuration including FOV, Clip(Range), nBeams, nRays
 - Field of view (FOV)
 ```xml
@@ -242,7 +243,7 @@ Viewport of the sonar is defined using depth camera parameters configuration inc
 ```
   - Here, the `<height>` is set to define as if 40 deg which is approximately two times that of the spec sheet. The correct vertical FOV is defined at `<verticalFOV>` below.
 
-### [Sonar properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L59-L63)
+### [Sonar properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#sonar-properties)
 Parameters for sonar calculation are defined also at the `model.sdf` file including Sonar Freq, Bandwidth, Soundspeed, Source Level.
 ```xml
 <verticalFOV>20</verticalFOV>
@@ -253,7 +254,7 @@ Parameters for sonar calculation are defined also at the `model.sdf` file includ
 <maxDistance>10</maxDistance>
 ```
 
-### [Plugin properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L63-L79)
+### [Plugin properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#plugin-properties)
 Calculation settings including Ray skips, Max distance, writeLog/interval, DebugFlag, Publishing topic names can be changed.
 - `maxDistance`: Defines max distance of the targets which also defines the length of the signal for each beam. Ideally, it should match with the `clip` parameter of the depth camera properties.
 - `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties.
@@ -291,7 +292,7 @@ Although high fidelity target strength is beyond reach for simple implementation
   - Variational reflectivity can slow down the refresh rate significantly.
   - The plugin will initiate with constant reflectivity and may take some seconds to refresh the image with variational reflectivities.
 
-### Reflectivity by the model names
+### [Reflectivity by model names](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#reflectivity-by-model-names)
 #### How it works
   - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`. Assining the `<constantReflectivity>` and `<customSDFTagReflectivity>` as false will turn the variational reflectivity by the model name feature on.
     - ```xml
@@ -312,7 +313,7 @@ Although high fidelity target strength is beyond reach for simple implementation
 #### Results
 ![image](https://user-images.githubusercontent.com/7955120/145771794-2d3bb9ab-a4be-4b52-bc01-1c0560b31f9c.png)
 
-### Reflectivity by the custom SDF tags
+### [Reflectivity by custom SDF tags](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#reflectivity-by-custom-sdf-tags)
 #### Quickstart
 ```
 roslaunch nps_uw_multibeam_sonar sonar_tank_oculus_m1200d_nps_multibeam_customSDFTag.launch
