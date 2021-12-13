@@ -221,6 +221,7 @@ Parameters for the sonar is configured at each `model.sdf` file.
 Viewport of the sonar is defined using depth camera parameters configuration including FOV, Clip(Range), nBeams, nRays
 - Field of view (FOV)
 ```xml
+<!-- 90 degrees for the M900-90 -->
 <horizontal_fov>1.57079632679</horizontal_fov>
 ```
 - Range (clip)
@@ -234,13 +235,17 @@ Viewport of the sonar is defined using depth camera parameters configuration inc
 ```xml
 <image>
   <width>512</width>
-  <height>114</height>
+  <!-- Set vertical FOV by setting image height -->
+  <!-- Approx 2 times the spec sheet (sepc: 20 deg.) -->
+  <height>224</height>
 </image>
 ```
+  - Here, the `<height>` is set to define as if 40 deg which is approximately two times that of the spec sheet. The correct vertical FOV is defined at `<verticalFOV>` below.
 
 ### [Sonar properties](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/b058019600ad696153418e2570c0e86a622c50aa/models/blueview_p900/model.sdf#L59-L63)
 Parameters for sonar calculation are defined also at the `model.sdf` file including Sonar Freq, Bandwidth, Soundspeed, Source Level.
 ```xml
+<verticalFOV>20</verticalFOV>
 <sonarFreq>900e3</sonarFreq>
 <bandwidth>29.9e3</bandwidth>
 <soundSpeed>1500</soundSpeed>
@@ -256,6 +261,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 - `plot scaler`: Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
 - `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval` as `SonarRawData_000001.csv`. You may use the [`scripts/plotRawData.m`](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m) to plot the figures at MATLAB.
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
+- `artificialVehicleVibration` Flag : if on, the gaussian noise values will change constantly as sparkling sonar image in the example gif on this wiki. The sparkling noise (continuous change of random noise values even when the sonar scene is static) does not occur in the real world unless the vehicle the sonar is attached is moved or the object in the scene is changed. These physical characteristics are exploited in some scenarios to recognize the changes in the scene by detecting those noise changes. In the plugin, the Gaussian noise value (the random noise value) is changed whenever the maximum distance of the objects in the scene is changed. This flag parameter changes the random values on every frame to imitate as if the vehicle is vibrating in position.
 ```xml
 <maxDistance>10</maxDistance>
 <raySkips>10</raySkips>
@@ -264,6 +270,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 <writeLog>false</writeLog>
 <debugFlag>false</debugFlag>
 <writeFrameInterval>5</writeFrameInterval>
+<artificialVehicleVibration>false</artificialVehicleVibration>
 <!-- This name is prepended to ROS topics -->
 <cameraName>blueview_p900</cameraName>
 <!-- ROS publication topics -->
@@ -277,17 +284,21 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 <frameName>forward_sonar_optical_link</frameName>
 ```
 
-### Variational Reflectivity
+## Variational Reflectivity
 Although high fidelity target strength is beyond reach for simple implementation, a user can give different surface reflectivity on the scene's objects.
 
+* Note : Variational reflectivity can slow down the refresh rate significantly.
+
+### Reflectivity by the model names
 #### How it works
-  - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`
+  - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`. Assining the `<constantReflectivity>` and `<customSDFTagReflectivity>` as false will turn the variational reflectivity by the model name feature on.
     - ```xml
-      <constantReflectivity>true</constantReflectivity>
+      <constantReflectivity>false</constantReflectivity>
+      <customSDFTagReflectivity>false</customSDFTagReflectivity>
       <!-- The CSV databsefile is located at the worlds folder -->
       <reflectivityDatabaseFile>variationalReflectivityDatabase.csv</reflectivityDatabaseFile>
       ```
-  - Values are defined for each model object in the world. The values are defined using the CSV file in the worlds folder. The default value is 0.001
+  - Values are defined for each model object in the world. The values are defined using the CSV file in the worlds folder. The default value is 0.001. The example CSV file is at /worlds/variationalReflectivityDatabase.csv
     - ```
       basement_tank_model,0.0001
       cylinder_target1,0.005
@@ -297,7 +308,36 @@ Although high fidelity target strength is beyond reach for simple implementation
   - The `reflectivityImage` OpenCV matrix is then transferred to GPU memory and used for sonar calculation
 
 #### Results
-[[/images/multibeam_sonar_summary.gif|alt=summary2]]
+![image](https://user-images.githubusercontent.com/7955120/145771794-2d3bb9ab-a4be-4b52-bc01-1c0560b31f9c.png)
+
+### Reflectivity by the custom SDF tags
+#### Quickstart
+```
+roslaunch nps_uw_multibeam_sonar sonar_tank_oculus_m1200d_nps_multibeam_customSDFTag.launch
+```
+#### How it works
+  - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`. Assining the `<constantReflectivity>`  as false and `<customSDFTagReflectivity>` as true will turn the variational reflectivity by the custom Tag feature on.
+  - Example tag names and how they are defined
+    - ```xml
+      <!-- Custom SDF elements for surface properties -->
+      <surface_props:material>metal</surface_props:material>
+      <surface_props:biofouling_rating>10</surface_props:biofouling_rating>
+      <surface_props:roughness>0.1</surface_props:roughness>
+      ```
+  - You can add as many tags as you want. How they contribute to the final reflectivity is defined at the CSV file (/worlds/customSDFTagDatabase.csv)
+    - ```
+      biofouling_rating,20.0
+      roughness,5.0
+      default,0.001
+      metal,0.005
+      rubber,0.0001
+      ```
+    - the material name (default, metal, and rubber) defines the base reflectivity values. The biofouling_rating, roughness, and any other tags you want to add will affect the reflectivity value as coefficients to change the base value.
+
+#### Results
+![image](https://user-images.githubusercontent.com/7955120/145774369-ad6ed691-ee23-402f-8f34-311bd6446398.png)
+
+
 
 ### Output ROS msg
 The final output of the sonar image is sent in two types.
