@@ -287,7 +287,9 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 ## Variational Reflectivity
 Although high fidelity target strength is beyond reach for simple implementation, a user can give different surface reflectivity on the scene's objects.
 
-* Note : Variational reflectivity can slow down the refresh rate significantly.
+* Note
+  - Variational reflectivity can slow down the refresh rate significantly.
+  - The plugin will initiate with constant reflectivity and may take some seconds to refresh the image with variational reflectivities.
 
 ### Reflectivity by the model names
 #### How it works
