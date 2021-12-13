@@ -12,6 +12,8 @@ Previous sonar sensor plugins were based on image processing realms by translati
   - [Choi, W., Olson, D., Davis, D., Zhang, M., Racson, A., Bingham, B. S., ... & Herman, J. Physics-based modelling and simulation of Multibeam Echosounder perception for Autonomous Underwater Manipulation. Frontiers in Robotics and AI, 279.](https://www.frontiersin.org/articles/10.3389/frobt.2021.706646)
 
 [[/images/multibeam_sonar_summary.gif|alt=summary]]
+* Note: you may need `artificialVehicleVibration` tag on to obtain sparkling sonar image
+
 
 # Contents
 <!-- TOC generated with https://github.com/ekalinin/github-markdown-toc -->
@@ -210,9 +212,13 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 
 ![ezgif com-video-to-gif(2)](https://user-images.githubusercontent.com/7955120/102455693-5ec82300-4083-11eb-8715-a3798604ec94.gif)
 
+* Note: you may need `artificialVehicleVibration` tag on to obtain sparkling sonar image
+
 ### Sonar image
 #### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
 ![image](https://user-images.githubusercontent.com/7955120/102305129-885d4d80-3fa2-11eb-88bc-33952636fd64.png)
+* Note: you may need `artificialVehicleVibration` tag on to obtain sparkling sonar image
+
 #### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m)
 ![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
 
@@ -362,13 +368,6 @@ The final output of the sonar image is sent in two types.
 | **Ray Reduced**  <br> 60 m Range <br> 11 Rays          | **3.0 Hz** | 0.27 s | 0.02 | 0.16 | 0.05 | 0.03 |
 | **Ray/Range Reduced**  <br> 10 m Range <br> 11 Rays | **10 Hz** | 0.06 s | 0.00 | 0.04 | 0.01 | 0.00 |
 
-# Examples
-## Circular sonar tank, cylinder rod, plate, oculus sonar
-- Launch/world files
-  - sonar_tank_oculus_m1200d_nps_multibeam.launch
-  - sonar_tank_oculus_m1200d_nps_multibeam.world
-
-[[/images/multibeam_sonar_reflectivity.png|alt=reflectivity]]
 
 # Acknowledge
 - Woensug Choi
