@@ -60,6 +60,9 @@ The details of the plugin settings are described at the end of the dave_bathymet
         <grid prefix="ncei19" priority="1" epsg="26987" colmax="5" rowmax="5" anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
       </bathymetry>
 ```
+Here, `<projection epsg="26987" />` is defined as default since the plugin uses the epsg26987 as a base coordinate system translating the X/Y position values from the gazebo. It is presumably better to use WGS86 lat/lon for the base coordinate system to recognize which tiles to read but it will require the vehicle to have a GPS sensor. 
+
+
 Also, the update rate for the tiles is specified in each robot description.
 dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
 ```
