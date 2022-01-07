@@ -224,9 +224,9 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 
 ## Gazebo Coordinate Frames
 
-The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as rotations around a **downward-pointing** axis, with negative bearings to port and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).   
+The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as a rotation around a **downward-pointing** axis, such that negative bearings are to port of forward, and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).   
 
-The plugin will put use the Gazebo frame name as the `frame_id` in the message.  For the sonar data to re-project correctly into 3D space, it **must** be attached to an X-Forward, Y-Starboard, Z-Down frame in Gazebo.
+The plugin will use the Gazebo frame name as the `frame_id` in the ROS message.  For the sonar data to re-project correctly into 3D space, it **must** be attached to an X-Forward, Y-Starboard, Z-Down frame in Gazebo.
 
 ## Configuration
 Parameters for the sonar is configured at each `model.sdf` file.
