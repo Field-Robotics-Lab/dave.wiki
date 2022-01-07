@@ -35,10 +35,11 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [Launch Commands](#Launch-commands)
       * [Video clip](#Video-clip)
       * [Sonar image](#Sonar-image)
+  * [Gazebo Frames](#CoordFrames)
   * [Configuration](#Configuration)
   * [Variational Reflectivity](#Variational-reflectivity)
   * [Output ROS msg](#Output-ROS-msg)
-  * [Benchmraks](#benchmarks)
+  * [Benchmarks](#benchmarks)
       * [Computation time benchmark](#Computation-time-benchmark)
 * [Acknowledge](#Acknowledge)
 
@@ -220,6 +221,12 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 
 #### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m)
 ![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
+
+## Gazebo Coordinate Frames
+
+The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as rotations around a **downward-pointing** axis, with negative bearings to port and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).   
+
+The plugin will put use the Gazebo frame name as the `frame_id` in the message.  For the sonar data to re-project correctly into 3D space, it **must** be attached to an X-Forward, Y-Starboard, Z-Down frame in Gazebo.
 
 ## Configuration
 Parameters for the sonar is configured at each `model.sdf` file.
