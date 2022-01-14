@@ -9,7 +9,6 @@
 * [Tutorial: How-to](#tutorial-how-to)
    * [Quickstart](#quickstart)
    * [Plugin settings](#plugin-settings)
-   * [Video clip](#video-clip)
 * [For more bathymetry tiles](#importing-more-bathymetry-data)
 
 # Overview
