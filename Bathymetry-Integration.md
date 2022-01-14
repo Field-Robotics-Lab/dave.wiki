@@ -58,7 +58,7 @@ roslaunch dave_demo_launch dave_bathymetry_demo.launch
 6. Run this command on a new terminal window
 ```bash
 # Assume that you are in the dave directory
-python3 gaebo/dave_gazebo_bathymetry_misc/merry_go_round.py
+python3 gazebo/dave_gazebo_bathymetry_misc/merry_go_round.py
 ```
 The `merry_go_round.py` script will move the vehicle in a circle. You may change the script parameter inside to modify center lat/lon, radius, depth, angular speed.
 
