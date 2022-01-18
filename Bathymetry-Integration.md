@@ -67,7 +67,8 @@ The details of the plugin settings are described at the end of the dave_bathymet
 ```
     <plugin name="bathy_dave_plugin" filename="libdave_bathymetry_world_plugin.so">
       <bathymetry interval_s="0.1">
-        <grid prefix="MontereyBay" priority="1" colmax="10" rowmax="10" anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
+        <grid prefix="MontereyBay" tiles_to_keep="1" priority="1" colmax="10" rowmax="10"
+              anchor_lon="-70.699" anchor_lat="41.509" spacing_lon="0.012" spacing_lat="0.010" />
       </bathymetry>
 ```
 
