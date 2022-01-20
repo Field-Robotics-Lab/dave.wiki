@@ -30,7 +30,17 @@ The plugin is defined at `.world` file and would require input settings used for
 
 0. The bathymetry plugin uses latitude and longitude coordinates to recognize which tiles to spawn and remove. To do so, it uses the GDAL library to convert in between UTM(epsg:4326; X/Y coordinates) coordinate system used in the simulation and WGS86(eps:3857, Latitude/Longitude) coordinates system.
 ```bash
+# For initial lat/lon spawning
 sudo apt-get install python3-gdal
+# For GPS Viewer
+# Install required python3 modules
+pip3 install google-api-python-client earthengine-api pyCrypto
+pip3 install earthengine-api --upgrade
+pip3 install folium
+
+# Authenticate google earth engine
+earthengine authenticate
+# It will give you a link where you can log in. This happens only once
 ```
 1. Download files for bathymetry demo and recompile to install
 ```bash
