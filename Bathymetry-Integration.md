@@ -19,10 +19,13 @@ A bathymetry integration plugin that automatically spawns and removes bathymetry
    - Overlaps for mission continuity
    - Relocate the vehicle to the designated initial latitude and longitude at the start
    - Use bathymetry tile dissected with depth-dependent texture
+   - GPS Viewer to see vehicle's whereabouts
 
 The plugin is defined at `.world` file and would require input settings used for preliminarily converted bathymetry data (prefix, spacings, number of columns/rows, anchored latitude/longitude). The bathymetry tile data is located at `dave/models/dave_bathymetry_models/`.Also, each robot will provide its locations with intervals defined at `urdf`. The plugin is also usable for multiple robots.
 
 [[/images/bathymetry_plugin_highlight.gif]]
+![image](https://user-images.githubusercontent.com/7955120/150381391-cc88f4be-12d4-4be2-bf8a-271faee41f01.png)
+
 
 ## Tutorial: How-to
 
@@ -72,7 +75,7 @@ python3 gazebo/dave_gazebo_bathymetry_misc/merry_go_round.py
 ```
 The `merry_go_round.py` script will move the vehicle in a circle. You may change the script parameter inside to modify center lat/lon, radius, depth, angular speed.
 
-### Plugin settings
+### Bathymetry Plugin settings
 The details of the plugin settings are described at the end of the dave_bathymetry_demo.world file
 ```
     <plugin name="bathy_dave_plugin" filename="libdave_bathymetry_world_plugin.so">
@@ -98,6 +101,43 @@ dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
       </plugin>
   </gazebo>
 ```
+
+### Initial positioning of the vehicle
+At `dave/examples/dave_demo_launch/launch/dave_bathymetry_demo.launch`
+```xml
+<arg name="bathymetry_prefix" value="MontereyBay"/>
+<arg name="robot_name" value="rexrov"/>
+<arg name="initial_latitude" value="36.805"/>
+<arg name="initial_longitude" value="-121.810"/>
+<arg name="initial_depth" value="-5"/>
+...
+...
+<!-- Set initial position using latitude and longitude (EPSG:4326) -->
+<include file="$(find set_init_latlon)/launch/set_init_latlon.launch">
+    <arg name="namespace" value="$(arg robot_name)"/>
+    <arg name="init_lat" value="$(arg initial_latitude)"/>
+    <arg name="init_lon" value="$(arg initial_longitude)"/>
+    <arg name="depth" value="$(arg initial_depth)"/>
+</include>
+```
+- `robot_name` : name of the vehicle model
+- `initial_latitude` : initial latitude [deg]
+- `initial_longitude` : initial longitude [deg]
+- `initial_depth` : initial depth [m]
+
+### GPS Viewer
+```xml
+<!-- GPS Viewer -->
+<include file="$(find gps_map_viewer)/launch/gps_map_viewer.launch">
+    <arg name="namespace" value="$(arg robot_name)"/>
+    <arg name="refresh_rate" value="1.0"/>
+    <arg name="save_html" value="True"/>
+</include>
+- `namespace` : name of the vehicle model
+- `refresh_rate` : refresh rate for GPS position marker update in the map
+- `save_html` : Save rendered data as HTML which will be saved at /tmp/GPSViewer_log.html
+- `default_zoom` : set initial zoom (range from 0 to 15, larger mean more zoom)
+- `meadianColorDepth` : The bathymetry tile is divided into two layers for coloring: shore and deepsea. This decies which depth to divide.
 
 # Importing more bathymetry data
 - The bathymetry data need to be converted to be imported using the plugin.
