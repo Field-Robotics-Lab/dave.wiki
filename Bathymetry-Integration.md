@@ -37,13 +37,7 @@ The plugin is defined at `.world` file and would require input settings used for
 sudo apt-get install python3-gdal
 # For GPS Viewer
 # Install required python3 modules
-pip3 install google-api-python-client earthengine-api pyCrypto
-pip3 install earthengine-api --upgrade
 pip3 install folium
-
-# Authenticate google earth engine
-earthengine authenticate
-# It will give you a link where you can log in. This happens only once
 ```
 1. Download files for bathymetry demo and recompile to install
 ```bash
@@ -137,7 +131,6 @@ At `dave/examples/dave_demo_launch/launch/dave_bathymetry_demo.launch`
 - `refresh_rate` : refresh rate for GPS position marker update in the map
 - `save_html` : Save rendered data as HTML which will be saved at /tmp/GPSViewer_log.html
 - `default_zoom` : set initial zoom (range from 0 to 15, larger mean more zoom)
-- `meadianColorDepth` : The bathymetry tile is divided into two layers for coloring: shore and deepsea. This decies which depth to divide.
 
 # Importing more bathymetry data
 - The bathymetry data need to be converted to be imported using the plugin.
