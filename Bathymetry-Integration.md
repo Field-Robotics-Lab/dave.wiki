@@ -39,7 +39,7 @@ sudo apt-get install python3-gdal
 pip3 install folium
 ```
 1. Download files for bathymetry demo and recompile to install
-# downloading a file from google drive became complicated. Install and use gdown. Or, use [this link](https://drive.google.com/file/d/1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A/view?usp=sharing)
+downloading a file from google drive became complicated. Install and use gdown. Or, use [this link](https://drive.google.com/file/d/1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A/view?usp=sharing)
 ```bash
 # Install gdown
 pip install gdown 
