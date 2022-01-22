@@ -39,12 +39,16 @@ sudo apt-get install python3-gdal
 pip3 install folium
 ```
 1. Download files for bathymetry demo and recompile to install
+# downloading a file from google drive became complicated. Install and use gdown. Or, use [this link](https://drive.google.com/file/d/1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A/view?usp=sharing)
 ```bash
-# downloading a file from google drive became compliated. Install and use gdown. Or, use [this link](https://drive.google.com/file/d/1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A/view?usp=sharing)
 # Install gdown
 pip install gdown 
 # Download demo files archive
 gdown --id 1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A
+```
+
+Then, move the file to appropriate location and extract
+```bash
 # Move downloaded file to dave directory
 mv Dave_Bathymetry_Demo.tar.gz ~/uuv_ws/src/dave
 cd ~/uuv_ws/src/dave
@@ -52,7 +56,7 @@ cd ~/uuv_ws/src/dave
 tar -xzvf Dave_Bathymetry_Demo.tar.gz
 # recompile
 cd ~/uuv_ws
-catkin_make
+catkin build
 ```
 2. Run gazebo with roslaunch command for bathy_dave launch file:
 ```bash
