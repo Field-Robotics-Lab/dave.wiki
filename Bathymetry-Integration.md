@@ -24,7 +24,7 @@ A bathymetry integration plugin that automatically spawns and removes bathymetry
 The plugin is defined at `.world` file and would require input settings used for preliminarily converted bathymetry data (prefix, spacings, number of columns/rows, anchored latitude/longitude). The bathymetry tile data is located at `dave/models/dave_bathymetry_models/`.Also, each robot will provide its locations with intervals defined at `urdf`. The plugin is also usable for multiple robots.
 
 [[/images/bathymetry_plugin_highlight.gif]]
-![image](https://user-images.githubusercontent.com/7955120/150381391-cc88f4be-12d4-4be2-bf8a-271faee41f01.png)
+![image](https://user-images.githubusercontent.com/7955120/150621384-d5e5fc90-917b-4432-bcb6-a8da55c925d8.png)
 
 
 ## Tutorial: How-to
@@ -71,7 +71,7 @@ roslaunch dave_demo_launch dave_bathymetry_demo.launch
 6. Run this command on a new terminal window
 ```bash
 # Assume that you are in the dave directory
-python3 gazebo/dave_gazebo_bathymetry_misc/merry_go_round.py
+python3 ~/uuv_ws/src/dave/gazebo/dave_gazebo_bathymetry_misc/merry_go_round.py
 ```
 The `merry_go_round.py` script will move the vehicle in a circle. You may change the script parameter inside to modify center lat/lon, radius, depth, angular speed.
 
