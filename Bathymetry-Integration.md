@@ -24,8 +24,7 @@ A bathymetry integration plugin that automatically spawns and removes bathymetry
 The plugin is defined at `.world` file and would require input settings used for preliminarily converted bathymetry data (prefix, spacings, number of columns/rows, anchored latitude/longitude). The bathymetry tile data is located at `dave/models/dave_bathymetry_models/`.Also, each robot will provide its locations with intervals defined at `urdf`. The plugin is also usable for multiple robots.
 
 [[/images/bathymetry_plugin_highlight.gif]]
-![image](https://user-images.githubusercontent.com/7955120/150621384-d5e5fc90-917b-4432-bcb6-a8da55c925d8.png)
-
+[[/images/GPSViewer.jpg]]
 
 ## Tutorial: How-to
 
@@ -129,7 +128,7 @@ At `dave/examples/dave_demo_launch/launch/dave_bathymetry_demo.launch`
 </include>
 - `namespace` : name of the vehicle model
 - `refresh_rate` : refresh rate for GPS position marker update in the map
-- `save_html` : Save rendered data as HTML which will be saved at /tmp/GPSViewer_log.html
+- `save_html` : Save GPS log as seen on the viewer as HTML which will be saved at `/tmp/GPSViewer_log.html` which you can open with a browser
 - `default_zoom` : set initial zoom (range from 0 to 15, larger mean more zoom)
 
 # Importing more bathymetry data
