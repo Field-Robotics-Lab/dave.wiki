@@ -37,7 +37,7 @@ The plugin is defined at `.world` file and would require input settings used for
    sudo apt-get install python3-gdal
    # For GPS Viewer
    # Install required python3 modules
-   pip3 install folium
+   pip3 install folium PyQtWebEngine pyqt5-tools
    ```
 1. Download files for bathymetry demo and recompile to install
 
