@@ -83,7 +83,7 @@ The `merry_go_round.py` script will move the vehicle in a circle. You may change
 
 ### Bathymetry Plugin settings
 The details of the plugin settings are described at the end of the dave_bathymetry_demo.world file
-```
+```xml
     <plugin name="bathy_dave_plugin" filename="libdave_bathymetry_world_plugin.so">
       <bathymetry interval_s="0.1">
         <grid prefix="MontereyBay" tiles_to_keep="1" priority="1" colmax="10" rowmax="10"
@@ -94,7 +94,7 @@ The details of the plugin settings are described at the end of the dave_bathymet
 
 Also, the update rate for the tiles is specified in each robot description.
 dave/urdf/robots/rexrov_description/urdf/rexrov_oberon7_bathymetry.xacro
-```
+```xml
   <gazebo>
       <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
         <robotNamespace>/$(arg namespace)</robotNamespace>
