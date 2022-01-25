@@ -83,7 +83,7 @@ Maneuvering the UUV and manipulator arm is accomplished using the joystick as wi
  
 # Limitations
 1. Since the plug model and link are explicitly specified within the plugin definition, only the plug will be compatible with a particular socket even if multiple plugs will technically "fit".
-3. To go from the `Fixed` to `Free` state, the force applied to the plug is computed as the sum of forces applied by all links that contain the name `finger_tips`.
+3. To go from the `Fixed` to `Free` state, the force applied to the plug is computed as the sum of forces applied to the plug link by all links that contain the name `finger_tips`.  This is required to correctly compute the disconnect force (the socket sensor plate only directly exerts force on the plug when it is pushed).
 
 # Future Improvements
 1. Incremental updates to improve realism and fidelity.
