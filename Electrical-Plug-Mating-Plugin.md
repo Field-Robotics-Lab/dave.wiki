@@ -72,21 +72,21 @@ URDF (Xacro) versions of the plugin are provided in the `plug_and_socket_descrip
 roslaunch dave_demo_launch dave_plug_and_socket_demo.launch
 ```
 
-Upon launch, a Gazebo instance is generated with a world containing a RexROV UUV (with manipulator arm), a plug resting on a static platform, and a simple socket platform with a socket on each vertical side and on the top:
+Upon launch, a Gazebo instance is generated with a world containing a RexROV UUV (with manipulator arm), a platform with 3 plug receptacles (1 female and 2 male), and two plugs (one male-to-female and one female-to-male) resting on a shelf attached to the platform:
 
 [[/images/plug_and_socket_launch.png|alt=plug_and_socket_demo_launch]]
 
-Maneuvering the UUV and manipulator arm is accomplished using the joystick as with the `dave_electrical_mate_demo.launch` example.  The plug can be joined to any of the five sockets:
+Maneuvering the UUV and manipulator arm is accomplished using the joystick as with the `dave_electrical_mate_demo.launch` example.  The female plug can be joined to either of the male receptacles, and the male plug can be joined to the female receptacle:
 
-[[/images/plug_and_socket_join.png|alt=plug_and_socket_demo_join]]
+[[/images/plug_and_socket_join.png|alt=pickup_female_to_male_plug]]
+[[/images/female_to_male_join.png|alt=female_to_male_join]]
  
 # Limitations
-1. Mating and unmating forces are treated as scalar values and are not vectorized.  That is, the mating force does not have to be directly towards the socket to lock the plug into place, and the unmating force does not have to be directly away from the socket to release.
-2. Since the plug model and link are explicitly specified within the plugin definition, only the plug will be compatible with a particular socket even if multiple plugs will technically "fit".
-3. To go from the `Fixed` to `Free` state, the force applied to the plug needs to come from a link that contains the name `finger_tips`. This is to make sure that if the manipulator arm is pushing the plug into the socket, and the socket is applying an equal an opposite force, that force does not accidentally unlatch the plug.
+1. Since the plug model and link are explicitly specified within the plugin definition, only the plug will be compatible with a particular socket even if multiple plugs will technically "fit".
+3. To go from the `Fixed` to `Free` state, the force applied to the plug is computed as the sum of forces applied by all links that contain the name `finger_tips`.
 
 # Future Improvements
-1. Incremental updates to improve realism and fidelity (e.g., vector mating and unmating forces).
+1. Incremental updates to improve realism and fidelity.
 2. Allow for multiple plugs to be used with a single socket when required.
 
 # Relevant links
