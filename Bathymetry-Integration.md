@@ -8,7 +8,9 @@
 * [Overview](#overview)
 * [Tutorial: How-to](#tutorial-how-to)
    * [Quickstart](#quickstart)
-   * [Plugin settings](#plugin-settings)
+   * [Bathymetry Plugin settings](#Bathymetry-plugin-settings)
+   * [Initial positioning of the vehicle](#Initial-positioning-of-the-vehicle)
+   * [GPS Viewer](#GPS-Viewer)
 * [For more bathymetry tiles](#importing-more-bathymetry-data)
 
 # Overview
@@ -137,6 +139,7 @@ At `dave/examples/dave_demo_launch/launch/dave_bathymetry_demo.launch`
     <arg name="refresh_rate" value="1.0"/>
     <arg name="save_html" value="True"/>
 </include>
+```
 - `namespace` : name of the vehicle model
 - `refresh_rate` : refresh rate for GPS position marker update in the map
 - `save_html` : Save GPS log as seen on the viewer as HTML which will be saved at `/tmp/GPSViewer_log.html` which you can open with a browser
