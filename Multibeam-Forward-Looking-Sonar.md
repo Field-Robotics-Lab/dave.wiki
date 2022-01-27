@@ -122,6 +122,9 @@ git checkout cuda-dev
 # Build and run docker image (This may take up to 30 min to finish at the first time)
 ./build.bash noetic
 ./run.bash -c noetic:latest
+
+# To open another terminal inside docker container,
+./join.bash noetic_runtime
 ```
 
 When docker environment is ready, clone multibeam forward-looking sonar repo and compile
