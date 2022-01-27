@@ -307,7 +307,17 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 - `ray skips`: Used to reduce calculation time to jump rays to calculate. Each beam's total number of rays is defined at the `height` parameter of the depth camera properties.
 - `sensor gain`: Used to specify sensor gain for better visualization.
 `plot scaler`: Used to scale the value on the bundled viewer window, which is plotted with ROS's `rqt_image_view` package.
-- `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval` as `SonarRawData_000001.csv`. You may use the [`scripts/plotRawData.m`](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m) to plot the figures at MATLAB.
+- `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval` as `SonarRawData_000001.csv`. Also, for the GPU Ray version, `SonarRawData_beam_angles.csv` is saved.
+   - Extracting CSV files out of docker container
+     - Use following `docker cp` command at another terminal window
+
+       ```bash
+       docker cp noetic_runtime:/tmp/SonarRawData_000001.csv .
+       docker cp noetic_runtime:/tmp/SonarRawData_beam_angles.csv .
+       ```
+
+   - Plotting scripts
+     - You may use the [`scripts/plotRawData_Raster_based.m` (for Raster version)](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData_Raster_based.m) and [`scripts/plotRawData_GPURay_based.m` (for GPU ray version)](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData_GPURay_based.m)to plot the figures using MATLAB.
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
 - `artificialVehicleVibration` Flag : if on, the gaussian noise values will change constantly as sparkling sonar image in the example gif on this wiki. The sparkling noise (continuous change of random noise values even when the sonar scene is static) does not occur in the real world unless the vehicle the sonar is attached is moved or the object in the scene is changed. These physical characteristics are exploited in some scenarios to recognize the changes in the scene by detecting those noise changes. In the plugin, the Gaussian noise value (the random noise value) is changed whenever the maximum distance of the objects in the scene is changed. This flag parameter changes the random values on every frame to imitate as if the vehicle is vibrating in position.
 ```xml
