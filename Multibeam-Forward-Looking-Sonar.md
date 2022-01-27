@@ -125,12 +125,42 @@ This plugin demands high computation costs. GPU parallelization is used with Nvi
 ### Option A. Use Docker
 The simplest way to pepare your machine with CUDA library would be to use Docker environment. Following commends include `-b cuda` which includes cuda library.
 ```
-git clone -b cuda https://github.com/Field-Robotics-Lab/dockwater.git
-cd dockwater
+# Uninstall rocker
+sudo apt-get remove python3-rocker
+sudo pip uninstall rocker
+
+# Clone rocker fork by woensug choi
+git clone git@github.com:woensug-choi/rocker.git
+cd rocker
+
+# Change to cuda-dev branch
+git checkout cuda-dev
+
+# install
+sudo pip install .
+
+# change dockwater to cuda-dev branch
+cd ~/uuv_ws/src/dockwater
+git checkout cuda-dev
+
+# Build and run docker image
 ./build.bash noetic
-./run.bash noetic:latest
+./run.bash -c noetic:latest
 ```
-When docker environment is ready, follow this link to compile : [Build Dave Environment](https://github.com/Field-Robotics-Lab/dave/wiki/Build-Dave-Environment)
+
+When docker environment is ready, clone multibeam forward looking sonar repo and compile
+
+```bash
+# Clone necessary repos for multibeam sonar
+cd ~/uuv_ws/src
+vcs import --skip-existing --input dave/extras/repos/multibeam_sim.repos .
+
+# Compile and run tutorial case
+cd ~/uuv_ws
+catkin build
+source ~/uuv_ws/devel/setup.bash
+roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam.launch
+```
 
 ### Option B. Install on the Host
 
