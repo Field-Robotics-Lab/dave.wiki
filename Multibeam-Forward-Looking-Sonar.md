@@ -1,5 +1,5 @@
 # Introduction
-Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous image-based methods](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description)). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model. Physical characteristics including time and angle ambiguities and speckle noise are considered. The time and angle ambiguity is a  function of the point spread function of the coherent imaging system (i.e.,  side lobes due to matched filtering and beamforming).   Speckle is the granular appearance of an image that is due to many interfering scatterers that are smaller than the resolution limit of the imaging system.
+Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous image-based methods](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description)). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model. Physical characteristics, including time and angle ambiguities and speckle noise, are considered. The time and angle ambiguity is a  function of the point spread function of the coherent imaging system (i.e.,  side lobes due to matched filtering and beamforming).   Speckle is the granular appearance of an image due to many interfering scatterers that are smaller than the resolution limit of the imaging system.
 
 - Features
    - Physical sonar beam/ray calculation with the point scattering model
@@ -52,26 +52,26 @@ Previous sonar sensor plugins were based on image processing realms by translati
 Sonar equations do not consider phase, reverberations between rays
 - **Source level (SL)** : predefined by sonar specification
 - **Transmission Loss (TL)** : path,  absorption coefficient with ocean (temp, depth)
-  Currently, typical 0.0354 dB/m constant used, with straight-line path (=distance)
-- **Noise Level (NL)** : Ocean dependent, (maybe some statistics models exists). Currently, Gaussian noise used.
+  Currently, a typical 0.0354 dB/m constant used, with a straight-line path (=distance)
+- **Noise Level (NL)** : Ocean dependent, (maybe some statistics models exists). Currently, Gaussian noise is used.
 - **Directivity index (DI)** : Sonar transducer specification
-  For our purpose, having sonar resolution from the catalogue provides enough information considering typical characteristics of far-field directivity. Currently, half power width of sinc function used..
+  For our purpose, having sonar resolution from the catalogue provides enough information considering typical characteristics of far-field directivity. Currently, half-power width of sinc function is used..
 - **Target strength (TS)** : Object material, incident angle dependent. Currently, 1E-4 reflectivity constant used.
 
 ### Higher fidelity acoustics characteristics
-- **Phase, reverberations (Implemented)** : For high frequency, phase overlaps and reverberations of reflected signals would be important  which is the case for the sonars (currently, operation frequency 900 kHz).
+- **Phase, reverberations (Implemented)**: For high frequency, phase overlaps and reverberations of reflected signals would be crucial, which is the case for the sonars (currently, operation frequency 900 kHz).
 - **Transmission paths** : Transmission paths are not straight-line (=distance). The bellhop model can be discussed. This can matter in far-field searching/mission planning.
-- **Target strength, Surface/Bottom loss** : Material, incident angle dependent target strength can be used for different objects. Obtainig correct coefficients is difficult requring calculation of reflection/transmission between layers.
+- **Target strength, Surface/Bottom loss**: Material, incident angle dependent target strength can be used for different objects. Obtaining correct coefficients is complicated, requiring the calculation of reflection/transmission between layers.
 
 ### Plugin diagram
 [[/images/multibeam_sonar_plugin_diagram.png|alt=diagram]]
 
 ## Related works
-Work has been published describing the development of a sonar simulation model. Two of these have developed their models into supporting robotics framework.
+Work has been published describing the development of a sonar simulation model. Two of these have developed their models into supporting robotics frameworks.
 
-In [Demarco, 2015](https://ieeexplore.ieee.org/document/7404349)  a Gazebo sonar sensor model is developed using ray tracing. The Gazebo ray-tracing functionality generates a 3D point cloud which is transformed into a sonar image. On inspection, the acoustic properties were either hard-coded or commented out and did not include speckle noise simulation.
+In [Demarco, 2015](https://ieeexplore.ieee.org/document/7404349), a Gazebo sonar sensor model is developed using ray tracing. The Gazebo ray-tracing functionality generates a 3D point cloud transformed into a sonar image. On inspection, the acoustic properties were either hard-coded or commented out and did not include speckle-noise simulation.
 
-In [Cirqueira, 2017](https://www.sciencedirect.com/science/article/abs/pii/S0097849317301371), a GPU-based sonar simulator is developed using rasterization. They model two types of sonar: mechanically scanned imaging sonar (MSIS) and FLS. The acoustics features provided in their model are accurate and representative of sound propagation. The sonar sensor model is modeled using a virtual camera and utilizes the following three parameters to render the camera as sonar: pulse distance, echo intensity, and field-of-view. Physical tests were also conducted to compare the simulation results with the physical imaging sonar.
+In [Cirqueira, 2017](https://www.sciencedirect.com/science/article/abs/pii/S0097849317301371), a GPU-based sonar simulator is developed using rasterization. The model has two types of sonar: mechanically scanned imaging sonar (MSIS) and FLS. The acoustics features provided in their model are accurate and representative of sound propagation. The sonar sensor model is modelled using a virtual camera and utilizes the following three parameters to render the camera as sonar: pulse distance, echo intensity, and field-of-view. Physical tests were also conducted to compare the simulation results with the physical imaging sonar.
 
 [[/images/multibeam_sonar_comparisons.png|alt=comparisons]]
 
@@ -99,7 +99,7 @@ The model is based on a ray-based spatial discretization of the model facets, be
 # Installation
 
 ## Option A. Use Docker
-The simplest way to pepare your machine with CUDA library would be to use Docker environment. Following commends include `-b cuda` which includes cuda library.
+The simplest way to prepare your machine with the CUDA library would be to use the Docker environment. Following commands include `-b cuda`, which provides the Cuda library.
 ```
 # Uninstall rocker
 sudo apt-get remove python3-rocker
@@ -119,7 +119,7 @@ sudo pip install .
 cd ~/uuv_ws/src/dockwater
 git checkout cuda-dev
 
-# Build and run docker image
+# Build and run docker image (This may take up to 30 min to finish at the first time)
 ./build.bash noetic
 ./run.bash -c noetic:latest
 ```
@@ -141,9 +141,9 @@ roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam.launch
 ## Option B. Install on the Host
 
 ### CUDA Library Installation
-This plugin demands high computation costs. GPU parallelization is used with Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
+This plugin demands high computation costs. GPU parallelization is used with the Nvidia CUDA Library. A discrete NVIDIA Graphics card is required.
 
-* The simplest way to install CUDA support on Ubuntu 20 is:
+* The most straightforward way to install CUDA support on Ubuntu 20 is:
     ```
     sudo apt update
     sudo apt install nvidia-cuda-toolkit
@@ -152,10 +152,10 @@ This plugin demands high computation costs. GPU parallelization is used with Nvi
     * If you prefer to install the latest version directly from the CUDA repository, instructions are available here: https://linuxconfig.org/how-to-install-cuda-on-ubuntu-20-04-focal-fossa-linux
 
 **Install Cuda**. Install CUDA 11.1 on the host machine (Recommended installation method is to use local run file [download link](https://developer.nvidia.com/cuda-11.1.1-download-archive?target_os=Linux&target_arch=x86_64&target_distro=Ubuntu&target_version=1804&target_type=runfilelocal)
-If you find conflicting nvidia driver, remove previous driver and reinstall using downloaded run file)
-This installation file will install both CUDA 11.1 and the NVIDIA graphics driver 455.32 which is best compatible with CUDA 11.1
+If you find a conflicting Nvidia driver, remove the previous driver and reinstall using a downloaded run file)
+This installation file will install both CUDA 11.1 and the NVIDIA graphics driver 455.32, which is best compatible with CUDA 11.1
 
-If you have already dealt with NVIDIA graphics driver at Ubuntu Software&Updates/Additional drivers  to use prepriotary drivers, revert it back to use 'Using X.Org X server' to avoid 'The driver already installed, remove beforehand' kind of msg when you run the installation file.
+If you have already dealt with NVIDIA graphics driver at Ubuntu Software&Updates/Additional drivers to use proprietary drivers, revert it to use 'Using X.Org X server' to avoid 'The driver already installed, remove beforehand' kind of msg when you run the installation file.
 
 ```bash
 # Remove nvidia drivers
@@ -171,7 +171,7 @@ sudo reboot
 # wget https://developer.download.nvidia.com/compute/cuda/11.1.1/local_installers/cuda_11.1.1_455.32.00_linux.run
 sudo sh cuda_11.1.1_455.32.00_linux.run
 ```
-Once you are done, you will see something like following msg with `nvidia-smi` command
+Once you are done, you will see something like the following msg with the `nvidia-smi` command.
 ```
 +-----------------------------------------------------------------------------+
 | NVIDIA-SMI 455.32.00    Driver Version: 455.32.00    CUDA Version: 11.1     |
@@ -194,8 +194,8 @@ Once you are done, you will see something like following msg with `nvidia-smi` c
 +-----------------------------------------------------------------------------+
 
 ```
-Final step is to add paths to the cuda excutables and libraries,
-add these lines to `.bashrc` to include them. You may resource it by `source ~/.bshrc`
+The final step is to add paths to the Cuda executables and libraries.
+Add these lines to `.bashrc` to include them. You may resource it by `source ~/.bshrc`
 ```
 export PATH=/usr/local/cuda/bin${PATH:+:${PATH}}$
 export LD_LIBRARY_PATH=/usr/local/cuda/lib64${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
@@ -236,9 +236,9 @@ roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_m450_nps_multibeam.launch
 roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
 ```
 
-if you see some errors, after CUDA and NVIDIA driver installation, try running `catkin_make` several times.
+If you see some errors after CUDA and NVIDIA driver installation, try running `catkin_make` several times.
 
-When closing the simulation with `ctrl+c` command, it often hangs waiting for the Gazebo window to terminate. You can force close it using `pkill gzclient && pkill gzserver` command at the another terminal window.
+When closing the simulation with the `ctrl+c` command, it often hangs waiting for the Gazebo window to terminate. You can force close it using the `pkill gzclient && pkill gzserver` command at another terminal window.
 
 ### Video clip
 - [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
@@ -256,9 +256,9 @@ When closing the simulation with `ctrl+c` command, it often hangs waiting for th
 
 ## Gazebo Coordinate Frames
 
-The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as a rotation around a **downward-pointing** axis, such that negative bearings are to port of forward, and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).   
+The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as a rotation around a **downward-pointing** axis, such that negative bearings are to port of forward and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).   
 
-The plugin will use the Gazebo frame name as the `frame_id` in the ROS message.  For the sonar data to re-project correctly into 3D space, it **must** be attached to an X-Forward, Y-Starboard, Z-Down frame in Gazebo.
+The plugin will use the Gazebo frame name as the `frame_id` in the ROS message. For the sonar data to re-project correctly into 3D space, it **must** be attached to an X-Forward, Y-Starboard, Z-Down frame in Gazebo.
 
 ## Configuration
 Parameters for the sonar is configured at each `model.sdf` file.
@@ -285,7 +285,7 @@ Viewport of the sonar is defined using depth camera parameters configuration inc
   <height>224</height>
 </image>
 ```
-  - Here, the `<height>` is set to define as if 40 deg which is approximately two times that of the spec sheet. The correct vertical FOV is defined at `<verticalFOV>` below.
+  - Here, the `<height>` is set to define as if 40 deg, which is approximately two times that of the spec sheet. The correct vertical FOV is defined at `<verticalFOV>` below.
 
 ### [Sonar properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#sonar-properties)
 Parameters for sonar calculation are defined also at the `model.sdf` file including Sonar Freq, Bandwidth, Soundspeed, Source Level.
@@ -300,10 +300,10 @@ Parameters for sonar calculation are defined also at the `model.sdf` file includ
 
 ### [Plugin properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#plugin-properties)
 Calculation settings including Ray skips, Max distance, writeLog/interval, DebugFlag, Publishing topic names can be changed.
-- `maxDistance`: Defines max distance of the targets which also defines the length of the signal for each beam. Ideally, it should match with the `clip` parameter of the depth camera properties.
-- `ray skips`: Used to reduce calculation time to jump rays to calculate. A total number of rays for each beam is defined at the `height` parameter of the depth camera properties.
+- `maxDistance`: Defines max distance of the targets, which also defines the length of the signal for each beam. Ideally, it should match the `clip` parameter of the depth camera properties.
+- `ray skips`: Used to reduce calculation time to jump rays to calculate. Each beam's total number of rays is defined at the `height` parameter of the depth camera properties.
 - `sensor gain`: Used to specify sensor gain for better visualization.
-- `plot scaler`: Used to scale the value on the bundled viewer window which is plotted with `rqt_image_view` package of ROS.
+`plot scaler`: Used to scale the value on the bundled viewer window, which is plotted with ROS's `rqt_image_view` package.
 - `writeLog` Flag : if on, raw data is saved as `csv` file at `/tmp/` with the rate of `writeFrameInterval` as `SonarRawData_000001.csv`. You may use the [`scripts/plotRawData.m`](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m) to plot the figures at MATLAB.
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
 - `artificialVehicleVibration` Flag : if on, the gaussian noise values will change constantly as sparkling sonar image in the example gif on this wiki. The sparkling noise (continuous change of random noise values even when the sonar scene is static) does not occur in the real world unless the vehicle the sonar is attached is moved or the object in the scene is changed. These physical characteristics are exploited in some scenarios to recognize the changes in the scene by detecting those noise changes. In the plugin, the Gaussian noise value (the random noise value) is changed whenever the maximum distance of the objects in the scene is changed. This flag parameter changes the random values on every frame to imitate as if the vehicle is vibrating in position.
@@ -330,7 +330,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 ```
 
 ## Variational Reflectivity
-Although high fidelity target strength is beyond reach for simple implementation, a user can give different surface reflectivity on the scene's objects.
+Although high fidelity target strength is beyond reach for simple implementation, users can give different surface reflectivity on the scene's objects.
 
 * Note
   - Variational reflectivity can slow down the refresh rate significantly.
@@ -351,7 +351,7 @@ Although high fidelity target strength is beyond reach for simple implementation
       cylinder_target1,0.005
       cylinder_target2,0.001
       ```
-  - `cv::Mat this->reflectivityImage` is calculated if the scene is changed (it detects the change by comparing the maximum depth value of the depth camera with the previous scene. If the value is stabled (if equal for 3 consecutive frames, the calculation is performed once)
+  - `cv::Mat this->reflectivityImage` is calculated if the scene is changed (it detects the change by comparing the maximum depth value of the depth camera with the previous scene. If the value is stabled (if equal for three consecutive frames, the calculation is performed once)
   - The `reflectivityImage` OpenCV matrix is then transferred to GPU memory and used for sonar calculation
 
 #### Results
@@ -393,7 +393,7 @@ The final output of the sonar image is sent in two types.
   - The data is generated using OpenCV's `CV_16UC1` format and changed into msg format using `MONO16` format
 - Topic name `sonar_image_raw`
   - This is a msg matched with [UW APL's SonarImage.msg](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg).
-  - The data is in `uint8`
+  - The data is in `uint8`.
 
 ## Benchmarks
 ### Computation time benchmark
