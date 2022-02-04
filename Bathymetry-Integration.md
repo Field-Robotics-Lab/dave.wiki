@@ -43,13 +43,13 @@ The plugin is defined at `.world` file and would require input settings used for
    ```
 1. Download files for bathymetry demo and recompile to install
 
-   downloading a file from google drive became complicated. Install and use gdown. Or, use [this link](https://drive.google.com/file/d/1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A/view?usp=sharing)
+   downloading a file from google drive became complicated. Use the long line command below. Or, use [this link](https://drive.google.com/file/d/1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A/view?usp=sharing)
 
    ```bash
-   # Install gdown
-   pip install gdown 
+   # Install wget
+   sudo apt-get install wget 
    # Download demo files archive
-   gdown --id 1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A
+   wget --load-cookies /tmp/cookies.txt "https://docs.google.com/uc?export=download&confirm=$(wget --quiet --save-cookies /tmp/cookies.txt --keep-session-cookies --no-check-certificate 'https://docs.google.com/uc?export=download&id=1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A' -O- | sed -rn 's/.*confirm=([0-9A-Za-z_]+).*/\1\n/p')&id=1lOqG5cdf5NEHnxsqKyEWNgQ0Ugk6u80A" -O Dave_Bathymetry_Demo.tar.gz && rm -rf /tmp/cookies.txt
    ```
 
    Then, move the file to appropriate location and extract
