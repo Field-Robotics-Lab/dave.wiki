@@ -1,7 +1,7 @@
-This document describes examples of simple implementations of bottom occlusion due to silt and object occlusion due to marine growth.  Both examples are implemented by manipulating visual elements of the the model's SDF (or URDF) links.
+This document describes implementations of bottom occlusion due to silt and object occlusion due to marine growth.  Simple examples are implemented by manipulating visual elements of the the model's SDF (or URDF) links.  The bottom occlusion example is extended to simulate damping effects on object motion caused by partial submergence in a viscous medium.
 
 #### Demo Overview
-Both bottom and object occlusion can be observed by using the following command:
+Visual bottom and object occlusion can be observed by using the following command:
 
 ```
 roslaunch dave_demo_launch dave_simple_occlusion_demo.launch
@@ -13,7 +13,7 @@ Because the occlusion effect is achieved by manipulating visual SDF elements, on
 
 #### Bottom occlusion: 
 
-Upon launching the simulation, the "grabbable bar" and RexRov vehicle will be situation as depicted in the following image:
+Upon launching the simulation, the "grabbable bar" and RexRov vehicle will be situated as depicted in the following image:
 
 [[/images/bottom_occlusion.png]]
 
@@ -72,3 +72,41 @@ Unlike terrain, occlusion cannot be implemented on models such as this one with 
 ```
 
 The scale for this particular model is 1.1 in all three axes.  The collision model is approximately 1.3 meters in length, 0.75 meters in width, and 0.3 meters high, so the depth of the occlusion varies (uniform occlusion requires varying the scale of the visual model with each axis). In general, the amount of scaling required to achieve a specific depth of occlusion using this technique will vary with the size of the model (i.e., larger models will achieve the same depth of occlusion with smaller visual scale increases than smaller models).
+
+#### Demo Overview
+
+Start the demo for bottom occlusion with damping via the following command:
+
+```
+roslaunch dave_demo_launch dave_mud_demo.launch
+```
+
+The command will launch a world similar to the basic occlusion demo, and the vehicle can be controlled in the same manner.  A paddle-shaped object is available for manipulation, and a “mud pit” has been added around the spawned models.  Grasp the object and move the vehicle around the area, observing the difference in motion when the paddle is partially submerged in the mud vs. moving unobstructed through the water, as seen in the video below.
+
+In order to make the effects of the mud pit easier to observe, this demonstration includes exaggerated features: the offset between the solid bottom and the occluded layer is increased to 0.5 meter, the object for manipulation has a large surface area, and a high damping coefficient is selected.  A visual element has been added as well.
+
+As with the purely visual occlusion, we create a new model from the seafloor mesh.  In this demo, the model is given depth to improve its appearance, and its spatial extent is a small portion of the overall seafloor.  Limiting the size of the mud pit improves simulation performance.  It also makes it possible to simulate different bottom materials, with different damping coefficients in each section.
+
+The model must contain a collision element in order to calculate its interactions with other objects, but the two models must be able to occupy the same space.  This is accomplished by including ` <collide_without_contact>true</collide_without_contact>` in the collision element of the sdf.  A visual element is optional.
+
+The motion damping is implemented via the gazebo_mud plugin, which creates a temporary artificial joint between the mud object and all links which are tagged to interact with the mud, and a contact sensor.  
+
+```      
+<link name="link">
+   …
+  <sensor name="mud_contact" type="contact">
+    <always_on>true</always_on>
+    <update_rate>1000</update_rate>
+    <contact>
+      <collision>collision</collision>
+    </contact>
+  </sensor>
+</link>
+<plugin name="gazebo_mud" filename="libMudPlugin.so">
+  <contact_sensor_name>link/mud_contact</contact_sensor_name>
+  <stiffness>0.0</stiffness>
+  <damping>20.0</damping>
+  <link_name>mud_anchor::drag_anchor</link_name>
+</plugin>
+``` 
+Because this implementation uses the <collision> element, unlike the simpler visual method above, sensors that use collision checking will react to the new surface.  If this is not the desired behavior, it is possible to filter collisions using <collide_without_contacts_bitmask>.
