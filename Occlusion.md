@@ -118,4 +118,4 @@ The motion damping is implemented via the gazebo_mud plugin, which creates a tem
   <link_name>mud_anchor::drag_anchor</link_name>
 </plugin>
 ``` 
-Because this implementation uses the <collision> element, unlike the simpler visual method above, sensors that use collision checking will react to the new surface.  If this is not the desired behavior, it is possible to filter collisions using `<collide_without_contact_bitmask>`.
+Because this implementation uses the `<collision>` element, unlike the simpler visual method above, sensors that use collision checking will react to the new surface.  If this is not the desired behavior, it is possible to filter collisions using `<collide_without_contact_bitmask>`.
