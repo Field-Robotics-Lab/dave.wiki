@@ -117,4 +117,4 @@ Maneuvering the UUV and manipulator arm is accomplished using the joystick as wi
 
 # Relevant links
 Initial implementation Pull Request can be found [here](https://github.com/Field-Robotics-Lab/dave/pull/40).
-Updated capability Pull Requests can be found [here](https://github.com/Field-Robotics-Lab/dave/pull/161) and [here]{https://github.com/Field-Robotics-Lab/dave/pull/189}.
+Updated capability Pull Requests can be found [here](https://github.com/Field-Robotics-Lab/dave/pull/161) and [here](https://github.com/Field-Robotics-Lab/dave/pull/189).
