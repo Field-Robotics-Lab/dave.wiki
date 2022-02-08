@@ -79,15 +79,25 @@ Applied force is only published during plug insertion when the plug is in contac
 Plugin parameters can be adjusted by including the following SDF plugin elements (default values in parentheses):
 
 **sensorPlateName**:  string name of the sensor plate link that will apply force to the plug during insertion (default: "sensor_plate")
+
 **socketTubeLink**:  string name of the receptacle into or onto which the plug is to be inserted (default:  "socket")
+
 **plugModel**:  string name of the plug model that will be inserted into or onto the receptacle (default: "plug")
+
 **plugLink**:  string name of the plug model link to which force is to be applied during insertion and extraction (default: "plug")
+
 **gripperLinkSubstring**:  substring that will be contained in all gripper links that will apply force to the plug during extraction (default:  "finger_tip")
+
 **rollAlignmentTolerance**:  alignment tolerance (radians) around the receptacle link's X axis for creation of the temporary joint (default: 0.15)
+
 **pitchAlignmentTolerance**:  alignment tolerance (radians) around the receptacle link's Y axis (i.e., elevation) for creation of the temporary joint (default: 0.15)
+
 **yawAlignmentTolerance**:  alignment tolerance (radians) around the receptacle link's Z axis (i.e., azimuth) for creation of the temporary joint (default: 0.15)
+
 **matingForce**:  applied force (Newtons) that must be applied by the sensor plate link to the plug link for the temporary joint to be locked during insertion (default:  50.0)
+
 **unmatingForce**:  applied force (Newtons) that  must be applied by the gripper links to the plug link for the temporary joint to be unlocked and destroyed during extraction (default:  90.0)
+
 **linkForceTopic**:  ROS topic name to which applied force messages (`geometry_msgs/Vector3Stamped`) will be published during insertion and extraction (default:  "<plug link name>/appliedForce")
 
 # URDF Models and Demo
