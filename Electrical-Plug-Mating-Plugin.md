@@ -64,6 +64,32 @@ Upon transitioning to the fixed state, the limits of the prismatic joint are set
 
 A timer is utilized to prevent the plugin from immediately transitioning back to the joined state (after unmating, the plug will be within the alignment and range tolerances).
 
+## ROS Messages
+A ROS `geometry_msgs/Vector3Stamped` message is used to publish the force being applied to the plug link during insertion and extraction.  By default, the message is published to a `/<plug link name>/appliedForce` topic (e.g., `\m_to_f_plug\appliedForce` in the demo). The applied force associated with the demo described here can be plotted with the following command:
+
+```
+rqt_plot /m_to_f_plug/appliedForce/vector
+```
+
+Applied force is only published during plug insertion when the plug is in contact with the sensor plate and during extraction when the grasper joints are in contact with the plug.  Force is calculated in the plug link frame as the force applied to the plug link by the sensor plate link (insertion) or grasper links (extraction).  Forces applied along all three axes is provided in the message, but only force applied along the X axis is utilized to determine when to lock (insertion) or unlock (extraction) the temporary joint.  The following image provides an example plot of the applied force during extraction.
+
+ [[/images/electrical_mating_link_force_plot.png|alt=electrical_mating_link_force_plot]]
+
+## Plugin Parameters
+Plugin parameters can be adjusted by including the following SDF plugin elements (default values in parentheses):
+
+**sensorPlateName**:  string name of the sensor plate link that will apply force to the plug during insertion (default: "sensor_plate")
+**socketTubeLink**:  string name of the receptacle into or onto which the plug is to be inserted (default:  "socket")
+**plugModel**:  string name of the plug model that will be inserted into or onto the receptacle (default: "plug")
+**plugLink**:  string name of the plug model link to which force is to be applied during insertion and extraction (default: "plug")
+**gripperLinkSubstring**:  substring that will be contained in all gripper links that will apply force to the plug during extraction (default:  "finger_tip")
+**rollAlignmentTolerance**:  alignment tolerance (radians) around the receptacle link's X axis for creation of the temporary joint (default: 0.15)
+**pitchAlignmentTolerance**:  alignment tolerance (radians) around the receptacle link's Y axis (i.e., elevation) for creation of the temporary joint (default: 0.15)
+**yawAlignmentTolerance**:  alignment tolerance (radians) around the receptacle link's Z axis (i.e., azimuth) for creation of the temporary joint (default: 0.15)
+**matingForce**:  applied force (Newtons) that must be applied by the sensor plate link to the plug link for the temporary joint to be locked during insertion (default:  50.0)
+**unmatingForce**:  applied force (Newtons) that  must be applied by the gripper links to the plug link for the temporary joint to be unlocked and destroyed during extraction (default:  90.0)
+**linkForceTopic**:  ROS topic name to which applied force messages (`geometry_msgs/Vector3Stamped`) will be published during insertion and extraction (default:  "<plug link name>/appliedForce")
+
 # URDF Models and Demo
 
 URDF (Xacro) versions of the plugin are provided in the `plug_and_socket_description` package to facilitate the utilization of the plugin with arbitrary models.  The URDF macros are incorporated into the following demo:
@@ -83,7 +109,7 @@ Maneuvering the UUV and manipulator arm is accomplished using the joystick as wi
  
 # Limitations
 1. Since the plug model and link are explicitly specified within the plugin definition, only the plug will be compatible with a particular socket even if multiple plugs will technically "fit".
-3. To go from the `Fixed` to `Free` state, the force applied to the plug is computed as the sum of forces applied to the plug link by all links that contain the name `finger_tips`.  This is required to correctly compute the disconnect force (the socket sensor plate only directly exerts force on the plug when it is pushed).
+2. To go from the `Fixed` to `Free` state, the force applied to the plug is computed as the sum of forces applied to the plug link by all links that contain the string "finger_tips" (or an SDF-specified string).  This is required to correctly compute the disconnect force (the socket sensor plate only directly exerts force on the plug when it is pushed), but it means that only one gripper will work correctly with each plugin instance.
 
 # Future Improvements
 1. Incremental updates to improve realism and fidelity.
