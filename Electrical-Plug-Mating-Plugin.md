@@ -10,7 +10,7 @@ You will need a joystick to perform the actual mission. See [this page](https://
 # Motivation and Possibilities
 Users can program an autonomous mission where the UUV is tasked with grabbing the electrical plug and connecting it to the socket.  The mating and demating are dependent on the forces between the plug and the socket and  their relative alignments to each other.
 
-# Getting Started
+# Getting Started (dave_demo_launch/dave_electrical_mate.launch)
 The `plug_and_socket_plugin` plugin can be found in the `dave_gazebo_model_plugins` package. The `socket_box` model located in the `dave_object_models` package incorporates the plugin and is incorporated into the following demo:
 
 ```
@@ -90,7 +90,7 @@ Plugin parameters can be adjusted by including the following SDF plugin elements
 * **unmatingForce**:  applied force (Newtons) that  must be applied by the gripper links to the plug link for the temporary joint to be unlocked and destroyed during extraction (default:  90.0)
 * **linkForceTopic**:  ROS topic name to which applied force messages (`geometry_msgs/Vector3Stamped`) will be published during insertion and extraction (default:  "<plug link name>/appliedForce")
 
-# URDF Models and Demo (dave_plug_and_socket_demo.launch)
+# URDF Models and Demo (dave_demo_launch/dave_plug_and_socket_demo.launch)
 
 URDF (Xacro) versions of the plugin are provided in the `plug_and_socket_description` package to facilitate the utilization of the plugin with arbitrary models.  The URDF macros are incorporated into the following demo:
 
