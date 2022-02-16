@@ -90,7 +90,7 @@ Plugin parameters can be adjusted by including the following SDF plugin elements
 * **unmatingForce**:  applied force (Newtons) that  must be applied by the gripper links to the plug link for the temporary joint to be unlocked and destroyed during extraction (default:  90.0)
 * **linkForceTopic**:  ROS topic name to which applied force messages (`geometry_msgs/Vector3Stamped`) will be published during insertion and extraction (default:  "<plug link name>/appliedForce")
 
-# URDF Models and Demo
+# URDF Models and Demo (dave_plug_and_socket_demo.launch)
 
 URDF (Xacro) versions of the plugin are provided in the `plug_and_socket_description` package to facilitate the utilization of the plugin with arbitrary models.  The URDF macros are incorporated into the following demo:
 
