@@ -99,11 +99,11 @@ The model is based on a ray-based spatial discretization of the model facets, be
 # Installation
 
 ## Option A. Use Docker
-The simplest way to prepare your machine with the CUDA library would be to use the Docker environment. Following commands include `-b cuda`, which provides the Cuda library.
+The simplest way to prepare your machine with the CUDA library would be to use the Docker environment. Following commands include `-c`, which provides the Cuda library.
 ```
 # Uninstall rocker
 sudo apt-get remove python3-rocker
-sudo pip uninstall rocker
+sudo python3 -m pip uninstall rocker
 
 # Clone rocker fork by woensug choi
 git clone git@github.com:woensug-choi/rocker.git
@@ -113,10 +113,11 @@ cd rocker
 git checkout cuda-dev
 
 # install
-sudo pip install .
+sudo python3 -m pip install .
 
-# change dockwater to cuda-dev branch
-cd ~/uuv_ws/src/dockwater
+# clone dockwater and change to cuda-dev branch
+git clone git@github.com:Field-Robotics-Lab/dockwater.git
+cd dockwater
 git checkout cuda-dev
 
 # Build and run docker image (This may take up to 30 min to finish at the first time)

@@ -9,7 +9,7 @@ Once you've installed the dependencies, you can build your Docker development en
 git clone https://github.com/Field-Robotics-Lab/dockwater.git
 cd dockwater
 ./build.bash noetic
-./run.bash noetic:latest
+./run.bash dockwater:noetic
 ```
 If the above is successful, you should end up with a command prompt opened into the Docker container. Your user information will be the same and your home directory will be mounted and accessible within the container.
 
