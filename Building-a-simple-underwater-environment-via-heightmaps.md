@@ -28,7 +28,8 @@ Center      (  25.3541667,  36.4083333)
 Band 1 Block=1424x1 Type=Float32, ColorInterp=Gray
   NoData Value=-32768
 ```
-What we have created is a rectangular image with equally spaced pixels.  We will use this file size to rescale the heightmap on import.
+What we have created is a rectangular image with equally spaced pixels.  We will use this file size to resize the heightmap on import and to choose our dimensions for the next step.
+
 Finding the right scale for the data is important - if we oversample, we end up with a pixelated look (think MineCraft).  If we undersample, we aren't taking full advantage of the richness of the input data.
 
 The original Santorini dataset contains roughly one million data points, covering an area of 60 square km.  If the points were evenly distributed, this would give an approximate resolution of 60 meters.  
