@@ -47,6 +47,9 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
     * [Dave Glider Models](Glider-Models): Underwater and wave glider model examples.
     * [UUV Simulator Models](uuv_sim_vehicles): ROV and AUV models from UUV Simulator project.
 
+## Bathymetry Models
+* [Bathymetry Models](Bathymetry-Models): Underwater heightmap included in the repository.
+
 ## Perception and Sensing
 
 * [Multibeam Forward Looking Sonar](Multibeam-Forward-Looking-Sonar)
