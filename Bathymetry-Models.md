@@ -93,7 +93,7 @@ roslaunch dave_demo_launch dave_Axial_Seamount_demo.launch
 - Tiles to keep on the scene  = 3 tiles
 - **GIF animation (click image to see the animated GIF)**
 
-[[images/axial_seamount_tile.gif |Tiled version of the Axial Seamount. ]]
+[[images/Axial_seamount_tile.gif |Tiled version of the Axial Seamount. ]]
 
 
 
