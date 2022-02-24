@@ -72,7 +72,7 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 
 * [Ocean Current Models](Ocean-Current):  A plugin for constant/stratified ocean current with Gauss-Markov model definitions.
 * [Bathymetry generation and auto spawning](Bathymetry-Integration): A plugin that automatically spawns and removes bathymetry grids converted preliminarily from NOAA data.
-* [Simple Occlusion](Occlusion): A simple example of bottom occlusion due to silt or object occlusion due to marine growth.
+* [Occlusion](Occlusion): An example of bottom occlusion due to silt or object occlusion due to marine growth.
 
 ## Navigation system design
 * [Terrain Aided Navigation (TAN) Senarios](Terrain-Aided-Navigation-(TAN)-Senarios)
