@@ -52,6 +52,7 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 ### Bathymetry Models
 
 * [Bathymetry Models](Bathymetry-Models): Underwater heightmap included in the repository.
+* [Building a simple underwater environment via heightmaps](Building-a-simple-underwater-environment-via-heightmaps): How to build your own bathymetry.
 
 ### Object Models
 
