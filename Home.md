@@ -76,6 +76,7 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 * [Manipulation force feedback](Manipulator-Force-Feedback): First implementation of joint-based force feedback to enhance perception. 
 * [[Swapping-out-the-Oberon7-arm-with-another-manipulator]]: Tutorial demonstrating how to swap out the oberon7 arm for another custom made arm.
 * [Retrieving a bar from the seafloor](Teleop-Bar-Retrieval): Coordinated telecoperation of vehicle and manipulator.
+* [Bimanual Manipulation Example](Bimanual-Manipulation-Setup-and-Examples): Equipping the RexROV with dual Oberon7s.
 
 ## Ocean Environmental Models
 
