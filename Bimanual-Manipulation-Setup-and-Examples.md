@@ -20,7 +20,6 @@ roslaunch oberon7_moveit_config oberon7_multi_planning_execution.launch
 | | |
 :-----------:|:-----------:
 <img src="https://user-images.githubusercontent.com/8268930/154535219-23ec0f52-8197-43b8-9cb0-76baf48d3ce0.png" height="250" width="400"/> | <img src="https://user-images.githubusercontent.com/8268930/154535236-ececfd58-18db-4c67-8210-6fdefacbe407.png" width="400" height="250"/>
-<img src="https://user-images.githubusercontent.com/8268930/154536497-3e6a86dc-c463-436c-ba23-f44beef83aec.png" width="400" height="250"/> | <img src="https://user-images.githubusercontent.com/8268930/154536507-549f330e-6eb0-4a27-9937-9859da79f5fe.png" width="400" height="250"/>
 #### Generating Poses
 
 ### Dual Oberon7 on RexROV
@@ -32,7 +31,9 @@ Once the simulation has started and controllers have been loaded, the MoveIt int
 ```
 roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch moveit_controller_manager:=rexrov
 ```
-
+| | |
+:-----------:|:-----------:
+<img src="https://user-images.githubusercontent.com/8268930/154536497-3e6a86dc-c463-436c-ba23-f44beef83aec.png" width="400" height="250"/> | <img src="https://user-images.githubusercontent.com/8268930/154536507-549f330e-6eb0-4a27-9937-9859da79f5fe.png" width="400" height="250"/>
 #### How to move the arms
 There are s
 ### Simple Rexrov Demo
