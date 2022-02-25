@@ -1,4 +1,4 @@
-# 3D mesh model distortion
+## 3D mesh model distortion
 
 Geometric distortions of 3D models may be desired for many use cases, such as
 to test the generalization of machine learning algorithms for manipulation.
@@ -16,7 +16,7 @@ See the README
 [here](https://github.com/Field-Robotics-Lab/dave/blob/master/urdf/scripts/mesh_distortion/README.md)
 for documentation and tutorial.
 
-# Custom SDF model properties
+## Custom SDF model properties
 
 Custom model properties, achieved by
 [custom elements and attributes](http://sdformat.org/tutorials?tut=custom_elements_attributes_proposal),
@@ -39,6 +39,6 @@ See the README
 [here](https://github.com/Field-Robotics-Lab/dave/blob/master/urdf/scripts/sdf_custom_properties/README.md)
 for documentation and tutorial.
 
-# Future work
+## Future work
 
 We plan on upstreaming these tools to OSRF repositories as usage examples.
