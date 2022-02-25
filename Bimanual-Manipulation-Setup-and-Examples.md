@@ -7,10 +7,20 @@ This example demonstrates three key developments
 MoveIt is an open-source project that provides the tools to develop complex manipulation scenarios. It integrates a number of motion planning libraries. MoveIt runs on top of ROS and builds on ROS functionality.
 
 ### Dual Oberon7
-Starting the Gazebo simulation in an empty world
+After configuring one arm, we can make small modifications to allow for N arms in a simulation. In this example, we add group namespaces to several files to allow us to add two arms to one simulation while not having to generate separate controller files.
+
+To start the Gazebo simulation in an empty world, run
 ```
 roslaunch dave_demo_launch dave_two_arm_demo.launch
 ```
+Once the controllers have loaded it is safe to start the MoveIt move group and RViz
+```
+roslaunch oberon7_moveit_config oberon7_multi_planning_execution.launch
+```
+| | |
+:-----------:|:-----------:
+<img src="https://user-images.githubusercontent.com/8268930/154535219-23ec0f52-8197-43b8-9cb0-76baf48d3ce0.png" height="250" width="400"/> | <img src="https://user-images.githubusercontent.com/8268930/154535236-ececfd58-18db-4c67-8210-6fdefacbe407.png" width="400" height="250"/>
+<img src="https://user-images.githubusercontent.com/8268930/154536497-3e6a86dc-c463-436c-ba23-f44beef83aec.png" width="400" height="250"/> | <img src="https://user-images.githubusercontent.com/8268930/154536507-549f330e-6eb0-4a27-9937-9859da79f5fe.png" width="400" height="250"/>
 #### Generating Poses
 
 ### Dual Oberon7 on RexROV
