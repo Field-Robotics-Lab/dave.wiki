@@ -9,7 +9,7 @@ MoveIt is an open-source project that provides the tools to develop complex mani
 Configuring an arm for MoveIt is made simpler by using the MoveIt Setup Assistant. For our example, we followed the [ROS Industrial/Universal Robot](https://github.com/ros-industrial/universal_robot) format for our robot `*.urdf` files. We found that by adopting this structure over the UUV Simulator structure allowed for greater customization and easier non-MoveIt configurations and sensor additions.
 
 The process for configuring an arm is as follows, with files located in the `uuv_manipulators/oberon7` sub-directories:
-1. Start the MoveIt Setup Assistant. This will generate the MoveIt configuration files for planners, collision checking, pick-and-place infrastructure, joystick teleoperation, and predetermined poses. The robot will not be controllable in Gazebo.
+1. Start the MoveIt Setup Assistant. This will generate the MoveIt configuration files for planners, collision checking, pick-and-place infrastructure, joystick teleoperation, and predetermined poses. The robot will not be controllable in Gazebo as no ROS controllers will exist, only "fake" MoveIt controllers.
 2. Create the ros controllers. These must be done "by hand" and are specific to the robot. For the Gazebo side, we created three files: `joint_state_controller.yaml`, `arm_controller.yaml`, and `hand_controller.yaml`.
 3. Create a launch file to start all of these controllers. In our case, this launch file is `oberon7.launch` and includes a node to load ROS controllers.
 
