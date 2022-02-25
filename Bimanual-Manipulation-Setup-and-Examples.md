@@ -2,9 +2,9 @@
 This example demonstrates three key developments
 - Configuring an arbitrary arm for MoveIt and Gazebo
 - Launch two robots in an environment as well as move_group modification
-- Add
+- Add and configure two arms for RexROV then demonstrate key movements
 ### MoveIt
-
+MoveIt is an open-source project that provides the tools to develop complex manipulation scenarios. It integrates a number of motion planning libraries. MoveIt runs on top of ROS and builds on ROS functionality.
 
 ### Dual Oberon7
 Starting the Gazebo simulation in an empty world
