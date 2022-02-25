@@ -7,6 +7,10 @@ This example demonstrates three key developments
 MoveIt is an open-source project that provides the tools to develop complex manipulation scenarios. It integrates a number of motion planning libraries. MoveIt runs on top of ROS and builds on ROS functionality.
 
 Configuring an arm for MoveIt is made simpler by using the MoveIt Setup Assistant. For our example, we followed the [ROS Industrial/Universal Robot](https://github.com/ros-industrial/universal_robot) format for our robot `*.urdf` files. We found that by adopting this structure over the UUV Simulator structure allowed for greater customization and easier non-MoveIt configurations and sensor additions.
+
+The process for configuring an arm is as follows:
+1. Start the MoveIt Setup Assistant. This will generate the MoveIt configuration files for planners, collision checking, pick-and-place infrastructure, joystick teleoperation, and predetermined poses.
+
 ### Dual Oberon7
 After configuring one arm, we can make small modifications to allow for N arms in a simulation. In this example, we add group namespaces to several files to allow us to add two arms to one simulation while not having to generate separate controller files.
 
