@@ -1,4 +1,20 @@
-In this example, we will create a new seafloor to use with the dave simulation.
+In this example, we will create a new high-resolution seafloor to use with the dave simulation.
+
+You can run the example world using only the basic dave installation requirements.  To run through the full tutorial or create your own seafloor, you will need to install gdal and proj: 
+```
+sudo apt-get install gdal-bin 
+sudo apt-get install proj-bin
+```
+
+Todo: Verify whether we need to install proj for the basic tutorial.  Recommend installation regardless but not all gdal functions will require it.
+
+This tutorial is not sensitive to gdal and proj versions, as long as they are mutually compatible, but many other operations do require specific versions.  We recommend proceeding with caution before upgrading either of these software packages on your system.
+
+If you normally run dave in the docker environment, you can launch a terminal with gdal and proj already installed via:
+
+`docker pull woensugchoi/bathymetry_converter:release && docker run -it --rm -v $PWD:/home/mkbathy/workdir -w /home/mkbathy/workdir woensugchoi/bathymetry_converter:release bash`
+
+
 ## Building a Usable Dataset
 First, we'll need to find or create a dataset that will represent the seafloor.  See the [Bathymetry Converter tutorial](https://github.com/Field-Robotics-Lab/Bathymetry_Converter) for some suggestions on where to get real bathymetry, or you can build your own file using 3D modeling software.  The data need to be in a format that is readable by gdal - see [the GDAL website](https://gdal.org/index.html) for a discussion of types.  Some manipulation will be needed to work with other formats.
 
