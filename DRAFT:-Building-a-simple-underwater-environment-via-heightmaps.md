@@ -9,7 +9,7 @@ Here's an example using bathymetry data from the Santorini Island area.
 For this example, we will use the region around Santorini Island, available from [EMODNet](https://portal.emodnet-bathymetry.eu/).  On the "downloads" sidebar, click on "High resolution areas" and find the appropriate area to download.  This site uses a proprietary format, .emo,  that is not currently supported by GDAL.  Fortunately, the format can be read as a .csv and manually manipulated into the supported XYZ raster format with little effort.  We just extract the longitude, latitude, and average depth fields and label the appropriate columns as X, Y, Z.  Since the depth dimensions were given as positive values and the Z input needs to be an elevation, we also need to swap the signs on the Z column values.  We'll save this as `269_Santorini.csv`.
 
 ## Prepping for Gazebo Import
-Heightmaps in Gazebo need to be of dimensionality (2^n + 1) x (2^n + 1), where n is an integer, because of the requirements of the rendering engine.  We'll need to rescale the input to comply with this.  In the case where the input data file is not square, we can stretch the heightmap when importing it to Gazebo, but this will give us different resolutions in the two dimensions.  
+Heightmaps in Gazebo need to be of dimensionality (2<sup>n</sup> + 1) x (2<sup>n</sup> + 1), where n is an integer, because of the requirements of the rendering engine.  We'll need to rescale the input to comply with this.  In the case where the input data file is not square, we can stretch the heightmap when importing it to Gazebo, but this will give us different resolutions in the two dimensions.  
 
 We can fill in any gaps in the data and convert it to a usable heightmap with GDAL.  There are several useful functions that can do this.  For this data, we'll fill in the missing points with `gdal_fillnodata.py 269_santorini.csv smooth0.tif`.  Inspecting the results of this operation via `gdalinfo smooth0.tif` gives:
 ```Driver: GTiff/GeoTIFF
@@ -40,7 +40,7 @@ For more information on importing heightmaps, see the Gazebo [DEM tutorial](http
 
 ## Creating the Model SDF
 
-There are two fields we’ll want to play with in the sdf.  First, we need to scale the heightmap appropriately for our world.  If we wanted to maintain some level of geographic accuracy, we would figure out the true spatial extent of the grid in meters, and use that information to populate the <size> field.  For this example, we want to simulate higher-resolution data, so we’ll scale everything down by a rough factor of ten.  We’ll also adjust the <pos> field to position the heightmap more or less where we want it relative to our Gazebo world coordinate system.  
+There are two fields we’ll want to play with in the sdf.  First, we need to scale the heightmap appropriately for our world.  If we wanted to maintain some level of geographic accuracy, we would figure out the true spatial extent of the grid in meters, and use that information to populate the &lt;size&gt; field.  For this example, we want to simulate higher-resolution data, so we’ll scale everything down by a rough factor of ten.  We’ll also adjust the &lt;pos&gt; field to position the heightmap more or less where we want it relative to our Gazebo world coordinate system.  
 
 Finally, we can add a simple texture to make the seafloor more interesting.  Here's the sdf snippet that adds the seafloor into the world:
 ```
