@@ -1,18 +1,19 @@
 # Introduction
-Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous image-based methods](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description)). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model. Physical characteristics, including time and angle ambiguities and speckle noise, are considered. The time and angle ambiguity is a  function of the point spread function of the coherent imaging system (i.e.,  side lobes due to matched filtering and beamforming).   Speckle is the granular appearance of an image due to many interfering scatterers that are smaller than the resolution limit of the imaging system.
+Previous sonar sensor plugins were based on image processing realms by translating each subpixel (point cloud) of the perceived image to resemble sonar sensors with or without sonar equations ([Detailed Review for the previous image-based methods](https://github.com/Field-Robotics-Lab/dave/wiki/image_sonar_description)). Here, we have developed a ray-based multibeam sonar plugin to consider the phase and reberveration physics of the acoustic signals providing raw sonar intensity-range data (the A-plot) using the point scattering model. Physical characteristics, including time and angle ambiguities and speckle noise, are considered. The time and angle ambiguity is a  function of the point spread function of the coherent imaging system (i.e.,  side lobes due to matched filtering and beamforming). Speckle is the granular appearance of an image due to many interfering scatterers that are smaller than the resolution limit of the imaging system.
 
 - Features
    - Physical sonar beam/ray calculation with the point scattering model
      - Generating intensity-range (A-plot) raw sonar data
      - Publishes the data with UW APL's sonar image msg format
    - NVIDIA CUDA core GPU parallelization
-     - 10Hz refresh rate with 10m range
+     - 10Hz refresh rate with 10m range (Raster version)
 
-- Original Research paper 
+- Original Research paper
   - [Choi, W., Olson, D., Davis, D., Zhang, M., Racson, A., Bingham, B. S., ... & Herman, J. Physics-based modelling and simulation of Multibeam Echosounder perception for Autonomous Underwater Manipulation. Frontiers in Robotics and AI, 279.](https://www.frontiersin.org/articles/10.3389/frobt.2021.706646)
 
-[[/images/multibeam_sonar_summary.gif|alt=summary]]
-* Note: you may need `artificialVehicleVibration` tag on to obtain sparkling sonar image
+[[/images/MultibeamSonarDemo.gif|alt=summary]]
+
+* Note: To obtain sparkling sonar image, `artificialVehicleVibration` tag should be true for raster version. For GPU Ray version, `stddev` or `gaussian_noise_stddev` should be larger than 0.0 (e.g. 0.01)
 
 
 # Contents
@@ -35,12 +36,18 @@ Previous sonar sensor plugins were based on image processing realms by translati
   * [Launch Commands](#Launch-commands)
       * [Video clip](#Video-clip)
       * [Sonar image](#Sonar-image)
+  * [Raster vs GPURay](#Raster-vs-GPURay)
+* [Configuration](#Configuration)
   * [Gazebo Frames](#CoordFrames)
-  * [Configuration](#Configuration)
+  * [Parameters](#Parameters)
   * [Variational Reflectivity](#Variational-reflectivity)
   * [Output ROS msg](#Output-ROS-msg)
-  * [Benchmarks](#benchmarks)
-      * [Computation time benchmark](#Computation-time-benchmark)
+* [Scenario demonstrations](#Scenario-demonstrations)
+  * [Local area search scenarios](#Local-area-search-scenarios)
+  * [Degradaded object detection scenarios](#Degradaded-object-detection-scenarios)
+  * [Terrain Aided Navigation Scenarios](#Terrain-Aided-Navigation-Scenarios)
+* [Benchmarks](#benchmarks)
+  * [Computation time benchmark](#Computation-time-benchmark)
 * [Acknowledge](#Acknowledge)
 
 
@@ -232,12 +239,16 @@ git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 
 
 # Quickstart
+
 ## Launch commands
 The repository includes three sonar models (Blueview P900, Blueview M450, Seabat F50)
 ```bash
+# Raster version
 roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam.launch
-roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_m450_nps_multibeam.launch
-roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
+# GPU Ray version
+roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam_ray.launch
+# URDF description version (gpu_ray true/false to change between Raster and GPU ray versions)
+roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam_urdf.launch
 ```
 
 If you see some errors after CUDA and NVIDIA driver installation, try running `catkin_make` several times.
@@ -245,54 +256,121 @@ If you see some errors after CUDA and NVIDIA driver installation, try running `c
 When closing the simulation with the `ctrl+c` command, it often hangs waiting for the Gazebo window to terminate. You can force close it using the `pkill gzclient && pkill gzserver` command at another terminal window.
 
 ### Video clip
-- [youtube link](https://www.youtube.com/watch?v=89PEHB5O_jk)
+- [youtube link](https://www.youtube.com/watch?v=2Xhzf8MCAUI)
 
-![ezgif com-video-to-gif(2)](https://user-images.githubusercontent.com/7955120/102455693-5ec82300-4083-11eb-8715-a3798604ec94.gif)
 
-* Note: you may need `artificialVehicleVibration` tag on to obtain sparkling sonar image
+[[/images/MultibeamSonarDemo.gif]]
+
+* Note: To obtain sparkling sonar image, `artificialVehicleVibration` tag should be true for raster version. For GPU Ray version, `stddev` or `gaussian_noise_stddev` should be larger than 0.0 (e.g. 0.01)
+
+## Raster vs GPURay
+There are two types of multibeam sonar plugin in the repository. Raster version and GPURay version. They output identical results but GPURay version has a freedom to use more number of rays in cost of calculation time and variational reflectivty feature.
+
+[[/images/compare_raster_gpuray.png]]
+
+- Raster version
+  - It is based on the `depth camera` sensor to obtain point cloud dataset for sonar signal calculations
+  - It's usually faster than GPURay version but unable to define number of vertical rays. Also, variational reflecitivty according to model names are applicable.
+- GPURay version
+  - It is based on the `GPU Ray` sensor packaged for [Velodyne Simulator](https://github.com/lmark1/velodyne_simulator) to obtain point cloud dataset for sonar singnal calculations
+  - It's usually slower than Raster version but it can define the number of vertical rays with `fidelity` parameter. It can only be used with constant reflectivity value for all models.
 
 ### Sonar image
-#### Live view capture plotted using `rqt_image_view` defined at [Launch file](https://github.com/Field-Robotics-Lab/nps_uw_sensors_gazebo/blob/gpu_sonar_re/launch/sonar_tank_blueview_p900.launch)
-![image](https://user-images.githubusercontent.com/7955120/102305129-885d4d80-3fa2-11eb-88bc-33952636fd64.png)
+- Live view capture plotted using `image_view` defined at the launch file.
+  - Right-clicking it will save the image at `/tmp` directory
+  - If you want to resize on the fly, change `autosize` tag to `false` at the launch file.
 
-#### Exported data visualized with [MATLAB script](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData.m)
-![image](https://user-images.githubusercontent.com/7955120/101358630-77e00f80-38de-11eb-8f33-0e65199eb8b3.png)
+- Exported data visualized with the MATLAB script at `scripts/plotRawData.m`
+
+[[/images/sonar_matlab.png]]
+
+
+# Configurations
 
 ## Gazebo Coordinate Frames
 
-The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as a rotation around a **downward-pointing** axis, such that negative bearings are to port of forward and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).   
+The plugin outputs sonar data using the [acoustic_msgs/SonarImage](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg) ROS message.  This message defines the bearing of each sonar beam as a rotation around a **downward-pointing** axis, such that negative bearings are to port of forward and positive to starboard (if the sonar is installed in it"s "typical" forward-looking orientation).
 
 The plugin will use the Gazebo frame name as the `frame_id` in the ROS message. For the sonar data to re-project correctly into 3D space, it **must** be attached to an X-Forward, Y-Starboard, Z-Down frame in Gazebo.
 
-## Configuration
-Parameters for the sonar is configured at each `model.sdf` file.
+## Parameters
+Parameters for the sonar is configured at each `model.sdf` or `urdf/multibeam_sonar_blueview_p900.xacro` file
+
 ### [Viewport properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#viewport-properties)
-Viewport of the sonar is defined using depth camera parameters configuration including FOV, Clip(Range), nBeams, nRays
-- Field of view (FOV)
-```xml
-<!-- 90 degrees for the M900-90 -->
-<horizontal_fov>1.57079632679</horizontal_fov>
-```
-- Range (clip)
-```xml
-<clip>
-  <near>02</near> <!-- optimal 2m-60m -->
-  <far>60</far>
-</clip>
-```
-- nBeams (width), nRays (height, also act as vertical field of view)
-```xml
-<image>
-  <width>512</width>
-  <!-- Set vertical FOV by setting image height -->
-  <!-- Approx 2 times the spec sheet (sepc: 20 deg.) -->
-  <height>224</height>
-</image>
-```
-  - Here, the `<height>` is set to define as if 40 deg, which is approximately two times that of the spec sheet. The correct vertical FOV is defined at `<verticalFOV>` below.
+
+- Raster version
+
+    Viewport of the sonar is defined using depth camera parameters configuration including FOV, Clip(Range), nBeams, nRays
+    - Field of view (FOV)
+    ```xml
+    <!-- 90 degrees for the M900-90 -->
+    <horizontal_fov>1.57079632679</horizontal_fov>
+    ```
+    - Range (clip)
+    ```xml
+    <clip>
+      <near>02</near> <!-- optimal 2m-60m -->
+      <far>60</far>
+    </clip>
+    ```
+    - nBeams (width), nRays (height, also act as vertical field of view)
+    ```xml
+    <image>
+      <width>512</width>
+      <!-- Set vertical FOV by setting image height -->
+      <!-- Approx 2 times the spec sheet (sepc: 20 deg.) -->
+      <height>224</height>
+    </image>
+    ```
+      - Here, the `<height>` is set to define as if 40 deg, which is approximately two times that of the spec sheet. The correct vertical FOV is defined at `<verticalFOV>` below.
+
+- GPU Ray version
+
+    Viewport of the sonar is defined using gpu_ray type sensor configurations including horizontal and vertical field of view and sampling numbers
+
+    ```xml
+    <ray>
+      <scan>
+        <!-- Set horizontal FOV by setting image height -->
+        <!-- 512 beams with 90 degrees horizontal FOV (M900-90) -->
+        <horizontal>
+          <samples>512</samples>
+          <resolution>1</resolution>
+          <min_angle>-0.78539816339</min_angle>
+          <max_angle>0.78539816339</max_angle>
+        </horizontal>
+        <!-- Set vertical FOV by setting image height -->
+        <!-- Approx 2 times the spec sheet (sepc: 20 deg.) -->
+        <vertical>
+          <samples>300</samples>
+          <resolution>1</resolution>
+          <min_angle>-0.349066</min_angle>
+          <max_angle>0.349066</max_angle>
+        </vertical>
+      </scan>
+      <range>
+        <!-- min range is a collision range no need to change-->
+        <min>0.1</min>
+        <max>10.0</max>
+        <resolution>0.1</resolution>
+      </range>
+      <noise>
+        <type>gaussian</type>
+        <!-- Noise parameters based on published spec for Hokuyo laser
+            achieving "+-30mm" accuracy at range < 10m.  A mean of 0.0m and
+            stddev of 0.01m will put 99.7% of samples within 0.03m of the true
+            reading. -->
+        <mean>0.0</mean>
+        <stddev>0.01</stddev>
+      </noise>
+    </ray>
+    ```
+
+    Here, the `<vertical> -> <samples>` parameter represents the number of rays in each beams (typically vertical direction). In xacro, it can be defined using the `fidelity` parameter.
+
 
 ### [Sonar properties](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#sonar-properties)
-Parameters for sonar calculation are defined also at the `model.sdf` file including Sonar Freq, Bandwidth, Soundspeed, Source Level.
+Parameters for sonar calculation are defined also at the `model.sdf` or `urdf/multibeam_sonar_blueview_p900.xacro` file including Sonar Freq, Bandwidth, Soundspeed, Source Level.
 ```xml
 <verticalFOV>20</verticalFOV>
 <sonarFreq>900e3</sonarFreq>
@@ -321,6 +399,7 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
      - You may use the [`scripts/plotRawData_Raster_based.m` (for Raster version)](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData_Raster_based.m) and [`scripts/plotRawData_GPURay_based.m` (for GPU ray version)](https://github.com/Field-Robotics-Lab/nps_uw_multibeam_sonar/blob/main/scripts/plotRawData_GPURay_based.m)to plot the figures using MATLAB.
 - `debugFlag` Flag : if on, the calculation time for each frame is printed at the console.
 - `artificialVehicleVibration` Flag : if on, the gaussian noise values will change constantly as sparkling sonar image in the example gif on this wiki. The sparkling noise (continuous change of random noise values even when the sonar scene is static) does not occur in the real world unless the vehicle the sonar is attached is moved or the object in the scene is changed. These physical characteristics are exploited in some scenarios to recognize the changes in the scene by detecting those noise changes. In the plugin, the Gaussian noise value (the random noise value) is changed whenever the maximum distance of the objects in the scene is changed. This flag parameter changes the random values on every frame to imitate as if the vehicle is vibrating in position.
+
 ```xml
 <maxDistance>10</maxDistance>
 <raySkips>10</raySkips>
@@ -332,16 +411,51 @@ Calculation settings including Ray skips, Max distance, writeLog/interval, Debug
 <artificialVehicleVibration>false</artificialVehicleVibration>
 <!-- This name is prepended to ROS topics -->
 <cameraName>blueview_p900</cameraName>
-<!-- ROS publication topics -->
-<imageTopicName>image_raw</imageTopicName>
-<cameraInfoTopicName>image_raw/camera_info</cameraInfoTopicName>
-<pointCloudTopicName>point_cloud</pointCloudTopicName>
-<depthImageTopicName>image_depth</depthImageTopicName>
-<depthImageCameraInfoTopicName>image_depth/camera_info</depthImageCameraInfoTopicName>
-<sonarImageRawTopicName>sonar_image_raw</sonarImageRawTopicName>
-<sonarImageTopicName>sonar_image</sonarImageTopicName>
-<frameName>forward_sonar_optical_link</frameName>
 ```
+
+- ROS Topic names
+You can also define topic names for sonar image and other data.
+
+   - Raster version
+
+      ```xml
+      <!-- ROS publication topics -->
+      <imageTopicName>image_raw</imageTopicName>
+      <cameraInfoTopicName>image_raw/camera_info</cameraInfoTopicName>
+      <pointCloudTopicName>point_cloud</pointCloudTopicName>
+      <depthImageTopicName>image_depth</depthImageTopicName>
+      <depthImageCameraInfoTopicName>image_depth/camera_info</depthImageCameraInfoTopicName>
+      <sonarImageRawTopicName>sonar_image_raw</sonarImageRawTopicName>
+      <sonarImageTopicName>sonar_image</sonarImageTopicName>
+      <frameName>forward_sonar_optical_link</frameName>
+      ```
+
+   - GPU Ray version
+
+      ```xml
+      <!-- ROS publication topics -->
+      <imageTopicName>image_raw</imageTopicName>
+      <cameraInfoTopicName>image_raw/camera_info</cameraInfoTopicName>
+      <pointCloudTopicName>multibeam_sonar_point_cloud</pointCloudTopicName>
+      <depthImageTopicName>image_depth</depthImageTopicName>
+      <depthImageCameraInfoTopicName>image_depth/camera_info</depthImageCameraInfoTopicName>
+      <sonarImageRawTopicName>sonar_image_raw</sonarImageRawTopicName>
+      <sonarImageTopicName>sonar_image</sonarImageTopicName>
+      <frameName>forward_sonar_optical_link</frameName>
+      ```
+
+      For, GPU Ray version, the `pointCloudTopicName` must match with the `topicName` of velodyne_gpu_laser plugin. In xacro, the point cloud topic name from velodyne_gpu_laser is prefixed with the namespace of the parent robot. Therefore, the topic `pointCloudTopicName` should include the prefix too.
+
+      ```xml
+      <plugin name="ray_sonar_sensor" filename="libgazebo_ros_velodyne_gpu_laser.so">
+          <topicName>multibeam_sonar_point_cloud</topicName>
+          <static_reference_frame>forward_sonar_optical_link</static_reference_frame>
+          <organize_cloud>true</organize_cloud>
+          <min_range>0.2</min_range>
+          <max_range>10.0</max_range>
+      </plugin>
+      ```
+
 
 ## Variational Reflectivity
 Although high fidelity target strength is beyond reach for simple implementation, users can give different surface reflectivity on the scene's objects.
@@ -353,23 +467,29 @@ Although high fidelity target strength is beyond reach for simple implementation
 ### [Reflectivity by model names](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#reflectivity-by-model-names)
 #### How it works
   - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`. Assining the `<constantReflectivity>` and `<customSDFTagReflectivity>` as false will turn the variational reflectivity by the model name feature on.
-    - ```xml
+
+     ```xml
       <constantReflectivity>false</constantReflectivity>
       <customSDFTagReflectivity>false</customSDFTagReflectivity>
       <!-- The CSV databsefile is located at the worlds folder -->
       <reflectivityDatabaseFile>variationalReflectivityDatabase.csv</reflectivityDatabaseFile>
-      ```
+     ```
+
   - Values are defined for each model object in the world. The values are defined using the CSV file in the worlds folder. The default value is 0.001. The example CSV file is at /worlds/variationalReflectivityDatabase.csv
-    - ```
+
+     ```
       basement_tank_model,0.0001
       cylinder_target1,0.005
       cylinder_target2,0.001
-      ```
+     ```
+
   - `cv::Mat this->reflectivityImage` is calculated if the scene is changed (it detects the change by comparing the maximum depth value of the depth camera with the previous scene. If the value is stabled (if equal for three consecutive frames, the calculation is performed once)
   - The `reflectivityImage` OpenCV matrix is then transferred to GPU memory and used for sonar calculation
 
 #### Results
-![image](https://user-images.githubusercontent.com/7955120/145771794-2d3bb9ab-a4be-4b52-bc01-1c0560b31f9c.png)
+
+[[/images/multibeam_sonar_variational_reflectivity.png]]
+
 
 ### [Reflectivity by custom SDF tags](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#reflectivity-by-custom-sdf-tags)
 #### Quickstart
@@ -377,7 +497,7 @@ Although high fidelity target strength is beyond reach for simple implementation
 roslaunch nps_uw_multibeam_sonar sonar_tank_oculus_m1200d_nps_multibeam_customSDFTag.launch
 ```
 #### How it works
-  - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`. Assining the `<constantReflectivity>`  as false and `<customSDFTagReflectivity>` as true will turn the variational reflectivity by the custom Tag feature on.
+  - The parameter to switch the feature is defined at `model.sdf` of the sonar model (in this case, `nps_uw_multibeam_sonar/models/blueview_p900_nps_multibeam/model.sdf`. Assining the `<constantReflectivity>` as false and `<customSDFTagReflectivity>` as true will turn the variational reflectivity by the custom Tag feature on.
   - Example tag names and how they are defined
     - ```xml
       <!-- Custom SDF elements for surface properties -->
@@ -396,21 +516,92 @@ roslaunch nps_uw_multibeam_sonar sonar_tank_oculus_m1200d_nps_multibeam_customSD
     - the material name (default, metal, and rubber) defines the base reflectivity values. The biofouling_rating, roughness, and any other tags you want to add will affect the reflectivity value as coefficients to change the base value.
 
 #### Results
-![image](https://user-images.githubusercontent.com/7955120/145774369-ad6ed691-ee23-402f-8f34-311bd6446398.png)
 
+[[/images/multibeam_sonar_customSDF.png]]
 
 
 ### Output ROS msg
 The final output of the sonar image is sent in two types.
 - Topic name `sonar_image`
-  - This is a msg used internally to plot using with `rqt_image_view` package of ROS.
-  - The data is generated using OpenCV's `CV_16UC1` format and changed into msg format using `MONO16` format
+  - This is a msg used internally to plot using with `image_view` package of ROS.
+  - The data is generated using OpenCV's `CV_8UC1` format, normalized with `cv::NORM_MINMAX`, colorized with `cv::COLORMAP_HOT`, and changed into msg format using `BGR8` format
 - Topic name `sonar_image_raw`
   - This is a msg matched with [UW APL's SonarImage.msg](https://github.com/apl-ocean-engineering/hydrographic_msgs/blob/main/acoustic_msgs/msg/SonarImage.msg).
   - The data is in `uint8`.
 
-## Benchmarks
-### Computation time benchmark
+
+# Scenario demonstrations
+
+## Local area search scenarios
+
+GPU Ray version of the multibeam sonar can fully support local seach scenarios where the sonar is pitched down toward the seafloor. Using the example models in Dave, the world/launch files are included for user demonstrations.
+
+### [GPU Ray vs Raster for local search scenarios](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#GPU-Ray-vs-Raster-for-local-search-scenarios)
+
+[[/images/compare_local_search_scenario.png]]
+
+- Raster version
+
+   ```bash
+    # generic sdf; not urdf
+    roslaunch nps_uw_multibeam_sonar local_search_blueview_p900_nps_multibeam_raster.launch
+    # urdf standalone
+    roslaunch nps_uw_multibeam_sonar local_search_blueview_p900_nps_multibeam_urdf_standalone_raster.launch
+   ```
+
+   - Insufficient elevation rays when sonar view angle is grazing the seafloor
+      - Raster (Depth-camera) based sonar plugin cannot change the number of elevation rays (Fixed with the definition of horizontal/vertical FOVs)
+   - 512 Horizontal Beams (Each Beam has 228 elevation rays)
+
+- Ray version
+
+   ```bash
+    # generic sdf; not urdf
+    roslaunch nps_uw_multibeam_sonar local_search_blueview_p900_nps_multibeam_ray.launch
+    # urdf standalone
+    roslaunch nps_uw_multibeam_sonar local_search_blueview_p900_nps_multibeam_urdf_standalone_ray.launch
+   ```
+
+   - Number of elevation rays is user-definable, of course, with the cost of calculation time
+   - 512 Horizontal Beams (Each Beam has 500 elevation rays)
+
+### Video clip
+- [youtube link](https://www.youtube.com/watch?v=SGdDNWwfcJg )
+
+[[/images/LocalSearchDemo.gif]]
+
+
+## [Degradaded object detection scenarios](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#Degradaded-object-detection-scenarios)
+
+Multibeam sonar can be used for detection of degradation in the objects. To realize this scenarios, you may distort the model using the [mesh_destortion](https://github.com/Field-Robotics-Lab/dave/tree/master/urdf/scripts/mesh_distortion) script that automatically distort the mesh models.
+
+### Examples
+
+- Large model example : Ship reck (original vs distorted)
+
+    ```bash
+    roslaunch nps_uw_multibeam_sonar sonar_shipwreck_blueview_p900_nps_multibeam.launch
+    ```
+
+[[/images/ship_distorted.png]]
+
+
+- Small model example : Vase (original vs distorted)
+
+    ```bash
+    roslaunch nps_uw_multibeam_sonar sonar_vase_blueview_p900_nps_multibeam.launch
+    ```
+
+[[/images/vase_distort.png]]
+
+
+## [Terrain Aided Navigation Scenarios](https://github.com/Field-Robotics-Lab/dave/wiki/Multibeam-Forward-Looking-Sonar/#Terrain-Aided-Navigation-Scenarios)
+
+- [TAN Development support features](https://github.com/Field-Robotics-Lab/dave/wiki/Terrain-Aided-Navigation-(TAN)-Senarios#31-utilizing-multibeam-echosounder-for-forward-looking-sonar-fls-images)
+
+
+# Benchmarks
+## Computation time benchmark
 -  at workstation (i9-9900K 3.6GHz, Nvidia GeForce RTX 2080Ti)
 - 10 Hz achievable with Ray and Range reduced
 
@@ -429,3 +620,4 @@ The final output of the sonar image is sent in two types.
 - Bruce Allen
 - Carson Vogt
 - Laura Lindzey
+- Mabel Zhang
