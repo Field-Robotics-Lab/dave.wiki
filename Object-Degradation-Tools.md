@@ -13,7 +13,7 @@ extents, to be used for comparisons and evaluations of algorithms that use the
 object models in applied scenarios.
 
 See the README
-[here](https://github.com/Field-Robotics-Lab/dave/blob/master/urdf/scripts/mesh_distortion/README.md)
+[here](https://github.com/Field-Robotics-Lab/dave/blob/273a2465f1a8566b015d58dc361ad225167f39e8/urdf/scripts/mesh_distortion/README.md)
 for documentation and tutorial.
 
 ## Custom SDF model properties
@@ -36,7 +36,7 @@ from the plugin code, close to the object, and be associated with specific
 objects.
 
 See the README
-[here](https://github.com/Field-Robotics-Lab/dave/blob/master/urdf/scripts/sdf_custom_properties/README.md)
+[here](https://github.com/Field-Robotics-Lab/dave/blob/273a2465f1a8566b015d58dc361ad225167f39e8/urdf/scripts/sdf_custom_properties/README.md)
 for documentation and tutorial.
 
 ## Future work
