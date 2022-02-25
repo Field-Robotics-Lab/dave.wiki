@@ -23,6 +23,12 @@ Because we are treating each arm as a separate robot, this will bring up two RVi
 <img src="https://user-images.githubusercontent.com/8268930/154535219-23ec0f52-8197-43b8-9cb0-76baf48d3ce0.png" height="250" width="400"/> | <img src="https://user-images.githubusercontent.com/8268930/154535236-ececfd58-18db-4c67-8210-6fdefacbe407.png" width="400" height="250"/>
 
 #### Generating Poses
+There are multiple ways of generating poses for each arm. For this demo we consider three of them, all of which require RViz.
+- Random goal pose
+Click
+- Drag group end-effector
+test
+- Pre-saved poses
 
 ### Dual Oberon7 on RexROV
 Starting the Gazebo simulation in the `dave_ocean_waves.world` world.
