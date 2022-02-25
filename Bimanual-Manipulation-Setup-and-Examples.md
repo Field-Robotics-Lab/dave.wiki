@@ -24,10 +24,9 @@ Because we are treating each arm as a separate robot, this will bring up two RVi
 
 #### Generating Poses
 There are multiple ways of generating poses for each arm. For this demo we consider three of them, all of which require RViz.
+
 - Random goal pose
-Click
 - Drag group end-effector
-test
 - Pre-saved poses
 
 ### Dual Oberon7 on RexROV
