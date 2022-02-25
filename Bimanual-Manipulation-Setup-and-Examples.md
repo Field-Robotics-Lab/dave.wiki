@@ -36,8 +36,9 @@ There are multiple ways of generating poses for each arm. For this demo we consi
 - Drag group end-effector
 - Pre-saved poses
 
-:----------------------:
+<p align="center">
 <img src="https://user-images.githubusercontent.com/8268930/155809278-c3cd32ef-4e4a-45c9-8ba9-b6ec4b95fda0.gif" height="512"/>
+</p>
 
 ### Dual Oberon7 on RexROV
 Starting the Gazebo simulation in the `dave_ocean_waves.world` world.
