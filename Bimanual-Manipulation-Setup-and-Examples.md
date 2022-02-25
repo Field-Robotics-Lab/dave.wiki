@@ -51,3 +51,6 @@ roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch
 #### How to move the arms
 
 ### Simple Rexrov Demo
+![arm_flex](https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif)
+
+
