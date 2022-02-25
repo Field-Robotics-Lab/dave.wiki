@@ -37,7 +37,7 @@ There are multiple ways of generating poses for each arm. For this demo we consi
 - Pre-saved poses
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/8268930/155809278-c3cd32ef-4e4a-45c9-8ba9-b6ec4b95fda0.gif" height="512"/>
+<img src="https://user-images.githubusercontent.com/8268930/155809278-c3cd32ef-4e4a-45c9-8ba9-b6ec4b95fda0.gif"/>
 </p>
 
 ### Dual Oberon7 on RexROV
@@ -55,6 +55,8 @@ roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch
 #### How to move the arms
 
 ### Simple Rexrov Demo
-![arm_flex](https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif)
+<p align="center">
+<img src=https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif/>
+</p>
 
 
