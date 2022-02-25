@@ -241,10 +241,13 @@ git clone https://github.com/apl-ocean-engineering/hydrographic_msgs.git
 # Quickstart
 
 ## Launch commands
-The repository includes three sonar models (Blueview P900, Blueview M450, Seabat F50)
+The repository includes four sonar models (Blueview P900, Blueview M450, Seabat F50, and Oculus M1200d)
 ```bash
 # Raster version
 roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam.launch
+roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_m450_nps_multibeam.launch
+roslaunch nps_uw_multibeam_sonar sonar_tank_seabat_f50_nps_multibeam.launch
+roslaunch nps_uw_multibeam_sonar sonar_tank_oculus_m1200d_nps_multibeam.launch
 # GPU Ray version
 roslaunch nps_uw_multibeam_sonar sonar_tank_blueview_p900_nps_multibeam_ray.launch
 # URDF description version (gpu_ray true/false to change between Raster and GPU ray versions)
