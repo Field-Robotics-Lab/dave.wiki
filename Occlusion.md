@@ -96,7 +96,7 @@ In order to make the effects of the mud pit easier to observe, this demonstratio
 
 As with the purely visual occlusion, we create a new model from the seafloor mesh.  In this demo, the model is given depth to improve its appearance, and its spatial extent is a small portion of the overall seafloor.  Limiting the size of the mud pit improves simulation performance.  It also makes it possible to simulate different bottom materials, with different damping coefficients in each section.
 
-The model must contain a collision element in order to calculate its interactions with other objects, but the two models must be able to occupy the same space.  This is accomplished by including ` <collide_without_contact>true</collide_without_contact>` in the collision element of the sdf.  A visual element is optional.
+The model must contain a collision element in order to calculate its interactions with other objects, but the two models must be able to occupy the same space.  This is accomplished by including `<collide_without_contact>true</collide_without_contact>` in the collision element of the sdf.  A visual element is optional.
 
 The motion damping is implemented via the gazebo_mud plugin, which creates a temporary artificial joint between the mud object and all links which are tagged to interact with the mud, and a contact sensor.  
 
