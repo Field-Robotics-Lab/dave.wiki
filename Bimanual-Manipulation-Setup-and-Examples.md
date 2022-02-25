@@ -14,7 +14,7 @@ The process for configuring an arm is as follows, with files located in the `uuv
 3. Create a launch file to start all of these controllers. In our case, this launch file is `oberon7.launch` and includes a node to load ROS controllers.
 
 ### Dual Oberon7
-After configuring one arm, we can make small modifications to allow for N arms in a simulation. In this example, we add group namespaces to several files to allow us to add two arms to one simulation while not having to generate separate controller files.
+After configuring one arm, we can make small modifications to allow for _N_ arms in a simulation. In this example, we add group namespaces to several files to allow us to add two arms to one simulation while not having to generate separate controller files.
 
 To start the Gazebo simulation in an empty world, run
 ```
