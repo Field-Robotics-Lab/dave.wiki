@@ -17,5 +17,6 @@ Starting the Gazebo simulation in the `dave_ocean_waves.world` world.
 Once the simulation has started and controllers have been loaded, the MoveIt interface can be started along with RViz. Starting this prematurely will result in the example not working.
 ```roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch moveit_controller_manager:=rexrov```
 #### How to move the arms
+There are s
 ### Simple Rexrov Demo
-We can run a simple demo showing 
+We can run a simple demo showing a start sequence
