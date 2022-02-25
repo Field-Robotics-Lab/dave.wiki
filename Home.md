@@ -39,7 +39,9 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 * Check to make sure you meet the [[System Requirements]].
 * Follow the [Installation Tutorials](Installation) to set up your system.
 
-## Underwater Vehicle Models
+## Dave Models
+
+### Underwater Vehicle Models
 
 * [[New-Underwater-Vehicle]]: Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
 * Vehicle Models: Visual and physical models of existing vehicle platforms.  
@@ -47,8 +49,13 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
     * [Dave Glider Models](Glider-Models): Underwater and wave glider model examples.
     * [UUV Simulator Models](uuv_sim_vehicles): ROV and AUV models from UUV Simulator project.
 
-## Bathymetry Models
+### Bathymetry Models
+
 * [Bathymetry Models](Bathymetry-Models): Underwater heightmap included in the repository.
+
+### Object Models
+
+* [Object Models](Dave-Object-Models): A collection of useful objects for composing underwater search and manipulation scenarios.
 
 ## Perception and Sensing
 
