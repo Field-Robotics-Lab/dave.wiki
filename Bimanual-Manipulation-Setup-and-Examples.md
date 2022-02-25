@@ -1,3 +1,8 @@
+## Summary
+This example demonstrates three key developments
+- Configuring an arbitrary arm for MoveIt and Gazebo
+- Launch two robots in an environment as well as move_group modification
+- Add
 ### MoveIt
 
 
