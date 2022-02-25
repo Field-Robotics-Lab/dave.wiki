@@ -25,9 +25,9 @@ Once the controllers have loaded it is safe to start the MoveIt move group and R
 roslaunch oberon7_moveit_config oberon7_multi_planning_execution.launch
 ```
 Because we are treating each arm as a separate robot, this will bring up two RViz windows. Each robot can accept and execute a motion plan simultaneously, but are not aware of each other in terms of collision avoidance.
-| | |
-:-----------:|:-----------:
-<img src="https://user-images.githubusercontent.com/8268930/154535219-23ec0f52-8197-43b8-9cb0-76baf48d3ce0.png" height="250" width="400"/> | <img src="https://user-images.githubusercontent.com/8268930/154535236-ececfd58-18db-4c67-8210-6fdefacbe407.png" width="400" height="250"/>
+<p align="center">
+<img src="https://user-images.githubusercontent.com/8268930/154535219-23ec0f52-8197-43b8-9cb0-76baf48d3ce0.png" height="250" width="400"/> <img src="https://user-images.githubusercontent.com/8268930/154535236-ececfd58-18db-4c67-8210-6fdefacbe407.png" width="400" height="250"/>
+</p>
 
 #### Generating Poses
 There are multiple ways of generating poses for each arm. For this demo we consider three of them, all of which require RViz.
@@ -49,14 +49,13 @@ Once the simulation has started and controllers have been loaded, the MoveIt int
 ```
 roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch moveit_controller_manager:=rexrov
 ```
-| | |
-:-----------:|:-----------:
-<img src="https://user-images.githubusercontent.com/8268930/154536497-3e6a86dc-c463-436c-ba23-f44beef83aec.png" width="400" height="250"/> | <img src="https://user-images.githubusercontent.com/8268930/154536507-549f330e-6eb0-4a27-9937-9859da79f5fe.png" width="400" height="250"/>
+<p align="center">
+<img src="https://user-images.githubusercontent.com/8268930/154536497-3e6a86dc-c463-436c-ba23-f44beef83aec.png" width="400" height="250"/> <img src="https://user-images.githubusercontent.com/8268930/154536507-549f330e-6eb0-4a27-9937-9859da79f5fe.png" width="400" height="250"/></p>
 #### How to move the arms
 
 ### Simple Rexrov Demo
 <p align="center">
-<img src=https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif/>
+<img src="https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif"/>
 </p>
 
 
