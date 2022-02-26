@@ -11,6 +11,24 @@ source ~/uuv_ws/devel/setup.bash
 ```
 Optionally, you may wish to add `source ~/uuv_ws/devel/setup.bash` to your `.bashrc` file.
 
+### Experimental
+
+An alternative to `catkin_make` is to use the newer `catkin build`:
+```
+sudo apt-get update
+sudo apt-get install python3-catkin-tools
+
+# Optionally, you can configure to install the packages
+catkin config --install
+
+# Build
+catkin build
+
+# Source devel/setup.bash or install/setup.bash depending on whether you used the installation option
+```
+
+This is experimentally supported until all the CMake dependencies and installations in our packages have been tested.
+
 ## Test your Installation
 Test that the installation is working by running one of the Dave demos
 ```
