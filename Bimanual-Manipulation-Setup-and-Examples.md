@@ -2,7 +2,7 @@
 This example demonstrates three key developments
 - Configuring an arbitrary arm for MoveIt and Gazebo
 - Launch two robots in an environment as well as move_group modification
-- Add and configure two arms for RexROV then demonstrate key movements
+- Add and configure two arms for REXROV then demonstrate key movements
 ### MoveIt
 MoveIt is an open-source project that provides the tools to develop complex manipulation scenarios. It integrates a number of motion planning libraries. MoveIt runs on top of ROS and builds on ROS functionality.
 
@@ -53,14 +53,18 @@ From `oberon7_multi_planning_execution.launch`
 There are multiple ways of generating poses for each arm. For this demo we consider three of them, all of which require RViz.
 
 - Random goal pose
-- Drag group end-effector
 - Pre-saved poses
+- Drag group end-effector
+
+To choose a random goal pose, for an arm in RViz choose `<random valid>` in the "Goal State" drop down menu. Similarly, saved poses are avaiable under the "Start State" and "Goal State" drop down menus. To switch to the gripper, choose `hand` from the "Planning Group" drop down. The end effector can be more specifically moved by clicking and holding the highlighted coordinate frame and simply dragging it to the position you want the arm to move to.
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/8268930/155809278-c3cd32ef-4e4a-45c9-8ba9-b6ec4b95fda0.gif"/>
 </p>
 
-### Dual Oberon7 on RexROV
+### Dual Oberon7 on REXROV
+Adding two controllable arms to another robot requires a different solution to the `group ns` solution outlined above. In this case, the oberon7 xacro files were modified to accept a namespace value. This namespace is reflected in the controllers required to run each arm. There are pros and cons to this setup as well.
+
 Starting the Gazebo simulation in the `dave_ocean_waves.world` world.
 ```
 roslaunch dave_demo_launch dave_oberon7_moveit.launch
@@ -73,10 +77,14 @@ roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch
 <img src="https://user-images.githubusercontent.com/8268930/154536497-3e6a86dc-c463-436c-ba23-f44beef83aec.png" width="400" height="250"/> <img src="https://user-images.githubusercontent.com/8268930/154536507-549f330e-6eb0-4a27-9937-9859da79f5fe.png" width="400" height="250"/></p>
 
 #### How to move the arms
+The arms on the REXROV operate similarly to the independent Oberon7 arms in the previous example, despite significant differences in controllers and configuration. The easiest way to move them is via RViz or `joystick_control.launch`. However, for more advanced control, a ROS node can be created. 
 
-### Simple Rexrov Demo
+### Simple REXROV Demo
+This demo uses a ROS node to call the MoveIt move_groups to actuate each of the grippers and each of the arms. The code also demonstrates different methods for acquiring the pose of an object in coordinates that can be passed directly to the gripper.
 <p align="center">
 <img src="https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif"/>
 </p>
 
+Notes:
+- It is possible to control multiple arms simultaneously by adding move_groups to a new "umbrella" move_group. When this move_group is called, collision checking is disabled between arms. [Multi-Group MoveIt Tutorial PR](https://github.com/ros-planning/moveit_tutorials/pull/621)
 
