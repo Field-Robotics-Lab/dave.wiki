@@ -81,6 +81,21 @@ The arms on the REXROV operate similarly to the independent Oberon7 arms in the 
 
 ### Simple REXROV Demo
 This demo uses a ROS node to call the MoveIt move_groups to actuate each of the grippers and each of the arms. The code also demonstrates different methods for acquiring the pose of an object in coordinates that can be passed directly to the gripper.
+
+To run the demo, we follow the same procedure as above then run the node. Start by launch Gazebo and controllers
+```
+roslaunch dave_demo_launch dave_oberon7_moveit.launch
+```
+Once controllers are loaded and Gazebo is running launch MoveIt and RViz with
+```
+roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch moveit_controller_manager:=rexrov
+```
+Once RViz is loaded, you can run the node
+```
+rosrun dave_nodes bimanual_simple_demo.py
+```
+The result show each gripper opening and closing, and each arm extending and returning to a home position.
+
 <p align="center">
 <img src="https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif"/>
 </p>
