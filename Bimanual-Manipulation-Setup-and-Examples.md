@@ -29,6 +29,26 @@ Because we are treating each arm as a separate robot, this will bring up two RVi
 <img src="https://user-images.githubusercontent.com/8268930/154535219-23ec0f52-8197-43b8-9cb0-76baf48d3ce0.png" height="250" width="400"/> <img src="https://user-images.githubusercontent.com/8268930/154535236-ececfd58-18db-4c67-8210-6fdefacbe407.png" width="400" height="250"/>
 </p>
 
+In each of the two launch files for this example we added a `group ns`. This allows us to differentiate between the two arms, add a starting pose, define a parent to connect the arms to, and load ros controllers under each namespace in `oberon7_multi.launch`. 
+
+From `dave_two_arm_demo.launch`
+```
+<group ns="robot1">
+    <include file="$(find oberon7_gazebo)/launch/oberon7_multi.launch">
+        <arg name="xyzpos" value="0.0 0.0 2.0"/>
+        <arg name="parent" value="$(arg parent)"/>
+        <arg name="robot_name" value="robot1"/>
+    ...
+```
+From `oberon7_multi_planning_execution.launch`
+```
+<group ns="robot1">
+    <arg name="moveit_controller_manager" default="oberon7" />
+    ...
+    <include file="$(find oberon7_moveit_config)/launch/move_group.launch"> 
+    ...
+```
+
 #### Generating Poses
 There are multiple ways of generating poses for each arm. For this demo we consider three of them, all of which require RViz.
 
