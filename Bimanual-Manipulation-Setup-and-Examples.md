@@ -104,8 +104,8 @@ The result show each gripper opening and closing, and each arm extending and ret
 Using the effort controller for grasping, we are able to use one arm with the intent to stabilize while the other is free to continue with other tasks.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/8268930/156060089-21f52b72-5933-4141-a7fc-95fcf2c58218.png" width="512"/>
-<img src="https://user-images.githubusercontent.com/8268930/156059235-6398914f-d53e-4d78-b1da-369e73446682.gif" width="512"/>
+<img src="https://user-images.githubusercontent.com/8268930/156060089-21f52b72-5933-4141-a7fc-95fcf2c58218.png" width="400"/>
+<img src="https://user-images.githubusercontent.com/8268930/156059235-6398914f-d53e-4d78-b1da-369e73446682.gif" width="400"/>
 </p>
 
 Notes:
