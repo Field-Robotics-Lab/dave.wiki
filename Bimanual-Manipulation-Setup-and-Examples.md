@@ -100,6 +100,13 @@ The result show each gripper opening and closing, and each arm extending and ret
 <img src="https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif"/>
 </p>
 
+#### Stabilization
+Using the effort controller for grasping, we are able to use one arm with the intent to stabilize while the other is free to continue with other tasks.
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/8268930/156059235-6398914f-d53e-4d78-b1da-369e73446682.gif" width="512"/>
+</p>
+
 Notes:
 - It is possible to control multiple arms simultaneously by adding move_groups to a new "umbrella" move_group. When this move_group is called, collision checking is disabled between arms. [Multi-Group MoveIt Tutorial PR](https://github.com/ros-planning/moveit_tutorials/pull/621)
 
