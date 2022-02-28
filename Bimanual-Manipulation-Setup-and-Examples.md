@@ -101,7 +101,7 @@ The result show each gripper opening and closing, and each arm extending and ret
 </p>
 
 #### Stabilization
-Using the effort controller for grasping, we are able to use one arm with the intent to stabilize while the other is free to continue with other tasks.
+Using the effort controller for grasping, we are able to use one arm with the intent to stabilize while the other is free to continue with other tasks. Inspiration for bimanual manipulation is taken from [this "Oceaneering" video](https://www.youtube.com/watch?v=h-ke3Eux_rs&t=45s).
 
 <p align="center">
 <img src="https://user-images.githubusercontent.com/8268930/156060089-21f52b72-5933-4141-a7fc-95fcf2c58218.png" width="400"/>
