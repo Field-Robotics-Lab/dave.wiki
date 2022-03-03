@@ -1,5 +1,7 @@
 # Creating and Integrating a New U/W Vehicle
 
+Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
+
 In this example we will integrate a new robot with the name `smilodon`.
 
 ## Import visual and collision mesh files into proejct.
