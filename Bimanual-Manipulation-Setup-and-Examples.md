@@ -107,6 +107,9 @@ Using the effort controller for grasping, we are able to use one arm with the in
 <img src="https://user-images.githubusercontent.com/8268930/156060089-21f52b72-5933-4141-a7fc-95fcf2c58218.png" width="400"/>
 <img src="https://user-images.githubusercontent.com/8268930/156059235-6398914f-d53e-4d78-b1da-369e73446682.gif" width="400"/>
 </p>
+<p align="center">
+<img src="https://user-images.githubusercontent.com/8268930/156857620-084e4a53-5f21-4f36-9561-c1249cca1ec3.gif"/>
+</p>
 
 Notes:
 - It is possible to control multiple arms simultaneously by adding move_groups to a new "umbrella" move_group. When this move_group is called, collision checking is disabled between arms. [Multi-Group MoveIt Tutorial PR](https://github.com/ros-planning/moveit_tutorials/pull/621)
