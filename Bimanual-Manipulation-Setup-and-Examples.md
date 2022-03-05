@@ -3,6 +3,11 @@ This example demonstrates three key developments
 - Configuring an arbitrary arm for MoveIt and Gazebo
 - Launch two robots in an environment as well as move_group modification
 - Add and configure two arms for REXROV then demonstrate key movements
+
+<p align="center">
+<img src="https://user-images.githubusercontent.com/8268930/156857620-084e4a53-5f21-4f36-9561-c1249cca1ec3.gif"/>
+</p>
+
 ### MoveIt
 MoveIt is an open-source project that provides the tools to develop complex manipulation scenarios. It integrates a number of motion planning libraries. MoveIt runs on top of ROS and builds on ROS functionality.
 
@@ -106,9 +111,6 @@ Using the effort controller for grasping, we are able to use one arm with the in
 <p align="center">
 <img src="https://user-images.githubusercontent.com/8268930/156060089-21f52b72-5933-4141-a7fc-95fcf2c58218.png" width="400"/>
 <img src="https://user-images.githubusercontent.com/8268930/156059235-6398914f-d53e-4d78-b1da-369e73446682.gif" width="400"/>
-</p>
-<p align="center">
-<img src="https://user-images.githubusercontent.com/8268930/156857620-084e4a53-5f21-4f36-9561-c1249cca1ec3.gif"/>
 </p>
 
 Notes:
