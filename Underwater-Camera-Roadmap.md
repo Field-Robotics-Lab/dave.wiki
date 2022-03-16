@@ -1,4 +1,4 @@
-# Underwater Camera (Work in Progress)
+# Underwater Camera Roadmap (Work in Progress)
 
 ## Turbidity and Light Attenuation
 Turbidity and light attenuation are important underwater effects that give water its volume. In order to get some effects (volumetric shadows, god rays, etc…) working, water must be rendered as a volume / participating medium.
@@ -11,7 +11,7 @@ Create a fragment shader that calculates the in-scattering between the camera an
 ## Turbidity and Light Attenuation
 
 ### Approach 1: Create seamless animated spherical textures
-To simulate movement, we will create multiple different animated textures that contain backscatter with a transparent background. After rendering the scene normally, we will add a subpass that will render multiple spheres with the backscatter texture applied. The spheres should be rendered around the camera with increasing radii. As the camera moves around, the sphere that has just been passed through by the camera will be repositioned and rescaled. With proper fading values, the transition between spheres will be seamless.
+To simulate movement, one will create multiple different animated textures that contain backscatter with a transparent background. After rendering the scene normally, a subpass will be created that will render multiple spheres with the backscatter texture applied. The spheres should be rendered around the camera with increasing radii. As the camera moves around, the sphere that has just been passed through by the camera will be repositioned and rescaled. With proper fading values, the transition between spheres will be seamless.
 
 ### Approach 2: Generate a group of primitives to be rotationally rendered into the scene
 Before the renderpass, generate a group of primitives that will represent the particles in the backscatter. Add a subpass after the original renderpass that will render the generated primitives with a given shader.
@@ -31,7 +31,7 @@ Before the renderpass, generate a group of primitives that will represent the pa
 ### Approach 2: Physically accurate caustics (hard)
 
 ## Underwater Color Distortion
-A simple solution is to add a hue compositor, but in order to get a physically accurate representation of color distortion, we would need to calculate the water light absorption given a wavelength. This approach is more viable through ray tracing and monte carlo sampling but will be much harder to implement through a raster engine.
+A simple solution is to add a hue compositor, but in order to get a physically accurate representation of color distortion, one would need to calculate the water light absorption given a wavelength. This approach is more viable through ray tracing and monte carlo sampling but will be much harder to implement through a raster engine.
 
 ### Approach 1: Hue compositor
 
