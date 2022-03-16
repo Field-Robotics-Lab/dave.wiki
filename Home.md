@@ -68,6 +68,7 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
     * [DVL Seabed Gradient Estimation](DVL-Seabed-Gradient)
 * Sensor Tutorials:
     * [USBL Tutorial](usbl_tutorial)
+* [Underwater Camera Roadmap](Underwater-Camera-Roadmap)
 
 ## Subsea Manipulator Models and Manipulation Feature Demonstrations
 
