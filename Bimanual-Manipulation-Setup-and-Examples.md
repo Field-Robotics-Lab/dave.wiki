@@ -5,7 +5,8 @@ This example demonstrates three key developments
 - Add and configure two arms for REXROV then demonstrate key movements
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/8268930/156857620-084e4a53-5f21-4f36-9561-c1249cca1ec3.gif"/>
+<img src="https://user-images.githubusercontent.com/8268930/158883555-5c13c2ad-f80b-4595-b4f2-04ede3b23618.gif"/>
+<img src="https://user-images.githubusercontent.com/8268930/158883680-1fadc261-026e-4ef2-aa3a-28af7b43a8f3.gif"/>
 </p>
 
 ### MoveIt
