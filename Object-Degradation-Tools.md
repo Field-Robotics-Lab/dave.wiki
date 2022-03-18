@@ -16,6 +16,10 @@ See the README
 [here](https://github.com/Field-Robotics-Lab/dave/blob/273a2465f1a8566b015d58dc361ad225167f39e8/urdf/scripts/mesh_distortion/README.md)
 for documentation and tutorial.
 
+Example videos of Coke cans degraded to increased extents:
+- [Coke](https://user-images.githubusercontent.com/7608908/140995575-75c2d9de-6b2b-4904-ae80-b59311442e27.mp4)
+- [Coke Can](https://user-images.githubusercontent.com/7608908/140995592-db9bd2cc-29ee-4004-b412-a44cc50be284.mp4)
+
 ## Custom SDF model properties
 
 Custom model properties, achieved by
