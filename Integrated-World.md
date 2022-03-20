@@ -1,4 +1,4 @@
-# Integrated World
+# Introduction
 The integrated scenario in the Dave project embeds various models, sensors and other worlds in a single world to showcase modularity and simulation capability.
 
 ## Scene
