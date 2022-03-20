@@ -1,0 +1,14 @@
+# Integrated World
+The integrated scenario in the Dave project embeds various models, sensors and other worlds in a single world to showcase modularity and simulation capability.
+
+## Scene
+
+![new_world](https://user-images.githubusercontent.com/24695820/159145007-1544f8a0-3d79-4b14-bb78-37ac3af41d38.gif)
+![map](https://user-images.githubusercontent.com/24695820/159145769-1231ee33-78e3-49e4-b1a7-65ac05ab9e1e.png)
+
+
+## Usage
+Still WIP, checkout `feature/integrated_world` branch and
+`roslaunch dave_demo_launch dave_integrated_demo.launch`
+
+
