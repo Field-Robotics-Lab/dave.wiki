@@ -3,6 +3,7 @@ The integrated scenario in the Dave project embeds various models, sensors and o
 
 ## Scene
 
+The seafloor is a 0.1 scaled Santorini bathymetry model.
 ![new_world](https://user-images.githubusercontent.com/24695820/159145007-1544f8a0-3d79-4b14-bb78-37ac3af41d38.gif)
 ![map](https://user-images.githubusercontent.com/24695820/159145769-1231ee33-78e3-49e4-b1a7-65ac05ab9e1e.png)
 
