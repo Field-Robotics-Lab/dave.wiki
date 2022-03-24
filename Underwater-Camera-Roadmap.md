@@ -12,6 +12,7 @@ It becomes much more difficult to see at depths so a light source near the camer
 Create a fragment shader that calculates the in-scattering between the camera and the current fragment. Calculate the reflectance of the fragment surface and combine the two calculations to get the output color.
 
 ## Backscatter
+Reflections from particles / dust floating around in water produces backscatter. To best demonstrate the effect, the particles should be animated and should also have their reflections attenuated.
 
 <img src="https://user-images.githubusercontent.com/14305903/159775337-76999059-a53d-475a-b94e-24abacd05492.png" width=45% height=45%>
 <img src="https://user-images.githubusercontent.com/14305903/159775339-7add24dc-a7bb-417e-83eb-5592897b1192.png" width=45% height=45%>
