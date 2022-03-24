@@ -38,4 +38,9 @@ roslaunch uuv_dave joy_thrusterop.launch namespace:=caldus
 
 [[/images/caldus.png|alt=rov]]
 
+### Virgil
+```
+roslaunch dave_robot_launch virgil.launch
+```
+![virgil](https://user-images.githubusercontent.com/8268930/159816122-97fae421-ac6a-47f6-b344-06375ccff1d1.png)
 
