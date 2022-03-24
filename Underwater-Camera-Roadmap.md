@@ -28,6 +28,7 @@ Before the renderpass, generate a group of primitives that will represent the pa
 
 ## Underwater Volumetric Shadows
 #### Requires: Turbidity and Light Attenuation for a participating media
+Since the turbidity effect renders water as a volume, lights should be able to cast shadows on the volume.
 
 <img src="https://user-images.githubusercontent.com/14305903/159775384-17b24a85-2cd3-4723-943e-bdffda239fa0.png" width=45% height=45%>
 <img src="https://user-images.githubusercontent.com/14305903/159775388-f90d9e1e-f379-4ffc-bbff-fb3e37846ac9.png" width=45% height=45%>
@@ -51,7 +52,7 @@ A simple solution is to add a hue compositor, but in order to get a physically a
 Camera distortion is already implemented in both Gazebo Classic and Ignition. Parameters can set the lens to have a barrel or pincushion distortion.
 
 ### Approach 1: Already implemented
-To create either a pincushion or a barrel distortion, adjust the SDF distortion values for the camera.
+To create either a pincushion or barrel distortion, adjust the SDF distortion values for the camera.
 
 ## Underwater Lights
 
