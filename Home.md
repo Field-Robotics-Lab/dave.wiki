@@ -45,9 +45,10 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 
 * [[New-Underwater-Vehicle]]: Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
 * Vehicle Models: Visual and physical models of existing vehicle platforms.  
-    * [Dave ROV Models](vehicle_examples): Custom ROV's
+    * [Dave Robotic Models](vehicle_examples): ROV and AUV models with traditional propulsion.
     * [Dave Glider Models](Glider-Models): Underwater and wave glider model examples.
     * [UUV Simulator Models](uuv_sim_vehicles): ROV and AUV models from UUV Simulator project.
+* [Gamepad Teleoperation Mapping](Logitech-F310-Gamepad-Mapping): Default mapping of gamepad interface to thruster allocation and manipulators.
 
 ### Bathymetry Models
 
