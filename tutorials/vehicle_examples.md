@@ -8,7 +8,7 @@ To spawn a collection of the DAVE models in the same Gazebo world, run
 roslaunch dave_robot_launch uuv_collection.launch paused:=true
 ```
 
-which should generate a view like this,
+which should generate a view like this (sans text labels),
 
 ![dave_collective_annote](https://user-images.githubusercontent.com/8921143/159903174-8c82c247-8aa1-46b5-b411-dca24cc4c3ad.png)
 
