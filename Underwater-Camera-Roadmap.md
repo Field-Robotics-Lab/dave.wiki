@@ -51,6 +51,7 @@ A simple solution is to add a hue compositor, but in order to get a physically a
 Camera distortion is already implemented in both Gazebo Classic and Ignition. Parameters can set the lens to have a barrel or pincushion distortion.
 
 ### Approach 1: Already implemented
+To create either a pincushion or a barrel distortion, adjust the SDF distortion values for the camera.
 
 ## Underwater Lights
 
