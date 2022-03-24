@@ -60,7 +60,7 @@ The state at which the plug can move freely in the world.  In this state, the pl
 When the plugin transitions to the joined state, a prismatic joint is dynamically created to bind the plug to the socket. The plug can be pushed towards or pulled away from the the socket when it is in this state, but the joint eliminates all other degrees of freedom to facilitate insertion of the plug (as a door key hole guides the key into the lock). This provides a more robust mechanism for maintaining alignment than relying on the physical geometry of the socket.  Once the plug is inserted all of the way into the socket and the force applied to the socket exceeds the mating force, the plugin transitions into the the fixed state.
 
 ### Fixed State
-Upon transitioning to the fixed state, the limits of the prismatic joint are set to zero to fix the plug into position.  To release the plug from the socket, a pulling force on the plug must be applied using the UUV's manipulator arm's fingers. When the force exceeds the specified unmating force, the plut-to-socket joint is destroyed and the plugin transitions back to the free state.
+Upon transitioning to the fixed state, the limits of the prismatic joint are set to zero to fix the plug into position.  To release the plug from the socket, a pulling force on the plug must be applied using the UUV's manipulator arm's fingers. When the force exceeds the specified unmating force, the plug-to-socket joint is destroyed and the plugin transitions back to the free state.
 
 A timer is utilized to prevent the plugin from immediately transitioning back to the joined state (after unmating, the plug will be within the alignment and range tolerances).
 
