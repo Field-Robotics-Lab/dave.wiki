@@ -10,7 +10,7 @@ roslaunch dave_robot_launch uuv_collection.launch paused:=true
 
 which should generate a view like this,
 
-![collective](https://user-images.githubusercontent.com/8921143/159902976-3c9b2943-e81a-4779-b595-69da481a3649.png)
+![dave_collective_annote](https://user-images.githubusercontent.com/8921143/159903174-8c82c247-8aa1-46b5-b411-dca24cc4c3ad.png)
 
 Note that the functionality (closed-loop control, teleoperation, etc.) is not setup in this collective example, but is illustrated for each vessel in the examples below.
 
