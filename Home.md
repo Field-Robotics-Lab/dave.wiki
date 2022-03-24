@@ -67,6 +67,7 @@ Dave depends upon ROS Noetic and Gazebo 11 - with community support for previous
 * [Doppler Velocity Logger Examples](whn_dvl_examples)
     * [DVL Water Tracking and Current Profiling](DVL-Water-Tracking)
     * [DVL Seabed Gradient Estimation](DVL-Seabed-Gradient)
+* [3D Underwater Lidar](3D-Underwater-Lidar)
 * Sensor Tutorials:
     * [USBL Tutorial](usbl_tutorial)
 * [Underwater Camera Roadmap](Underwater-Camera-Roadmap)
