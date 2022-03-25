@@ -38,6 +38,7 @@ The plugin is defined at `.world` file and would require input settings used for
    # For initial lat/lon spawning
    sudo apt-get install python3-gdal
    # For GPS Viewer
+   sudo apt-get install libxtst6
    # Install required python3 modules
    pip3 install folium PyQtWebEngine pyqt5-tools
    ```
