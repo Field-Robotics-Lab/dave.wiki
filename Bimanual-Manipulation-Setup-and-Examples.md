@@ -85,7 +85,16 @@ roslaunch rexrov_oberon7_moveit rexrov_dual_arm_moveit_planning_execution.launch
 #### How to move the arms
 The arms on the REXROV operate similarly to the independent Oberon7 arms in the previous example, despite significant differences in controllers and configuration. The easiest way to move them is via RViz or `joystick_control.launch`. However, for more advanced control, a ROS node can be created. 
 
-### Simple REXROV Demo
+### Choosing a Controller
+The bimanual manipulator example has been built with two controllers: a position controller, and an effort controller. The position controller may be used when the position of the arm and gripper is of interest. In cases such as gripping or force-feedback applications, the effort controllers are likely to be most appropriate. While we can mix position and effort controllers, for the demo below we configure the example with the effort controllers. 
+
+To ensure the example uses the effort controllers there are two steps:
+1. in `dave_demo_launch/launch/dave_oberon7_moveit.launch`, ensure that the `controller_type` argument is set to `effort`
+2. in `oberon7_moveit_config/config/dual_controllers.yaml`, ensure that the position controllers, such as `arm_position_l`, are commented out.
+
+Once complete, move on to the next section to launch the demo.
+
+### Simple RexROV Demo
 This demo uses a ROS node to call the MoveIt move_groups to actuate each of the grippers and each of the arms. The code also demonstrates different methods for acquiring the pose of an object in coordinates that can be passed directly to the gripper.
 
 To run the demo, we follow the same procedure as above then run the node. Start by launch Gazebo and controllers
@@ -100,18 +109,17 @@ Once RViz is loaded, you can run the node
 ```
 rosrun dave_nodes bimanual_simple_demo.py
 ```
-The result show each gripper opening and closing, and each arm extending and returning to a home position.
+The resulting example shows a sequence of actions which includes both arms and grippers. The left arm moves into a grasping position and the respective gripper opens. The end effector is moved to the static bar. The gripper closes around the bar. Next, the right arm moves into a grasping position. For this action, we added a helper function that reads the state of the target and converts it into a pose that can be sent to the MoveIt commander. The result is a movement that is robust to small variations caused by the first gripping maneuver. The responsible function is `get_target_pose()` in `bimanual_simple_demo.py`.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/8268930/155808690-5cfca366-fe4b-43a7-ba13-5eaaff67c4f3.gif"/>
+<img src="https://user-images.githubusercontent.com/8268930/158883555-5c13c2ad-f80b-4595-b4f2-04ede3b23618.gif"/>
 </p>
 
 #### Stabilization
-Using the effort controller for grasping, we are able to use one arm with the intent to stabilize while the other is free to continue with other tasks. Inspiration for bimanual manipulation is taken from [this "Oceaneering" video](https://www.youtube.com/watch?v=h-ke3Eux_rs&t=47s).
+Using the previously mentioned effort controller for grasping, we are able to use one arm with the intent to stabilize while the other is free to continue with other tasks. Inspiration for bimanual manipulation is taken from [this "Oceaneering" video](https://www.youtube.com/watch?v=h-ke3Eux_rs&t=47s). While we could instantiate a link representative of a "grasp", we chose to modify our effort controller parameters to support grasping we considered "reasonable". In this case, controller goal and trajectory constraints, and maximum effort and friction values specific to the gripper were tested until a reliable grasping capability was achieved. It is worth noting that the object being grasped has a significant impact on graspability. In the case of the pot and static rod in this example, friction values were added to the model files/definitions.
 
 <p align="center">
-<img src="https://user-images.githubusercontent.com/8268930/156060089-21f52b72-5933-4141-a7fc-95fcf2c58218.png" width="400"/>
-<img src="https://user-images.githubusercontent.com/8268930/156059235-6398914f-d53e-4d78-b1da-369e73446682.gif" width="400"/>
+<img src="https://user-images.githubusercontent.com/8268930/158883680-1fadc261-026e-4ef2-aa3a-28af7b43a8f3.gif"/>
 </p>
 
 Notes:
