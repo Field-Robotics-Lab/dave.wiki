@@ -1,16 +1,21 @@
 # Introduction
-In the integrated scenario we render different vehicle and object models in a single world. Our goal is to show that all these individual models can seamlessly function together.
+In the integrated scenario we render different task scenarios in a single world. Our goal is to show that all these individual models can seamlessly function together. This world is filled with multiple vehicles, representative environments and object models to illustrate simulation capability and facilitate multiple missions.
 
-## Scene
-
-The world's seabed is a scaled Santorini bathymetry including high regions and relatively flat floor in a small area. It features two mud pits one with variable depth and the other of constant depth that follows the terrain. There's a coupled electrical flying lead and bimanual demo.
-
+# Scene
+The world's seabed is a scaled Santorini bathymetry including high regions and relatively flat floor in a small area. The gif shows a Rexrov UUV spawing above central mound.
 
 ![new_world](https://user-images.githubusercontent.com/24695820/159145007-1544f8a0-3d79-4b14-bb78-37ac3af41d38.gif)
-![DAVE Integrated world schematic (1)](https://user-images.githubusercontent.com/24695820/160063336-b321f60d-6383-4a62-8a4a-447e59e83bd2.jpg)
+
+Ref the GUI screenshot below, starting from bottom, the world features two mud pits: one with variable depth and the other of constant depth that follows the terrain.  a anchor to drag through mud.
+On the top left, there's a combined the electrical lead and bimanual demo with a dual arm Rexrov.
+Added new object models with degraded object manipulation.
+Multiple UUVs teleoperated using separate joysticks and arms commanded via MoveIt.
+Teleporting the desired UUV to the various demo stations.
+
+![DAVE Integrated world schematic](https://user-images.githubusercontent.com/24695820/160191650-973af7b8-0cab-4335-999b-7d0a222bbdb5.jpg)
 
 
-## Usage
+# Usage
 To launch the demo world
 ```bash
 roslaunch dave_demo_launch dave_integrated_demo.launch
@@ -53,4 +58,5 @@ rosrun dave_nodes bimanual_integrated_world.py
 ```
 The user can teleoperate the UUV via `js1` to finish the insertion.
 
+# End Note
 
