@@ -6,11 +6,14 @@ The world's seabed is a scaled Santorini bathymetry including high regions and r
 
 ![new_world](https://user-images.githubusercontent.com/24695820/159145007-1544f8a0-3d79-4b14-bb78-37ac3af41d38.gif)
 
-Ref the GUI screenshot below, starting from bottom, the world features two mud pits: one with variable depth and the other of constant depth that follows the terrain.  a anchor to drag through mud.
-On the top left, there's a combined the electrical lead and bimanual demo with a dual arm Rexrov.
-Added new object models with degraded object manipulation.
-Multiple UUVs teleoperated using separate joysticks and arms commanded via MoveIt.
-Teleporting the desired UUV to the various demo stations.
+Refer the GUI screenshot below. 
+Starting from bottom, the world features two mud pits: one with variable depth and the other of constant depth that follows the terrain. 
+
+On the top left, there's a combined the [Electrical Mating Plugin](Electrical-Plug-Mating-Plugin) and [Bimanual Manipulation](Bimanual-Manipulation-Setup-and-Examples) demos with a dual arm Rexrov.
+
+Additionally, there are new [Object Models](Dave-Object-Models) for the robot to interact with. Some objects are simulated to be physically degraded (which can be manipulated as well).
+
+Lastly, featuring multiple UUVs teleoperated using separate joysticks and arms commanded via MoveIt. These UUVs can be teleported to the various demo stations in the world. Check Usage for details.
 
 ![DAVE Integrated world schematic](https://user-images.githubusercontent.com/24695820/160191650-973af7b8-0cab-4335-999b-7d0a222bbdb5.jpg)
 
@@ -59,4 +62,7 @@ rosrun dave_nodes bimanual_integrated_world.py
 The user can teleoperate the UUV via `js1` to finish the insertion.
 
 # End Note
-
+This scenario is an example of many possible complex simulated underwater environments that could be created with DAVE. 
+Some next steps in this particular example are:
+* Adding the [Multibeam Forward Looking Sonar](Multibeam-Forward-Looking-Sonar) and process the range data of the environment and objects.
+* Changing GUI camera view angles after the vehicle is teleported.
