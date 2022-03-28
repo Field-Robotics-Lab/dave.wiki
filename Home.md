@@ -5,6 +5,7 @@ Dave is a simulation environment to support the rapid testing and evaluation of 
 ## Quick Start 
 
 * For a high-level overview of the project, see the release highlight videos:
+    * [Release 4.3.1 Highlight Video, March 2022](https://www.youtube.com/watch?v=D92mr3Rrsno)
     * [Release 2.0.0 Highlight Video, September 2020](https://vimeo.com/462024036)
         * Narrated version of the [Electrical Mating](https://vimeo.com/463124725) demonstration.
     * [Release 1.0.0 Highlight Video, June 2020](https://vimeo.com/426414758).
