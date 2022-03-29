@@ -7,7 +7,7 @@ Dave is a simulation environment to support the rapid testing and evaluation of 
 * For a high-level overview of the project, see the release highlight videos:
     * [Release 4.3.1 Highlight Video, March 2022](https://www.youtube.com/watch?v=5HixvTjXzsg)
 
-      [![Release 4.3.1 Highlight Video](https://user-images.githubusercontent.com/7955120/160326859-5e360b2b-c45f-4900-9750-6803cce6fa46.png)](https://www.youtube.com/watch?v=D92mr3Rrsno)
+      [![Release 4.3.1 Highlight Video](https://user-images.githubusercontent.com/7955120/160326859-5e360b2b-c45f-4900-9750-6803cce6fa46.png)](https://www.youtube.com/watch?v=5HixvTjXzsg)
 
     * [Release 2.0.0 Highlight Video, September 2020](https://vimeo.com/462024036)
         * Narrated version of the [Electrical Mating](https://vimeo.com/463124725) demonstration.
