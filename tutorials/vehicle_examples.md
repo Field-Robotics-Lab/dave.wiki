@@ -54,5 +54,11 @@ roslaunch uuv_dave joy_thrusterop.launch namespace:=caldus
 ```
 roslaunch dave_robot_launch virgil.launch
 ```
+which includes gamepad telop following the convention [Gamepad Teleoperation Mapping](Logitech-F310-Gamepad-Mapping).
+
+
 ![virgil](https://user-images.githubusercontent.com/8268930/159816122-97fae421-ac6a-47f6-b344-06375ccff1d1.png)
+
+![Screenshot from 2022-03-29 20-52-47](https://user-images.githubusercontent.com/8921143/160748177-ccdee20d-4b36-4f7b-b507-796a1a592773.png)
+
 
