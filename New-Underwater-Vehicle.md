@@ -1,16 +1,38 @@
 # Creating and Integrating a New U/W Vehicle
 
-Given a visual and dynamic model of an underwater vehicle, how to instantiate the model in Gazebo.
+Given a visual and dynamic model of an underwater vehicle, this page discuses how to instantiate the model in Gazebo.
 
-In this example we will integrate a new robot with the name `smilodon`.
+In this example we will integrate a new robot with the name `virgil` that already has visual/collision meshes as well as a texture image file.
 
-## Import visual and collision mesh files into proejct.
+Much of the content in this page has its foundation in the RexROV from `uuv_simulator`
 
-Assumes we start with visual/collision meshes and texture image files.
+The final description for the robot discussed on this page can be found in `dave/urdf/robots/virgil_description`
 
-1. Create a new ROS project: `smilodon_gazebo`, add a `meshes` directory and copy the mesh files and image file.  
-2. May be necessary to edit the visual mesh file to link to the correct texture filename.  Simply search for image in the .dae file and replace as necessary.
-3. Check the visual mesh by importing the mesh using blender and/or meshlab.
+## Overview
+1. Create Directories and Import Mesh Files
+2. Build URDF
+3. Add thrusters
+4. Add sensors
+5. Add joystick control
+6. Create launch files to test
+
+## Create Directories and Import Mesh Files
+First, locate the `dave/urdf/robots` directory. This directory is the home to a variety of robot descriptions. We'll create package for our new robot, virgil, by running `catkin_create_pkg virgil_description`. In the newly created `virgil_description` directory, create three directories: `meshes`, `launch`, and `urdf`. You will not need the `src` directory, so you can delete it.
+
+Add your meshes and textures to the `meshes` directory. 
+
+Ex. In `virgil_description/meshes` the contents are `virgil.dae`, `virgil_diffuse.png`, and `virgil_prop.dae`. These are the mesh for the main body of the UUV, the texture image, and the mesh for the propellers respectively.
+
+Note: It may be necessary to edit the mesh file to link to the correct texture filename.
+
+## Add thrusters
+
+## Add sensors
+
+## Add joystick control
+
+## Create launch files to test
+
 
 ## Launch a world, spawn the robot from URDF
 
@@ -35,7 +57,7 @@ In `smilodon_gazebo/urdf` create `smilodon_gazebo.xacro` to do the following...
 
 Note: It is sometimes handy during testing to set `<neutrally_buoyant>1</neutrally_buoyant>` within the parameters for the `uuv_underwater_object_ros_plugin`.
 
-### Test
+## Test
 
 ```
 roslaunch smilodon_gazebo smilodon.launch 
