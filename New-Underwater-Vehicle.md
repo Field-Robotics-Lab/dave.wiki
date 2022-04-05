@@ -2,6 +2,11 @@
 
 Given a visual and dynamic model of an underwater vehicle, this page discuses how to instantiate the model in Gazebo.
 
+<p align="center">
+<img src="https://user-images.githubusercontent.com/8268930/161824116-4142af5d-b4ab-42e7-9f28-fc85569cf993.gif"/>
+</p>
+
+
 In this example we will integrate a new robot with the name `virgil` that already has visual/collision meshes as well as a texture image file.
 
 Much of the content in this page has its foundation in the RexROV from `uuv_simulator`
