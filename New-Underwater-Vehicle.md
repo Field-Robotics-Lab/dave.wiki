@@ -136,7 +136,7 @@ There are a number of sensors available in DAVE. For virgil, we include the requ
 ```
 
 ## Add joystick control
-`virgil_thrusterop.py` defines the mapping between the joystick, such as a PS4 controller, and the thrusters on the vehicle. This mapping should correspond to [this guide](https://github.com/Field-Robotics-Lab/dave/wiki/Logitech-F310-Gamepad-Mapping). As an example, there are three vertical thrusters on virgil. They are operated via the number 1 axis on the joystick. The values from the joystick are multiplied by a gain which scales the magnitude of the thrust as well as the direction. For axis 1 (up and down)
+`/dave/examples/dave_nodes/src/virgil_thrusterop.py` defines the mapping between the joystick, such as a PS4 controller, and the thrusters on the vehicle. This mapping should correspond to [this guide](https://github.com/Field-Robotics-Lab/dave/wiki/Logitech-F310-Gamepad-Mapping). As an example, there are three vertical thrusters on virgil. They are operated via the number 1 axis on the joystick. The values from the joystick are multiplied by a gain which scales the magnitude of the thrust as well as the direction. For axis 1 (up and down)
 ```
         # Put thruster gains into dict
         self.gain_dict = dict()
@@ -155,8 +155,47 @@ There are a number of sensors available in DAVE. For virgil, we include the requ
 where 4, 5, 6 are the thruster ids.
 
 ## Create launch files to test
+In `/virgil_description/launch` we'll create `upload_virgil.launch`. This will be called from our main launch file
 
-1. Start gazebo with an underwater world.
+The launch file for virgil is `dave/examples/dave_robot_launch/launch/virgil.launch`.
+
+We first start gazebo with an underwater world. 
+```
+	<arg name="gui" default="true"/>
+	<arg name="paused" default="false"/>
+	<arg name="world_name" default="$(find dave_worlds)/worlds/dave_ocean_waves.world"/>
+	<arg name="namespace" default="virgil"/>
+	<arg name="velocity_control" default="false"/>
+	<arg name="joy_id" default="0"/>
+	<arg name="debug" default="false"/>
+	<arg name="verbose" default="false"/>
+	<arg name="x" default="6"/>
+	<arg name="y" default="4"/>
+	<arg name="z" default="-93"/>
+	<arg name="roll" default="0"/>
+	<arg name="pitch" default="0"/>
+	<arg name="yaw" default="0"/>
+
+	<!-- Use Gazebo's empty_world.launch with dave_ocean_waves.world -->
+	<include file="$(find gazebo_ros)/launch/empty_world.launch">
+		<arg name="world_name" value="$(arg world_name)"/>
+		<arg name="paused" value="$(arg paused)"/>
+		<arg name="use_sim_time" value="true"/>
+		<arg name="gui" value="$(arg gui)"/>
+		<arg name="headless" value="false"/>
+		<arg name="debug" value="$(arg debug)"/>
+		<arg name="verbose" value="$(arg verbose)"/>
+	</include>
+```
+then call the upload launch file we created as well as the thrusterop file we created.
+```
+  	<include file="$(find virgil_description)/launch/upload_virgil.launch"/>
+
+  	<include file="$(find dave_nodes)/launch/virgil_thrusterop.launch">
+    	<arg name="joy_id" value="$(arg joy_id)"/>
+    	<arg name="namespace" value="$(arg namespace)"/>
+  	</include>
+```
 2. Load the robot URDF (see next step) to the parameter server
 3. Spawn the robot in the world
 4. Start `robot_state_publisher` node
