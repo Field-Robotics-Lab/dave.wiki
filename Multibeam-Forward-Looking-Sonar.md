@@ -616,7 +616,7 @@ Multibeam sonar can be used for detection of degradation in the objects. To real
 
 
 # Acknowledge
-- Woensug Choi
+- Woen-Sug Choi
 - Brian Bingham
 - Duane Davis
 - Derek Olsen
