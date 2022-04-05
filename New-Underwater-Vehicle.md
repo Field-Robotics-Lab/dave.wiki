@@ -18,11 +18,11 @@ The final description for the robot discussed on this page can be found in `dave
 7. Create launch files to test
 
 ## Create Directories and Import Mesh Files
-First, locate the `dave/urdf/robots` directory. This directory is the home to a variety of robot descriptions. We'll create package for our new robot, virgil, by running `catkin_create_pkg virgil_description`. In the newly created `virgil_description` directory, create three directories: `meshes`, `launch`, and `urdf`. You will not need the `src` directory, so you can delete it.
+First, locate the `dave/urdf/robots` directory. This directory is the home to a variety of robot descriptions. We'll create a package for our new robot by running `catkin_create_pkg virgil_description`. In the newly created `virgil_description` directory create three directories: `meshes`, `launch`, and `urdf`. You will not need the `src` directory, so you can delete it.
 
 Add your meshes and textures to the `meshes` directory. 
 
-Ex. In `virgil_description/meshes` the contents are `virgil.dae`, `virgil_diffuse.png`, and `virgil_prop.dae`. These are the mesh for the main body of the UUV, the texture image, and the mesh for the propellers respectively.
+Ex. In `virgil_description/meshes` the contents are `virgil.dae`, `virgil_diffuse.png`, and `virgil_prop.dae`. These are the meshes for the main body of the UUV, the texture image, and the mesh for the propellers respectively.
 
 Note: It may be necessary to edit the mesh file to link to the correct texture filename.
 
@@ -97,7 +97,7 @@ We will define our thrusters in our current `.xacro` file, but they can be defin
     <xacro:include filename="$(find uuv_descriptions)/urdf/common.urdf.xacro"/>
     <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/thruster_snippets.xacro"/>
 ```
-Next we define the thruster macro which accepts a `origin` and `thruster_id` arguments. The `origin` refers to the respective locations and orientations of each of the thrusters/propellers and the `thruster_id` allows us to identify each thruster individually which will be required when we setup joystick control.
+Next we define the thruster macro which accepts an `origin` and `thruster_id` arguments. The `origin` refers to the respective locations and orientations of each of the thrusters/propellers and the `thruster_id` allows us to identify each thruster individually which will be required when we setup joystick control.
 ```
     <xacro:macro name="thruster_macro" params="thruster_id *origin">
         <xacro:thruster_module_first_order_basic_fcn_macro 
@@ -125,7 +125,7 @@ Note: We can superimpose propellers on the vehicle mesh
  [thruster_snippets.xacro](https://github.com/uuvsimulator/uuv_simulator/blob/master/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/urdf/thruster_snippets.xacro) definitions which make use of the [ThrusterROSPlugin](https://github.com/uuvsimulator/uuv_simulator/blob/master/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/ThrusterROSPlugin.cc)
 
 ## Add sensors
-There are a number of sensors available in DAVE. For virgil, we include the required sensor files as well as our own `virgil_sensors.xacro` which defines which sensors are used and where they are placed on the vehicle
+There are a number of sensors available in DAVE. In `virgil.xacro`, we include the required sensor files as well as `virgil_sensors.xacro`. `virgil_sensors.xacro` defines which sensors are used and where they are placed on the vehicle
 ```
     <!-- Includes -->
     <xacro:property name="namespace" value="$(arg namespace)"/>
@@ -155,11 +155,29 @@ There are a number of sensors available in DAVE. For virgil, we include the requ
 where 4, 5, 6 are the thruster ids.
 
 ## Create launch files to test
-In `/virgil_description/launch` we'll create `upload_virgil.launch`. This will be called from our main launch file
+We need to create three launch files to load virgil into a world and allow us to control it with our teleoperation node.
+In `/virgil_description/launch` we'll create `upload_virgil.launch`. This will be called from our main launch file, `virgil.launch`. `upload_virgil.launch` contains the `xacro` command which parses `virgil.xacro` and passes arguments
+```
+	<arg name="namespace" default="virgil"/>
+	<arg name="debug" default="false"/>
+	<param name="/$(arg namespace)/virgil" command="$(find xacro)/xacro '$(find virgil_description)/urdf/virgil.xacro' debug:=$(arg debug) namespace:=$(arg namespace)"/>
+```
+In `dave_nodes/launch` we create the `virgil_thrusterop.launch` file which runs the `joy_node` as well as the `virgil_thrusterop.py` node we created
+```
+  <arg name="joy_id" default="0"/>
+  <arg name="namespace" default="virgil"/>
 
-The launch file for virgil is `dave/examples/dave_robot_launch/launch/virgil.launch`.
+  <node pkg="joy" type="joy_node" name="joystick">
+    <param name="autorepeat_rate" value="10"/>
+    <param name="dev" value="/dev/input/js$(arg joy_id)"/>
+  </node>
 
-We first start gazebo with an underwater world. 
+  <node pkg="dave_nodes" type="virgil_thrusterop.py" name="virgil_thrusterop"
+  output="screen">
+    <param name="namespace" value="$(arg namespace)"/>
+  </node>
+```
+The launch file for virgil is `dave/examples/dave_robot_launch/launch/virgil.launch`. We first start gazebo with an underwater world. 
 ```
 	<arg name="gui" default="true"/>
 	<arg name="paused" default="false"/>
@@ -187,7 +205,7 @@ We first start gazebo with an underwater world.
 		<arg name="verbose" value="$(arg verbose)"/>
 	</include>
 ```
-then call the upload launch file we created as well as the thrusterop file we created.
+then call the upload launch file we created as well as the thrusterop launch file we created.
 ```
   	<include file="$(find virgil_description)/launch/upload_virgil.launch"/>
 
@@ -196,30 +214,32 @@ then call the upload launch file we created as well as the thrusterop file we cr
     	<arg name="namespace" value="$(arg namespace)"/>
   	</include>
 ```
-2. Load the robot URDF (see next step) to the parameter server
-3. Spawn the robot in the world
-4. Start `robot_state_publisher` node
+Finally, we spawn the robot in the world and start `robot_state_publisher` node
+```
+  	<node name="spawn_virgil" pkg="gazebo_ros" type="spawn_model"
+  		respawn="false" output="screen"
+  		args="-urdf -x $(arg x) -y $(arg y) -z $(arg z) -R $(arg roll) -P $(arg pitch) -Y $(arg yaw) -model $(arg namespace) -param /$(arg namespace)/virgil"/>
+
+  	<node name="robot_state_publisher" pkg="robot_state_publisher" type="robot_state_publisher" respawn="true" output="screen">
+  		<remap from="robot_description" to="/$(arg namespace)/virgil"/>
+  	</node>
+```
 
 ## Test
-
+To test our new robot, run
 ```
-roslaunch smilodon_gazebo smilodon.launch 
+roslaunch dave_robot_launch virgil.launch 
 ```
+We should now see our UUV in the Gazebo GUI.
 
-and monitoring the resulting thrust
-
+We can now test/check that everything is working as expected. To see the joystick topic, run
 ```
-rostopic echo /smilodon/thrusters/0/thrust
+rostopic echo /joy
 ```
-
-The custom `joy_thrusterop.py` has a hardcoded mapping from joystick axes to each thruster.  This allows us to drive the vehicle in an open-loop configuration.
-
-Run the telop with
-
+which should show the axes array changing with stick input. Correspondingly, when we give an input for moving up (left joystick forward) we should see the data field change when we run
 ```
-roslaunch uuv_dave joy_thrusterop.launch
+rostopic echo /virgil/thrusters/0/thrust
 ```
-
-Here is [another video](https://vimeo.com/456834448) showing what to expect.
+We can follow this same procedure for each sensor and thruster.
 
 Other vehicle [examples](https://github.com/Field-Robotics-Lab/dave/wiki/vehicle_examples)
