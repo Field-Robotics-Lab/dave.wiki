@@ -11,10 +11,11 @@ The final description for the robot discussed on this page can be found in `dave
 ## Overview
 1. Create Directories and Import Mesh Files
 2. Build URDF
-3. Add thrusters
-4. Add sensors
-5. Add joystick control
-6. Create launch files to test
+3. Gazebo plugins
+4. Add thrusters
+5. Add sensors
+6. Add joystick control
+7. Create launch files to test
 
 ## Create Directories and Import Mesh Files
 First, locate the `dave/urdf/robots` directory. This directory is the home to a variety of robot descriptions. We'll create package for our new robot, virgil, by running `catkin_create_pkg virgil_description`. In the newly created `virgil_description` directory, create three directories: `meshes`, `launch`, and `urdf`. You will not need the `src` directory, so you can delete it.
@@ -26,22 +27,132 @@ Ex. In `virgil_description/meshes` the contents are `virgil.dae`, `virgil_diffus
 Note: It may be necessary to edit the mesh file to link to the correct texture filename.
 
 ## Build URDF
-In `smilodon_gazebo/urdf` create `smilodon_gazebo.xacro` to do the following...
+In `virgil_description/urdf` create `virgil.xacro`. This file will serve as the base definition of our robot.
 
-1. Create `base_link` with the rigid-body parameters and the visual/collision meshes
-2. Attach the `uuv_underwater_object_ros_plugin` and specify the hydrodynamic parameters.
-3. Attach a `gazebo_ros_control` plugin.
-4. Attache a custom `uuv_joint_state_publisher`
+After defining the xml version, robot definition, and initial arguments, we can begin creating the links and joints that make up the robot. We first create a "dummy" base link to eliminate the root link inertia warning given by Gazebo.
+```
+<!-- "Dummy" base link to eliminate root link inertia warning -->
+<link name="$(arg namespace)/base_link"/>
+```
+Next we create the link that defines the body of the UUV. Virgil is based on existing U/W vehicle, so the mass, height, length, and width were taken from given specifications. The inertia matrix is based on a rectangular prism of the same dimensions. 
+```
+        <inertial>
+        	<origin xyz="0 0 0" rpy="0 0 0"/>
+        	<mass value="4762.7"/>
+        	<inertia
+        		ixx="7116.41" ixy="0.0" ixz="0.0"
+        		iyy="6637.07" iyz="0.0"
+        		izz="3134.17"/>
+        </inertial>
+```
+Next we define the visual and collision properties of the UUV. Both utilize the body mesh we added to the `meshes` directory, `virgil.dae` in this case. For mesh alignment we want our robot to be consistent with ROS [coordinate frame conventions](https://www.ros.org/reps/rep-0103.html#coordinate-frame-conventions) (hence the 90 degree rotation in the origin such that positive `x` is forward). For virgil, our resulting visual/collision properties are
+```
+        <visual>
+            <origin xyz="0 0 -0.9" rpy="0 0 1.5708"/>
+            <geometry>
+                <mesh filename="file://$(find virgil_description)/meshes/virgil.dae" scale="1 1 1"/>
+            </geometry>
+        </visual>
+        <collision>
+            <origin xyz="0 0 -0.9" rpy="0 0 1.5708"/>
+            <geometry>
+                <mesh filename="file://$(find virgil_description)/meshes/virgil.dae" scale="1 1 1"/>
+            </geometry>
+        </collision>
+```
+We must then create a joint between the "dummy" link and our base link
+```
+    <joint name="$(arg namespace)/virgil_base_joint" type="fixed">
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <parent link="$(arg namespace)/base_link"/>
+        <child link="$(arg namespace)/virgil_link"/>
+    </joint>
+```
+
+Note: Orientations may not be consistent! While we had to rotate the mesh 90 degrees according to coordinate frame conventions, this might not be required.
+
+## Gazebo plugins
+In the same file, we need to add our joint state publisher and run the `gazebo_ros_control` plugin. 
+```
+    <!-- Default joint state publisher -->
+    <gazebo>
+        <plugin name="uuv_joint_state_publisher" filename="libuuv_joint_state_publisher.so">
+            <robotNamespace>$(arg namespace)</robotNamespace>
+            <updateRate>50</updateRate>
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin name="gazebo_ros_control" filename="libgazebo_ros_control.so">
+            <robotNamespace>$(arg namespace)</robotNamespace>
+            <robotParam>$(arg namespace)</robotParam>
+        </plugin>
+    </gazebo>
+```
 
 ## Add thrusters
-Edit `smilodon_gazebo/urdf/smilodon_gazebo.xacro` to add thruster definition macros.
-1. Define location of the propellors - can superimpose on vehicle mesh
-2. Set the motor constant to map the command (input) to thrust.  
-3. User the [thruster_snippets.xacro](https://github.com/uuvsimulator/uuv_simulator/blob/master/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/urdf/thruster_snippets.xacro) definitions which make use of the [ThrusterROSPlugin](https://github.com/uuvsimulator/uuv_simulator/blob/master/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/ThrusterROSPlugin.cc)
+We will define our thrusters in our current `.xacro` file, but they can be defined in a separate file. Before we define the `thruster_macro`, we set the propeller mesh file and include the files required for the thrusters.
+```
+    <xacro:property name="prop_mesh_file" value="file://$(find virgil_description)/meshes/virgil_prop.dae"/>
+    <xacro:include filename="$(find uuv_descriptions)/urdf/common.urdf.xacro"/>
+    <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/thruster_snippets.xacro"/>
+```
+Next we define the thruster macro which accepts a `origin` and `thruster_id` arguments. The `origin` refers to the respective locations and orientations of each of the thrusters/propellers and the `thruster_id` allows us to identify each thruster individually which will be required when we setup joystick control.
+```
+    <xacro:macro name="thruster_macro" params="thruster_id *origin">
+        <xacro:thruster_module_first_order_basic_fcn_macro 
+            namespace="$(arg namespace)" 
+            thruster_id="${thruster_id}"
+            x_axis="0"
+            y_axis="0"
+            z_axis="1"
+            mesh_filename="${prop_mesh_file}" 
+            dyn_time_constant="0.05" 
+            rotor_constant="0.00031">
+            <xacro:insert_block name="origin"/>
+        </xacro:thruster_module_first_order_basic_fcn_macro>
+    </xacro:macro>
+```
+An example for a single thruster using this macro:
+```
+     <xacro:thruster_macro thruster_id="0">
+        <origin xyz="-1.51341 0.53491 ${1.18597-0.9}" rpy="1.5708 0.0 ${1.5708+0.610865}"/>
+     </xacro:thruster_macro> 
+```
+
+Note: We can superimpose propellers on the vehicle mesh
+
+ [thruster_snippets.xacro](https://github.com/uuvsimulator/uuv_simulator/blob/master/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/urdf/thruster_snippets.xacro) definitions which make use of the [ThrusterROSPlugin](https://github.com/uuvsimulator/uuv_simulator/blob/master/uuv_gazebo_plugins/uuv_gazebo_ros_plugins/src/ThrusterROSPlugin.cc)
 
 ## Add sensors
+There are a number of sensors available in DAVE. For virgil, we include the required sensor files as well as our own `virgil_sensors.xacro` which defines which sensors are used and where they are placed on the vehicle
+```
+    <!-- Includes -->
+    <xacro:property name="namespace" value="$(arg namespace)"/>
+    <xacro:property name="inertial_reference_frame" value="world"/>
+    <xacro:include filename="$(find uuv_sensor_ros_plugins)/urdf/sensor_snippets.xacro"/>
+    <xacro:include filename="$(find uuv_gazebo_ros_plugins)/urdf/snippets.xacro"/> 
+    <xacro:include filename="$(find virgil_description)/urdf/virgil_sensors.xacro"/>
+```
 
 ## Add joystick control
+`virgil_thrusterop.py` defines the mapping between the joystick, such as a PS4 controller, and the thrusters on the vehicle. This mapping should correspond to [this guide](https://github.com/Field-Robotics-Lab/dave/wiki/Logitech-F310-Gamepad-Mapping). As an example, there are three vertical thrusters on virgil. They are operated via the number 1 axis on the joystick. The values from the joystick are multiplied by a gain which scales the magnitude of the thrust as well as the direction. For axis 1 (up and down)
+```
+        # Put thruster gains into dict
+        self.gain_dict = dict()
+        self.gain_dict[1] = [1000.0, 1000.0, 1000.0]
+
+        # Joystick to thruster i.d. mapping
+        # Keys are the joystick axes, publishers
+        self.joy2thrust = dict()
+        
+        # up down
+        self.joy2thrust[1] = [rospy.Publisher('/%s/thrusters/%d/input'%(namespace,4), FloatStamped, queue_size=1),
+                              rospy.Publisher('/%s/thrusters/%d/input'%(namespace,5), FloatStamped, queue_size=1),
+                              rospy.Publisher('/%s/thrusters/%d/input'%(namespace,6), FloatStamped, queue_size=1)]
+ 
+```
+where 4, 5, 6 are the thruster ids.
 
 ## Create launch files to test
 
