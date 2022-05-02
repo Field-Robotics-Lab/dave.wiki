@@ -1,4 +1,4 @@
-# **This document is no longer maintained (5/2/2022). Please visit [https://field-robotics-lab.github.io/dave.doc/](https://field-robotics-lab.github.io/dave.doc/)**
+# **This document is no longer maintained. Please visit [https://field-robotics-lab.github.io/dave.doc/](https://field-robotics-lab.github.io/dave.doc/)**
 
 # Project `dave`
 
